@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Imposter Partyspiel</title>
-<meta name="claude:search" content="Deutsches Imposter-Partyspiel für ein Handy, das herumgereicht wird. Alle sehen dasselbe geheime Wort, nur der Imposter nicht; auf Wunsch bekommt er ein Hilfswort und die Art, etwa Person oder Gegenstand. Mit wählbaren Wortkategorien, Timer, Abstimmung und Punkten. Jeder spielt als verkleidete Ente, der Imposter ist ein Fuchs mit Entenschnabel. Ähnlich wie Undercover, Spyfall oder Wortspion.">
+<meta name="claude:search" content="Deutsches Imposter-Partyspiel für ein Handy, das herumgereicht wird. Alle sehen dasselbe geheime Wort, nur der Imposter nicht; auf Wunsch bekommt er ein Hilfswort und die Art, etwa Person oder Gegenstand. Zweiter Modus: Alle beantworten geheim eine Frage, der Imposter bekommt eine andere. Mit wählbaren Kategorien, Timer, Abstimmung und Punkten. Jeder spielt als verkleidete Ente, der Imposter ist ein Fuchs mit Entenschnabel. Ähnlich wie Undercover, Spyfall oder Wortspion.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#00978d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap">
@@ -64,6 +64,8 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .vote button{background:var(--card);color:var(--ink);border:3px solid transparent;min-height:64px;overflow-wrap:anywhere}
 .score{list-style:none;margin:0;padding:0;text-align:left}.score li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.score li:first-child{border:0}
 .mid{margin-block:auto;display:grid;gap:16px}
+.modi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.modi button{background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;padding:12px;border:3px solid transparent}.modi small{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-top:3px}.modi [aria-pressed=true]{background:var(--yel);color:#2b2000;border-color:var(--sienna)}.modi [aria-pressed=true] small{color:#5c4700}.modi :focus-visible{outline-color:#fff}
+.secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
 </style>
@@ -71,6 +73,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 <body>
 <main id="app"><noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript></main>
 <script src="woerter.js"></script>
+<script src="fragen.js"></script>
 <script src="figuren.js"></script>
 <script>
 {
@@ -81,12 +84,13 @@ const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = zufall
 
 /* ---------- Zustand (übersteht ein Neuladen) ---------- */
 let S = {
-  screen: 'setup', nextId: 5,
+  screen: 'setup', nextId: 5, modus: 'wort',
   spieler: [1, 2, 3, 4].map(id => ({ id, name: '', punkte: 0, figur: id - 1 })),
   imposter: 1, hilfe: true, zeigeArt: true, zeigeKat: false, minuten: 3,
-  kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', benutzt: [], r: null,
+  kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', benutzt: [], r: null,
 };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-wer', 'f-waswaere']; }
 const freieFiguren = () => FIGUREN.map((_, i) => i).filter(i => !S.spieler.some(p => p.figur === i));
 S.spieler.forEach(p => { if (!FIGUREN[p.figur]) p.figur = freieFiguren()[0]; }); // ältere Spielstände
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -98,7 +102,12 @@ const maxImp = () => Math.max(1, Math.floor((S.spieler.length - 1) / 2));
 const eigeneWoerter = () => S.eigene.split('\n').map(z => {
   const [w, h = '', a = ''] = z.split(/[,;|]/); return [w.trim(), h.trim(), a.trim()];
 }).filter(w => w[0]);
-const alleKats = () => [...KATEGORIEN, { id: 'eigene', name: 'Eigene Wörter', woerter: eigeneWoerter() }];
+const eigeneFragen = () => S.eigeneF.split('\n').map(z => z.split('|').map(t => t.trim())).filter(f => f[0] && f[1]);
+const istFrage = () => S.modus === 'frage';
+const listen = () => istFrage() ? FRAGEN : KATEGORIEN;
+const eigenKat = () => istFrage() ? { id: 'f-eigene', name: 'Eigene Fragen', woerter: eigeneFragen() } : { id: 'eigene', name: 'Eigene Wörter', woerter: eigeneWoerter() };
+const alleKats = () => [...listen(), eigenKat()];
+const ohne18 = () => listen().filter(k => !k.ab18).map(k => k.id);
 const pool = () => alleKats().filter(k => S.kats.includes(k.id)).flatMap(k => k.woerter.map(([wort, hilfe, art]) => ({ wort, hilfe, art, kat: k.name })));
 
 /* ---------- Spielablauf ---------- */
@@ -114,6 +123,10 @@ function neueRunde() {
   S.benutzt.push(w.wort);
   S.imposter = Math.min(S.imposter, maxImp());
   const ids = S.spieler.map(p => p.id);
+  if (istFrage()) { // Zufall, welche der beiden Fragen die falsche ist. w.wort = Frage 1, w.hilfe = Frage 2
+    const paar = mischen([w.wort, w.hilfe]), beide = re => paar.every(f => re.test(f));
+    Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', tippen: beide(/^Wer von euch/), zahl: beide(/^(Mit w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
+  }
   S.r = { ...w, ids, imp: mischen([...ids]).slice(0, S.imposter), start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
 }
@@ -125,13 +138,19 @@ const A = {
   figur(id) { const p = nachId(+id), frei = freieFiguren(); if (frei.length) p.figur = frei.find(i => i > p.figur) ?? frei[0]; },
   lose() { const f = mischen(FIGUREN.map((_, i) => i)); S.spieler.forEach((p, i) => p.figur = f[i]); },
   imp(d) { S.imposter = Math.max(1, Math.min(maxImp(), S.imposter + +d)); },
+  modus(m) { S.modus = m; },
+  antwort(id) { S.r.entwurf = nameVon(nachId(+id)); },
   kat(id) { S.kats = S.kats.includes(id) ? S.kats.filter(k => k !== id) : [...S.kats, id]; },
-  alle() { const ids = KATEGORIEN.map(k => k.id), an = ids.every(i => S.kats.includes(i)); S.kats = [...(an ? [] : ids), ...S.kats.filter(k => k === 'eigene')]; },
+  alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   null() { S.spieler.forEach(p => p.punkte = 0); },
   start() { neueRunde(); hoch = true; },
   setup() { S.screen = 'setup'; S.r = null; hoch = true; },
   weiter() {
     const r = S.r; if (!r.gesehen) return;
+    if (r.modus === 'frage') {
+      if (!r.entwurf.trim()) return;
+      r.antworten[r.ids[r.i]] = r.entwurf.trim(); r.entwurf = '';
+    }
     r.gesehen = false;
     if (++r.i >= r.ids.length) { S.screen = 'reden'; if (S.minuten) r.ende = Date.now() + r.rest; }
     hoch = true;
@@ -149,7 +168,8 @@ const A = {
     const r = S.r, erwischt = r.imp.filter(i => r.wahl.includes(i));
     punkte(r.imp.filter(i => !erwischt.includes(i)), 2);
     if (erwischt.length === r.imp.length) punkte(r.ids.filter(i => !r.imp.includes(i)), 1);
-    r.stufe = erwischt.length ? 'fuchs' : 'wort'; r.gewertet = !erwischt.length;
+    const raten = erwischt.length && r.modus !== 'frage'; // Nachraten gibt es nur beim geheimen Wort
+    r.stufe = raten ? 'fuchs' : 'wort'; r.gewertet = !raten;
     S.screen = 'ende'; hoch = true;
   },
   wort() { S.r.stufe = 'wort'; },
@@ -182,11 +202,12 @@ const szene = () => {
 const btn = (a, v, t, c = '', x = '') => `<button type="button" id="b-${a}-${v}" data-a="${a}" data-v="${v}" class="${c}" ${x}>${t}</button>`;
 const nav = t => `<div class="nav"><span>${t}</span>${btn('setup', '', 'Runde abbrechen', 'ghost')}</div>`;
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
-const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} Wörter</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
+const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} ${istFrage() ? (k.woerter.length === 1 ? 'Runde' : 'Runden') : 'Wörter'}</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const verdeckt = () => `${figur(nachId(S.r.ids[S.r.i]))}<span class="big">Gedrückt halten</span><span>Nur ${esc(nameVon(nachId(S.r.ids[S.r.i])))} darf gucken. Loslassen verdeckt die Karte wieder.</span>`;
 const offen = () => {
   const r = S.r;
+  if (r.modus === 'frage') return `${figur(nachId(r.ids[r.i]))}<span>Deine geheime Frage</span><span class="big frage">${esc(r.imp.includes(r.ids[r.i]) ? r.falsch : r.frage)}</span>`; // Der Imposter erfährt absichtlich nichts
   if (!r.imp.includes(r.ids[r.i])) return `${figur(nachId(r.ids[r.i]))}<span>Das geheime Wort</span><span class="big">${esc(r.wort)}</span><span class="small">${esc(r.kat)}</span>`;
   return `${figur(nachId(r.ids[r.i]), true)}<span>Du bist der</span><span class="big red">Imposter</span>${S.zeigeArt && r.art ? `<span class="pill">Gesucht ist<b>${esc(r.art)}</b></span>` : ''}${S.hilfe && r.hilfe ? `<span class="pill">Dein Hilfswort<b>${esc(r.hilfe)}</b></span>` : ''}${(S.zeigeArt && r.art) || (S.hilfe && r.hilfe) ? '' : '<span>Bluff dich durch!</span>'}${S.zeigeKat ? `<span class="small">Kategorie: ${esc(r.kat)}</span>` : ''}`;
 };
@@ -194,33 +215,44 @@ const offen = () => {
 const V = {
   setup() {
     const n = pool().length, punkte = S.spieler.some(p => p.punkte), fehlt = !n;
-    return `<header class="wrap top"><h1>Wer ist der Imposter?</h1><p>Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.</p></header>${szene()}
-    <div class="under"><div class="wrap"><div class="cols"><div class="stackd">
+    return `<header class="wrap top"><h1>Wer ist der Imposter?</h1><p>${istFrage() ? 'Alle beantworten dieselbe Frage, nur einer hat heimlich eine andere bekommen. Wessen Antwort passt nicht?' : 'Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.'}</p></header>${szene()}
+    <div class="under"><div class="wrap"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', 'Geheimes Wort<small>Einer kennt es nicht</small>', '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', 'Falsche Frage<small>Einer antwortet auf etwas anderes</small>', '', `aria-pressed="${istFrage()}"`)}</div><div class="cols"><div class="stackd">
     <section class="card"><div class="head"><h2>Wer spielt mit?</h2>${btn('lose', '', 'Figuren mischen')}</div><p class="small" style="margin-bottom:10px">Tippe auf eine Figur, um sie zu wechseln.</p>
     ${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Figur wechseln"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkte ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length < 4 ? 'disabled' : ''}`)}</div>`).join('')}
     <div class="head" style="margin:12px 0 0">${S.spieler.length < 20 ? btn('plus', '', '+ Spieler hinzufügen') : ''}${punkte ? btn('null', '', 'Punkte auf 0') : ''}</div></section>
     <section class="card"><h2>Regeln</h2>
     <div class="row"><span><strong>Imposter</strong><span class="small">Bei ${S.spieler.length} Spielern höchstens ${maxImp()}</span></span><div class="step">${btn('imp', -1, '−', '', `aria-label="Weniger Imposter" ${S.imposter < 2 ? 'disabled' : ''}`)}<output>${S.imposter}</output>${btn('imp', 1, '+', '', `aria-label="Mehr Imposter" ${S.imposter >= maxImp() ? 'disabled' : ''}`)}</div></div>
-    ${schalter('hilfe', 'Hilfswort für den Imposter', 'Ein vager Tipp, z. B. „Frack“ bei Pinguin')}
+    ${istFrage() ? '<p class="small" style="padding:4px 0 12px">Der Imposter weiß selbst nicht, dass er es ist. Er merkt es erst, wenn alle Antworten erscheinen.</p>' : `${schalter('hilfe', 'Hilfswort für den Imposter', 'Ein vager Tipp, z. B. „Frack“ bei Pinguin')}
     ${schalter('zeigeArt', 'Imposter erfährt die Art', 'Ob Person, Gegenstand, Ort, Tier …')}
-    ${schalter('zeigeKat', 'Imposter sieht die Kategorie', 'Macht es ihm leichter')}
+    ${schalter('zeigeKat', 'Imposter sieht die Kategorie', 'Macht es ihm leichter')}`}
     <label class="row"><span><strong>Diskussionszeit</strong></span><select id="minuten" style="width:auto">${[0, 1, 2, 3, 5, 8, 10].map(m => `<option value="${m}" ${m === S.minuten ? 'selected' : ''}>${m ? m + ' Min.' : 'Ohne Timer'}</option>`).join('')}</select></label></section></div>
-    <section class="card"><div class="head"><h2>Kategorien</h2>${btn('alle', '', KATEGORIEN.every(k => S.kats.includes(k.id)) ? 'Keine' : 'Alle')}</div>
-    <h3>Klassisch</h3><div class="cats">${KATEGORIEN.filter(k => !k.witzig).map(katKnopf).join('')}</div>
+    <section class="card"><div class="head"><h2>Kategorien</h2>${btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle')}</div>
+    ${istFrage() ? `<div class="cats">${FRAGEN.filter(k => !k.ab18).map(katKnopf).join('')}</div>
+    <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Flirten, Sex und Geständnisse. Nur, wenn alle Lust darauf haben.</p><div class="cats">${FRAGEN.filter(k => k.ab18).map(katKnopf).join('')}</div>
+    <h3>Eigene Fragen</h3><p class="small">Eine Runde pro Zeile, die zwei Fragen mit | trennen.</p>
+    <textarea id="eigeneF" rows="4" aria-label="Eigene Fragen" placeholder="Was nervt an Tim? | Was ist toll an Tim?">${esc(S.eigeneF)}</textarea>` : `<h3>Klassisch</h3><div class="cats">${KATEGORIEN.filter(k => !k.witzig).map(katKnopf).join('')}</div>
     <h3>Alltag &amp; Spaß</h3><div class="cats">${KATEGORIEN.filter(k => k.witzig).map(katKnopf).join('')}</div>
     <h3>Eigene Wörter</h3><p class="small">Eins pro Zeile: Wort, Hilfswort, Art. Hilfswort und Art kannst du weglassen.</p>
-    <textarea id="eigene" rows="4" aria-label="Eigene Wörter" placeholder="Tante Erikas Kartoffelsalat, Mayo, Essen">${esc(S.eigene)}</textarea>
+    <textarea id="eigene" rows="4" aria-label="Eigene Wörter" placeholder="Tante Erikas Kartoffelsalat, Mayo, Essen">${esc(S.eigene)}</textarea>`}
     <div class="cats" id="eigenKnopf" style="margin-top:8px">${eigenKnopf()}</div></section></div>
     <div class="bar">${btn('start', '', startText(), 'go', fehlt ? 'disabled' : '')}</div></div></div>`;
   },
   karte() {
     const r = S.r, p = nachId(r.ids[r.i]), n = r.ids[r.i + 1];
+    const f = r.modus === 'frage';
     return `<div class="play">${nav(`Karte ${r.i + 1} von ${r.ids.length}`)}<div><p>Handy geht an</p><h1>${esc(nameVon(p))}</h1></div>
-    <button type="button" class="secret" id="secret">${verdeckt()}</button>
-    ${btn('weiter', '', n ? `Weiter an ${esc(nameVon(nachId(n)))}` : 'Alle wissen Bescheid', 'go', r.gesehen ? '' : 'disabled')}</div>`;
+    <button type="button" class="secret ${f && r.gesehen ? 'klein' : ''}" id="secret">${verdeckt()}</button>
+    ${f && r.gesehen ? r.tippen ? `<div><p><b>Deine Antwort</b></p><div class="vote" style="margin-top:8px">${r.ids.map(id => btn('antwort', id, esc(nameVon(nachId(id))), '', `aria-pressed="${r.entwurf === nameVon(nachId(id))}"`)).join('')}</div></div>`
+      : `<label><b>Deine Antwort</b><input type="text" id="antwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="Kurz und ehrlich"></label>` : ''}
+    ${btn('weiter', '', n ? `Weiter an ${esc(nameVon(nachId(n)))}` : f ? 'Alle Antworten zeigen' : 'Alle wissen Bescheid', 'go', r.gesehen && (!f || r.entwurf.trim()) ? '' : 'disabled')}</div>`;
   },
   reden() {
     const r = S.r;
+    if (r.modus === 'frage') return `<div class="play">${nav('Alle Antworten')}<div class="card"><p>Die echte Frage war</p><h2 style="margin-top:6px">${esc(r.frage)}</h2></div>
+    <ul class="score card antw">${r.ids.map(id => `<li>${figur(nachId(id))}<span><small>${esc(nameVon(nachId(id)))}</small><b>${esc(r.antworten[id])}</b></span></li>`).join('')}</ul>
+    <p>Wessen Antwort passt nicht? Fragt nach und lasst euch alles erklären. Wer sich ertappt fühlt: bluffen!</p>
+    ${S.minuten ? `<div class="big" style="font-size:56px" id="uhr" role="timer">${uhr()}</div><div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>` : ''}
+    ${btn('abstimmen', '', 'Abstimmen', 'go')}</div>`;
     return `<div class="play">${nav('Diskussion')}<div class="mid"><div>${figur(nachId(r.start))}<p>Es beginnt</p><h1>${esc(nameVon(nachId(r.start)))}</h1></div>
     ${S.minuten ? `<div class="big clock" id="uhr" role="timer">${uhr()}</div><div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>` : ''}
     <p>Reihum sagt jeder ein Wort, das zum geheimen Wort passt. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>
@@ -229,7 +261,7 @@ const V = {
   wahl() {
     const r = S.r, m = r.imp.length;
     return `<div class="play">${nav('Abstimmung')}<div class="mid"><h1>Wer war’s?</h1><p>Auf drei zeigen alle auf ihren Verdacht. Tippt ${m > 1 ? `die ${m} Verdächtigen` : 'den Hauptverdächtigen'} an.</p>
-    <div class="vote">${r.ids.map(id => btn('tipp', id, figur(nachId(id)) + `<span>${esc(nameVon(nachId(id)))}</span>`, '', `aria-pressed="${r.wahl.includes(id)}"`)).join('')}</div></div>
+    <div class="vote">${r.ids.map(id => btn('tipp', id, figur(nachId(id)) + `<span>${esc(nameVon(nachId(id)))}</span>${r.modus === 'frage' ? `<small>${esc(r.antworten[id])}</small>` : ''}`, '', `aria-pressed="${r.wahl.includes(id)}"`)).join('')}</div></div>
     ${btn('aufloesen', '', 'Auflösen', 'go', r.wahl.length === m ? '' : 'disabled')}${btn('zurueck', '', 'Doch noch diskutieren', 'ghost')}</div>`;
   },
   ende() {
@@ -238,13 +270,13 @@ const V = {
     return `<div class="play"><div class="mid"><div class="card"><div class="taeter">${r.imp.map(i => figur(nachId(i), true)).join('')}</div>
     <h1>${alle ? 'Erwischt!' : er.length ? 'Halb erwischt!' : 'Reingelegt!'}</h1><p style="margin-top:8px">Imposter: <b>${liste(r.imp)}</b></p></div>
     ${r.stufe === 'fuchs' ? `<p><b>Letzte Chance für ${liste(er)}:</b> Wie lautet das geheime Wort? Laut raten, dann aufdecken.</p>`
-      : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>
-      ${r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span><b>${p.punkte}</b></li>`).join('')}</ol></div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p><div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
+      : r.modus === 'frage' ? `<div class="card"><p>Die echte Frage</p><h2 style="margin:4px 0 16px">${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot" style="margin-top:4px">${esc(r.falsch)}</h2>${r.imp.map(i => `<p style="margin-top:10px">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i])}</b></p>`).join('')}</div>` : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>`}
+      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span><b>${p.punkte}</b></li>`).join('')}</ol></div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p><div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}</div>
     ${r.stufe === 'fuchs' ? btn('wort', '', 'Wort aufdecken', 'go') : r.gewertet ? btn('start', '', 'Nächste Runde', 'go') + btn('setup', '', 'Spieler oder Kategorien ändern', 'ghost') : ''}</div>`;
   },
 };
 const startText = () => pool().length ? 'Runde starten' : 'Wähle mindestens eine Kategorie';
-const eigenKnopf = () => { const k = alleKats().pop(); return k.woerter.length ? katKnopf(k) : ''; };
+const eigenKnopf = () => { const k = eigenKat(); return k.woerter.length ? katKnopf(k) : ''; };
 
 let fokus = null, hoch = false;
 function zeigen() {
@@ -263,9 +295,10 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.n) nachId(+t.dataset.n).name = t.value;
-  else if (t.id === 'eigene') {
-    const vorher = eigeneWoerter().length; S.eigene = t.value; const jetzt = eigeneWoerter().length;
-    if (!vorher && jetzt && !S.kats.includes('eigene')) S.kats.push('eigene');
+  else if (t.id === 'antwort') { S.r.entwurf = t.value; document.getElementById('b-weiter-').disabled = !t.value.trim(); }
+  else if (t.id === 'eigene' || t.id === 'eigeneF') {
+    const vorher = eigenKat().woerter.length; S[t.id] = t.value; const { id, woerter } = eigenKat();
+    if (!vorher && woerter.length && !S.kats.includes(id)) S.kats.push(id);
     document.getElementById('eigenKnopf').innerHTML = eigenKnopf();
     const s = document.getElementById('b-start-'); s.disabled = !pool().length; s.textContent = startText();
   }
@@ -274,6 +307,7 @@ app.addEventListener('input', e => {
   save();
 });
 app.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'antwort') return e.target.blur(); // Tastatur zu, damit niemand aus Versehen weitergibt
   if (e.key !== 'Enter' || !e.target.dataset.n || e.isComposing) return;
   const i = S.spieler.findIndex(p => p.id === +e.target.dataset.n);
   if (S.spieler[i + 1]) document.getElementById('n' + S.spieler[i + 1].id).focus();
@@ -290,6 +324,7 @@ const auf = () => {
 const zu = () => {
   if (!haelt) return; haelt = false;
   const s = document.getElementById('secret'); if (!s) return;
+  if (S.r.modus === 'frage') return zeigen();
   s.innerHTML = verdeckt(); document.getElementById('b-weiter-').disabled = false;
 };
 app.addEventListener('pointerdown', e => { if (e.target.closest('#secret') && e.button === 0) auf(); });
