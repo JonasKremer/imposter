@@ -15,4 +15,8 @@ Deutsches Partyspiel für 3 bis 20 Leute und ein Handy, das herumgereicht wird. 
 
 ## Wörter ändern
 
-Alle Wörter stehen in `woerter.js`, eine Zeile pro Eintrag: `Wort|Hilfswort`. Eigene Wörter lassen sich auch direkt im Spiel eintragen; sie bleiben im Browser gespeichert.
+Alle Wörter stehen in `woerter.js`, eine Zeile pro Eintrag: `Wort|Hilfswort` oder `Wort|Hilfswort|Art`. Ohne eigene Art gilt die der Kategorie. Eigene Wörter lassen sich auch direkt im Spiel eintragen; sie bleiben im Browser gespeichert.
+
+## Figuren ändern
+
+Die 20 Spielfiguren (Name, Farbe, Verkleidung) stehen in `figuren.js`.

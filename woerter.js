@@ -1,7 +1,8 @@
-// Wortlisten. Format pro Eintrag: Wort|Hilfswort (das Hilfswort sieht nur der Imposter).
+// Wortlisten. Format pro Eintrag: Wort|Hilfswort oder Wort|Hilfswort|Art. Hilfswort und Art sieht nur der Imposter.
+// Ohne eigene Art gilt die Art der Kategorie (art: ...).
 // Neue Kategorie: einfach einen weiteren Block mit eigener id ergänzen.
 const KATEGORIEN = [
-  { id: 'essen', name: 'Essen & Trinken', woerter: `
+  { id: 'essen', name: 'Essen & Trinken', art: 'Essen', woerter: `
 Döner|Nacht
 Spaghetti|Lang
 Sushi|Roh
@@ -16,16 +17,16 @@ Brezel|Knoten
 Wassermelone|Sommer
 Rosenkohl|Kindheit
 Milchreis|Zimt
-Espresso|Klein
-Glühwein|Kalt
+Espresso|Klein|Getränk
+Glühwein|Kalt|Getränk
 Kaugummi|Schuh
 Spiegelei|Morgen
 Chili|Schmerz
 Zuckerwatte|Klebrig
 Gulasch|Topf
 Avocado|Hipster
-Energydrink|Müde
-Eiswürfel|Glas
+Energydrink|Müde|Getränk
+Eiswürfel|Glas|Gegenstand
 Currywurst|Bude
 Maultaschen|Versteck
 Tiramisu|Löffel
@@ -35,7 +36,7 @@ Banane|Affe
 Honig|Bär
 Rührei|Pfanne
 Gurke|Glas
-Tomatensaft|Flugzeug
+Tomatensaft|Flugzeug|Getränk
 Kartoffelpüree|Stampfen
 Marshmallow|Lagerfeuer
 Bratapfel|Winter
@@ -44,9 +45,9 @@ Lakritz|Geschmackssache
 Fischstäbchen|Kapitän
 Kaviar|Reich
 Tofu|Ersatz
-Weißbier|Schaum
+Weißbier|Schaum|Getränk
 Haferflocken|Pferd` },
-  { id: 'tiere', name: 'Tiere', woerter: `
+  { id: 'tiere', name: 'Tiere', art: 'Tier', woerter: `
 Pinguin|Frack
 Faultier|Montag
 Giraffe|Hals
@@ -91,7 +92,7 @@ Schaf|Zählen
 Erdmännchen|Wache
 Ameise|Straße
 Zecke|Gras` },
-  { id: 'orte', name: 'Orte', woerter: `
+  { id: 'orte', name: 'Orte', art: 'Ort', woerter: `
 Flughafen|Warten
 Freibad|Pommes
 Friedhof|Ruhe
@@ -106,7 +107,7 @@ Casino|Hoffnung
 Gefängnis|Gitter
 Raumstation|Schwerelos
 Tankstelle|Teuer
-Kreuzfahrtschiff|Buffet
+Kreuzfahrtschiff|Buffet|Fahrzeug
 Zirkus|Zelt
 Campingplatz|Hering
 Autobahn|Schnell
@@ -136,7 +137,7 @@ Tropfsteinhöhle|Taschenlampe
 Einsame Insel|Palme
 Geisterbahn|Wagen
 Standesamt|Ja` },
-  { id: 'berufe', name: 'Berufe', woerter: `
+  { id: 'berufe', name: 'Berufe', art: 'Person', woerter: `
 Pilot|Durchsage
 Friseur|Spiegel
 Bestatter|Schwarz
@@ -177,11 +178,9 @@ Stuntman|Aua
 Archäologe|Pinsel
 Kapitän|Mütze
 Optiker|Buchstaben
-Gerichtsvollzieher|Aufkleber
 Hausmeister|Schlüssel
-Metzger|Messer
-Souffleuse|Flüstern` },
-  { id: 'alltag', name: 'Dinge im Haushalt', woerter: `
+Metzger|Messer` },
+  { id: 'alltag', name: 'Dinge im Haushalt', art: 'Gegenstand', woerter: `
 Klobürste|Bad
 Staubsauger|Lärm
 Fernbedienung|Verschwunden
@@ -226,7 +225,7 @@ Hängematte|Schaukeln
 Heizung|Knopf
 Knoblauchpresse|Putzen
 Taschentuch|Nase` },
-  { id: 'sport', name: 'Sport & Hobbys', woerter: `
+  { id: 'sport', name: 'Sport & Hobbys', art: 'Aktivität', woerter: `
 Yoga|Matte
 Golf|Loch
 Bowling|Schuhe
@@ -252,75 +251,72 @@ Curling|Besen
 Surfen|Balance
 Poker|Gesicht
 Fußball|Abseits
-Trampolin|Oben
+Trampolin|Oben|Gegenstand
 Sumoringen|Gewicht
 Ballett|Spitze
 Bogenschießen|Mitte
-Stabhochsprung|Matte
 Billard|Kugel
 Eiskunstlauf|Pirouette
-Skateboard|Knie
-Synchronschwimmen|Nasenklammer
+Skateboard|Knie|Gegenstand
 Rudern|Takt
 Bungee-Jumping|Gummi
-Briefmarken sammeln|Album
-Geocaching|Schatz
-Schlittschuhlaufen|Rutschig
+Briefmarke|Album|Gegenstand
+Schlittschuh|Eis|Gegenstand
 Tauziehen|Seil
-Seifenkistenrennen|Eigenbau
+Seifenkiste|Eigenbau|Fahrzeug
 Breakdance|Kopf
-Lagerfeuer machen|Gitarre
+Lagerfeuer|Gitarre|Ereignis
 Federball|Wind` },
-  { id: 'film', name: 'Filme, Serien & Figuren', woerter: `
+  { id: 'film', name: 'Filme, Serien & Figuren', art: 'Film oder Serie', woerter: `
 Titanic|Kälte
-Harry Potter|Narbe
+Harry Potter|Narbe|Figur
 Star Wars|Vater
-Shrek|Zwiebel
+Shrek|Zwiebel|Figur
 Tatort|Sonntag
-James Bond|Geschüttelt
-Spider-Man|Wand
+James Bond|Geschüttelt|Figur
+Spider-Man|Wand|Figur
 Der König der Löwen|Onkel
 Jurassic Park|Zaun
-Batman|Nacht
+Batman|Nacht|Figur
 Findet Nemo|Suche
-SpongeBob|Gelb
+SpongeBob|Gelb|Figur
 Der Herr der Ringe|Schmuck
 Die Simpsons|Sofa
-Pippi Langstrumpf|Stark
+Pippi Langstrumpf|Stark|Figur
 Kevin allein zu Haus|Fallen
-Barbie|Rosa
+Barbie|Rosa|Figur
 Matrix|Tablette
 Die Eiskönigin|Loslassen
-Pumuckl|Kobold
+Pumuckl|Kobold|Figur
 Breaking Bad|Chemie
 Squid Game|Kinderspiel
-Dracula|Durst
-Godzilla|Groß
-Indiana Jones|Hut
+Dracula|Durst|Figur
+Godzilla|Groß|Figur
+Indiana Jones|Hut|Figur
 Fluch der Karibik|Rum
-E.T.|Telefon
+E.T.|Telefon|Figur
 Avatar|Blau
-Rocky|Treppe
-Terminator|Wiederkommen
+Rocky|Treppe|Figur
+Terminator|Wiederkommen|Figur
 Zurück in die Zukunft|Auto
 Ghostbusters|Schleim
 Dinner for One|Stolpern
 Der weiße Hai|Boot
-King Kong|Hochhaus
-Pokémon|Fangen
-Asterix und Obelix|Trank
-Tom und Jerry|Jagd
+King Kong|Hochhaus|Figur
+Pokémon|Fangen|Figur
+Asterix und Obelix|Trank|Figur
+Tom und Jerry|Jagd|Figur
 Forrest Gump|Pralinen
 Game of Thrones|Stuhl
 Haus des Geldes|Maske
 Die Sendung mit der Maus|Erklären
-Bibi Blocksberg|Kartoffelbrei
+Bibi Blocksberg|Kartoffelbrei|Figur
 Der Schuh des Manitu|Western
-Minions|Banane
-Wednesday|Zöpfe
+Minions|Banane|Figur
+Wednesday|Zöpfe|Figur
 Stranger Things|Lichterkette
 Dirty Dancing|Melone` },
-  { id: 'maerchen', name: 'Märchen & Fantasie', woerter: `
+  { id: 'maerchen', name: 'Märchen & Fantasie', art: 'Figur', woerter: `
 Rotkäppchen|Korb
 Hänsel und Gretel|Hunger
 Rapunzel|Friseur
@@ -338,304 +334,273 @@ Osterhase|Verstecken
 Werwolf|Mond
 Gespenst|Laken
 Flaschengeist|Drei
-Fliegender Teppich|Reise
+Fliegender Teppich|Reise|Gegenstand
 Hexe|Besen
 Zombie|Langsam
 Pinocchio|Holz
 Weihnachtsmann|Schornstein
 Yeti|Schnee
 Zwerg|Mütze
-Rübezahl|Berge
 Frau Holle|Betten
 Gestiefelter Kater|Schuhe
 Bremer Stadtmusikanten|Stapel
 Der Wolf und die sieben Geißlein|Kreide
 Prinzessin auf der Erbse|Matratze
-Des Kaisers neue Kleider|Nackt
 Sterntaler|Hemd
-Tischlein deck dich|Essen
 Goldesel|Reich
-Zauberspiegel|Ehrlich
+Zauberspiegel|Ehrlich|Gegenstand
 Riese|Schuhgröße
 Phönix|Asche
 Troll|Brücke
 Kobold|Streich
-Zentaur|Halb
-Kristallkugel|Zukunft
-Zauberstab|Holz
-Tarnumhang|Weg
-Hase und Igel|Rennen` },
-  { id: 'deutsch', name: 'Typisch deutsch', witzig: true, woerter: `
-Handtuch auf der Liege|Morgens
-Stoßlüften|Frisch
-Sandalen mit Socken|Füße
-Mülltrennung|Farben
-Pfandautomat|Schlange
+Kristallkugel|Zukunft|Gegenstand
+Zauberstab|Holz|Gegenstand
+Tarnumhang|Weg|Gegenstand` },
+  { id: 'deutsch', name: 'Typisch deutsch', witzig: true, art: 'Gegenstand', woerter: `
+Handtuch|Liege
+Sandalen|Socken|Kleidung
+Mülltrennung|Farben|Aktivität
+Pfandflasche|Automat
 Gartenzwerg|Aufpassen
-Ruhezeit|Sonntag
-Bei Rot stehen bleiben|Vorbild
-Steuererklärung|Papier
-Spargelzeit|Weiß
-Grillen|Männer
-Jägerzaun|Grenze
-Schützenfest|Uniform
-Abendbrot|Kalt
-Kaffeefahrt|Decke
-Bielefeld|Existenz
-Funkloch|Stille
+Mittagsruhe|Leise|Begriff
+Steuererklärung|Papier|Begriff
+Spargel|Weiß|Essen
+Grillen|Männer|Aktivität
+Schützenfest|Uniform|Ereignis
+Abendbrot|Kalt|Essen
+Bielefeld|Existenz|Ort
+Funkloch|Stille|Ort
 Warnweste|Leuchten
-Sauna-Aufguss|Handtuch
-Passierschein A38|Wahnsinn
-Kehrwoche|Dran
-Bausparvertrag|Zukunft
-Bratwurst|Senf
-Verspätete Bahn|Durchsage
-Autobahn ohne Tempolimit|Links
-TÜV|Plakette
-Laterne laufen|November
-Schwarzfahren|Kontrolle
-Rasen mähen am Samstag|Lärm
-Kartoffelsalat an Heiligabend|Tradition
-Jack-Wolfskin-Jacke|Partnerlook
+Bausparvertrag|Zukunft|Begriff
+Bratwurst|Senf|Essen
+Verspätung|Durchsage|Ereignis
+TÜV|Plakette|Begriff
+Schwarzfahren|Kontrolle|Aktivität
+Rasenmäher|Samstag
+Kartoffelsalat|Tradition|Essen
 Schrankwand|Eiche
-Kleingartenverein|Hecke
-Brückentag|Planung
-Rabattmarken|Kleben
+Brückentag|Planung|Ereignis
 Bargeld|Klimpern
-Mahlzeit sagen|Mittag
-Lüften im Winter|Kippen
-Apfelschorle|Mischung
-Fax|Amt
-Kegelclub|Alle neune
-Straßenfest|Bierbank
-Mett-Igel|Zwiebeln
-Einwohnermeldeamt|Nummer` },
-  { id: 'peinlich', name: 'Peinliche Momente', witzig: true, woerter: `
-Hosenstall offen|Luftzug
-Lehrerin „Mama“ nennen|Schule
-Falschem Menschen zuwinken|Hand
-Spinat zwischen den Zähnen|Lächeln
-In die Glastür laufen|Unsichtbar
-Klopapier am Schuh|Anhang
-Pups im Aufzug|Verdacht
-Laut im Bus telefonieren|Zuhörer
-Namen vergessen|Begrüßung
-Nachricht an den Falschen geschickt|Handy
-Beim Singen erwischt|Dusche
-Stolpern und Losjoggen|Tarnung
-Mikro nicht stumm|Homeoffice
-Kellner „Dir auch!“ sagen|Appetit
-Hose geplatzt|Bücken
-Beim Lästern erwischt|Dahinter
-Tür drücken statt ziehen|Schild
-Karte abgelehnt|Kasse
-Altes Foto geliked|Daumen
-Gleiches Outfit wie die Schwiegermutter|Zwilling
-Über den eigenen Witz lachen|Allein
-Schnarchen im Kino|Geräusch
-Ins falsche Auto steigen|Parkplatz
-Kompliment falsch verstanden|Schwanger
-Alarmanlage im Laden ausgelöst|Piepen
-Schwimmhose verloren|Welle
-Vor allen stolpern|Bühne
-Zweimal denselben Witz erzählen|Stille
-Etikett hängt noch dran|Neu
-Im Restaurant laut niesen|Suppe
-Falsches Klo benutzt|Tür
-Sprachnachricht laut abgespielt|Zug
-Pulli falsch herum|Naht
-Eltern auf der Klassenfahrt|Begleitung
-Beim Selfie erwischt|Grimasse
-Handyklingeln im Theater|Dunkel
-Rede vergessen|Schweiß
-Ausgestopftes Tier gestreichelt|Echt
-Beim Vorstellungsgespräch rülpsen|Bewerbung
-Küsschen links, Küsschen rechts|Nase
-Mit vollem Mund antworten|Krümel
-Brille auf dem Kopf suchen|Blind
-Schweißflecken|Arme
-Zu früh klatschen|Konzert` },
-  { id: 'buero', name: 'Büro-Wahnsinn', witzig: true, woerter: `
-Kaputter Drucker|Feind
-Meeting, das eine Mail sein könnte|Zeit
-Passiv-aggressive Mail|Grüße
+Lüften|Frisch|Aktivität
+Apfelschorle|Mischung|Getränk
+Kegeln|Neun|Aktivität
+Bierbank|Wackeln
+Mettbrötchen|Zwiebeln|Essen
+Rathaus|Nummer|Ort
+Kuckucksuhr|Vogel
+Sauerkraut|Fass|Essen
+Pünktlichkeit|Uhr|Begriff
+Stammtisch|Kneipe|Ereignis
+Hausschuhe|Bequem|Kleidung
+Personalausweis|Foto
+Fahrradhelm|Sicher
+Sauerbraten|Sonntag|Essen
+Verein|Mitglied|Begriff` },
+  { id: 'peinlich', name: 'Peinliches', witzig: true, art: 'Körper', woerter: `
+Pups|Verdacht
+Rülpser|Cola
+Hosenstall|Offen|Kleidung
+Mundgeruch|Kaugummi
+Schweißfleck|Arme
+Stolpern|Stein|Aktivität
+Schnarchen|Säge|Aktivität
+Popel|Finger
+Sabbern|Kissen|Aktivität
+Schuppen|Schulter
+Käsefüße|Socken
+Versprecher|Zunge|Ereignis
+Lästern|Rücken|Aktivität
+Liebeskummer|Eis|Gefühl
+Korb bekommen|Nein|Ereignis
+Rot werden|Tomate|Aktivität
+Selbstgespräch|Allein|Aktivität
+Blackout|Prüfung|Ereignis
+Nasenhaar|Schere
+Ohrenschmalz|Stäbchen
+Spitzname|Freunde|Begriff
+Knutschen|Lippen|Aktivität
+Tagebuch|Schloss|Gegenstand
+Babyfoto|Früher|Gegenstand
+Lüge|Nase|Begriff
+Verschlafen|Wecker|Aktivität
+Ausrutschen|Banane|Aktivität
+Unterhose|Drunter|Kleidung
+Singen unter der Dusche|Seife|Aktivität
+Fettfleck|Hemd|Gegenstand
+Achselhaare|Rasieren
+Zungenkuss|Nass|Aktivität
+Nacktbaden|See|Aktivität
+Heulen|Taschentuch|Aktivität` },
+  { id: 'buero', name: 'Büro & Arbeit', witzig: true, art: 'Gegenstand', woerter: `
+Drucker|Papierstau
+Meeting|Zeit|Ereignis
+E-Mail|Postfach|Begriff
 Kaffeemaschine|Treffpunkt
-Obstkorb|Motivation
-Weihnachtsfeier|Montag
-Fisch in der Mikrowelle|Täter
-Geklauter Joghurt|Kühlschrank
-Teambuilding|Seil
-PowerPoint-Karaoke|Folien
-Gehaltserhöhung|Mut
-Krankmeldung am Freitag|Zufall
-Excel-Tabelle|Zellen
-Jogginghose im Homeoffice|Unten
-Praktikant|Kopieren
-Chef duzen|Feierabendbier
-Großraumbüro|Laut
-Passwort vergessen|Geburtstag
-Mittagstief|Augen
-Motivationsposter|Wand
-Kuchen in der Küche|Rundmail
-Bürostuhlrennen|Rollen
-Kündigung|Schluss
-Betriebsrat|Rechte
-Reply-All-Katastrophe|Alle
-Kopierpapier leer|Fach
-Kollege isst Thunfisch|Nase
-Rückenschmerzen|Stuhl
-Vertretung|Urlaub
-Stempeluhr|Minuten
-Klimaanlagen-Streit|Grad
+Obstkorb|Gesund
+Weihnachtsfeier|Peinlich|Ereignis
+Chef|Oben|Person
+Gehaltserhöhung|Mut|Ereignis
+Krankmeldung|Bett|Begriff
+Tabelle|Zellen|Begriff
+Homeoffice|Jogginghose|Ort
+Praktikant|Kopieren|Person
+Großraumbüro|Laut|Ort
+Passwort|Geheim|Begriff
+Kündigung|Schluss|Ereignis
+Betriebsrat|Rechte|Begriff
+Schreibtisch|Schublade
+Bürostuhl|Rollen
+Tastatur|Buchstaben
+Computermaus|Klick
+Stempel|Tinte
+Locher|Konfetti
+Tacker|Klammer
+Kugelschreiber|Mine
+Ordner|Regal
+Feierabend|Endlich|Ereignis
+Überstunden|Dunkel|Begriff
+Kantine|Tablett|Ort
+Klimaanlage|Kalt
 Aktenvernichter|Streifen
-Feierabend|Endlich
-Betriebsausflug|Bus
-Post-it|Gelb
-Überstunden|Dunkel
-Flipchart|Stift
-Kantine|Mittwoch
-Du bist noch stumm!|Video
-Buzzword-Bingo|Englisch
-Zimmerpflanze im Büro|Vertrocknet
-IT-Hotline|Neustart
-Visitenkarte|Hosentasche
-Büroklammer|Biegen` },
-  { id: 'party', name: 'Party & Feiern', witzig: true, woerter: `
-Kater|Reue
-Polonaise|Schultern
-Bierpong|Becher
-Mitternachtssnack|Fettig
-Flaschendrehen|Kreis
-Nachbar klingelt|Uhrzeit
-DJ Ötzi|Mütze
-Nudelsalat|Mitbringen
-Den Ex anrufen|Fehler
-Konfetti|Monate
-Junggesellenabschied|Bauchladen
-Schlange vor dem Klo|Freundschaft
+Bewerbung|Lebenslauf|Begriff
+Visitenkarte|Name
+Büroklammer|Biegen
+Gehalt|Monatsende|Begriff
+Rente|Alt|Begriff
+Streik|Schild|Ereignis
+Urlaubsantrag|Datum|Begriff
+Mittagspause|Zwölf|Ereignis
+Telefonkonferenz|Stumm|Ereignis
+Notizzettel|Gelb
+Werkzeugkasten|Hammer
+Pförtner|Schranke|Person` },
+  { id: 'party', name: 'Party & Feiern', witzig: true, art: 'Gegenstand', woerter: `
+Kater|Reue|Körper
+Polonaise|Schultern|Aktivität
+Bierpong|Becher|Aktivität
+Flaschendrehen|Kreis|Aktivität
+DJ|Knöpfe|Person
+Nudelsalat|Mitbringen|Essen
+Konfetti|Schnipsel
+Junggesellenabschied|Bauchladen|Ereignis
 Discokugel|Glitzer
-Luftgitarre|Unsichtbar
-Mottoparty|Verkleidung
-Ballermann|Eimer
-Trinkspiel|Regeln
-Nach Hause ohne Tschüss|Verschwinden
+Luftgitarre|Unsichtbar|Aktivität
+Mottoparty|Verkleidung|Ereignis
+Ballermann|Eimer|Ort
+Trinkspiel|Regeln|Aktivität
 Fotobox|Requisiten
-Taxi um vier Uhr früh|Adresse
-Macarena|Hände
-Betrunkener Onkel|Hochzeit
-Jacken auf dem Bett|Haufen
-Wer bringt Eis mit?|Schmelzen
-Limbo|Tief
-Topfschlagen|Löffel
-Reise nach Jerusalem|Stühle
-Schaumparty|Nass
-Türsteher überreden|Schuhe
-Garderobenmarke|Nummer
+Taxi|Gelb|Fahrzeug
+Limbo|Tief|Aktivität
+Topfschlagen|Löffel|Aktivität
+Reise nach Jerusalem|Stühle|Aktivität
+Garderobe|Nummer|Ort
 Wunderkerze|Funken
-Geburtstag vergessen|Datum
-Wahrheit oder Pflicht|Geheimnis
+Geburtstag|Alter|Ereignis
+Wahrheit oder Pflicht|Geheimnis|Aktivität
 Hüpfburg|Socken
-Karneval|Bonbons
-Raclette|Pfännchen
-Bleigießen|Orakel
-Shots|Kurz
-After-Hour|Sonne
-Bowle|Obst
-Playlist-Streit|Kabel
-Schlafen auf der Couch|Rücken
-Wette verloren|Einsatz
-Überraschungsparty|Licht aus` },
-  { id: 'absurd', name: 'Völlig absurd', witzig: true, woerter: `
-Pinguin mit Regenschirm|Unnötig
-Oma auf dem Skateboard|Hüfte
-Aggressive Gans|Flucht
+Karneval|Bonbons|Ereignis
+Raclette|Pfännchen|Essen
+Bowle|Obst|Getränk
+Überraschungsparty|Licht|Ereignis
+Sekt|Korken|Getränk
+Cocktail|Schirmchen|Getränk
+Luftballon|Platzen
+Torte|Schicht|Essen
+Geschenk|Schleife
+Tanzfläche|Mitte|Ort
+Barkeeper|Schütteln|Person
+Feuerwerk|Himmel|Ereignis
+Hochzeit|Ring|Ereignis
+Strohhalm|Saugen
+Jägermeister|Hirsch|Getränk
+Shisha|Rauch
+Chips|Knacken|Essen
+Einladung|Karte
+Bierfass|Hahn` },
+  { id: 'absurd', name: 'Lustige Dinge', witzig: true, art: 'Gegenstand', woerter: `
 Furzkissen|Geräusch
-Toupet im Wind|Fliegen
-Nacktkatze|Kalt
-Einzelne Socke|Einsam
-Quietscheentchen|Wanne
-Unsichtbarer Freund|Gespräch
-Außerirdischer im Supermarkt|Fremd
-Singender Fisch an der Wand|Batterien
-Tanzende Banane|Krumm
-Schnurrbart zum Ankleben|Verkleidung
-Ziege auf dem Dach|Klettern
-Taube mit Brotring|Kette
-Sprechendes Navi|Wenden
-Hund mit Schuhen|Gang
-Achselhaar-Zopf|Flechten
-Gebrauchte Zahnseide|Faden
-Ninja im Altersheim|Lautlos
-Vegetarischer Vampir|Tomate
-Dinosaurier auf Rollschuhen|Bremsen
-Bärtiges Baby|Rasieren
-Klo mit Aussicht|Sitzen
-Kuh auf der Rolltreppe|Stufen
-Nilpferd im Tutu|Ballett
-Schwimmflügel für Fische|Sicherheit
-Kaktus-Umarmung|Aua
-Hamster mit Führerschein|Lenkrad
-Pudel mit Dauerwelle|Locken
-Aufblasbares Känguru|Luft
-Toaster mit WLAN|Update
-Pizza Ananas-Sauerkraut|Verbrechen
-Skelett auf Diät|Knochen
-Schnecke mit Raketenantrieb|Tempo
-Gartenzwerg-Armee|Marschieren
-Käse als Kopfkissen|Geruch
-Eichhörnchen mit Bankkonto|Sparen
-Geist mit Höhenangst|Schweben
-Pirat mit Seekrankheit|Übel
-Möwe klaut Pommes|Sturzflug
-Fußpilz-Sammlung|Zehen
 Gummihuhn|Quietschen
-Einbeiniger Tausendfüßler|Schuhe` },
-  { id: 'beziehung', name: 'Liebe & Familie', witzig: true, woerter: `
+Toupet|Wind
+Quietscheentchen|Wanne
+Klobrille|Sitzen
+Außerirdischer|Fremd|Figur
+Dinosaurier|Ausgestorben|Tier
+Ninja|Lautlos|Person
+Pirat|Papagei|Person
+Hula-Hoop|Hüfte
+Kuscheltier|Bett
+Clownsnase|Rot
+Marionette|Fäden
+Bauchredner|Puppe|Person
+Kitzeln|Lachen|Aktivität
+Schielen|Augen|Aktivität
+Purzelbaum|Rolle|Aktivität
+Grimasse|Zunge|Aktivität
+Kissenschlacht|Federn|Aktivität
+Wasserbombe|Werfen
+Tortenschlacht|Sahne|Aktivität
+Schlafwandler|Nachts|Person
+Hypnose|Pendel|Aktivität
+Handstand|Kopfüber|Aktivität
+Tollpatsch|Scherben|Person
+Nacktschnecke|Schleim|Tier
+Mops|Schnaufen|Tier
+Nacktkatze|Falten|Tier
+Gebiss|Glas
+Stelzen|Hoch
+Rassel|Baby
+Kaugummiblase|Platzen
+Schneeballschlacht|Winter|Aktivität
+Cowboy|Hut|Person
+Mumie|Klopapier|Figur
+Seiltänzer|Balance|Person
+Witz|Pointe|Begriff
+Bart|Männer|Körper
+Arschbombe|Spritzen|Aktivität` },
+  { id: 'beziehung', name: 'Liebe & Familie', witzig: true, art: 'Person', woerter: `
 Schwiegermutter|Besuch
-Erstes Date|Nervös
-Decke klauen|Nacht
-Kosename|Hase
-Möbelhaus zu zweit|Streit
-Familienfoto|Lächeln
-„Mir egal“ beim Essenbestellen|Entscheidung
-Heiratsantrag|Knie
-Kalte Füße im Bett|Schock
-Familien-Chatgruppe|Guten Morgen
-Dating-App|Wischen
-Weihnachten mit allen|Politik
-Vergessener Jahrestag|Blumen
-Partnertattoo|Ewig
-Geschwisterstreit|Vordersitz
-Elternabend|Kleine Stühle
-Schnarchender Partner|Sofa
-„Wir müssen reden“|Angst
-Brautstrauß|Fangen
-Fernbeziehung|Bahn
-Papawitz|Augenrollen
-Omas Kekse|Dose
-Pubertät|Tür
-Eheringe|Finger
-Fernseher-Streit|Knopf
-Romantisches Dinner|Kerze
-Zusammenziehen|Kartons
+Erstes Date|Nervös|Ereignis
+Kosename|Hase|Begriff
+Familienfoto|Lächeln|Gegenstand
+Heiratsantrag|Knie|Ereignis
+Bettdecke|Klauen|Gegenstand
+Familienchat|Handy|Begriff
+Dating-App|Wischen|Begriff
+Jahrestag|Blumen|Ereignis
+Geschwister|Streit
+Brautstrauß|Fangen|Gegenstand
+Fernbeziehung|Bahn|Begriff
+Pubertät|Tür|Begriff
+Ehering|Finger|Gegenstand
+Umzug|Kartons|Ereignis
 Beste Freundin|Geheimnis
-Hochzeitstanz|Üben
-Flitterwochen|Palme
-Stammbaum|Äste
-Ghosting|Stille
-Valentinstag|Rosen
-Zahnpastatube offen|Deckel
-Pärchenurlaub|Test
-Babyfon|Rauschen
-Erbtante|Nett sein
-Namen fürs Baby|Liste
-Knutschfleck|Schal
-Liebesbrief|Parfüm
-Speeddating|Glocke
-Klodeckel-Debatte|Oben
-Eifersucht|Handy
-Patchworkfamilie|Kompliziert` },
-  { id: 'laender', name: 'Länder & Städte', woerter: `
+Hochzeitstanz|Üben|Aktivität
+Flitterwochen|Palme|Ereignis
+Stammbaum|Äste|Begriff
+Valentinstag|Rosen|Ereignis
+Babyfon|Rauschen|Gegenstand
+Erbtante|Geld
+Zwillinge|Gleich
+Knutschfleck|Schal|Körper
+Liebesbrief|Parfüm|Gegenstand
+Eifersucht|Misstrauen|Gefühl
+Oma|Kekse
+Opa|Sessel
+Baby|Schlaflos
+Schnuller|Mund|Gegenstand
+Windel|Wechseln|Gegenstand
+Kinderwagen|Schieben|Gegenstand
+Kuss|Lippen|Aktivität
+Umarmung|Arme|Aktivität
+Scheidung|Anwalt|Ereignis
+Affäre|Heimlich|Begriff
+Trauzeuge|Rede
+Schwangerschaft|Bauch|Ereignis
+Romeo und Julia|Balkon|Figur
+Amor|Pfeil|Figur
+Enkel|Verwöhnen
+Haustier|Füttern|Tier` },
+  { id: 'laender', name: 'Länder & Städte', art: 'Ort', woerter: `
 Paris|Turm
 Italien|Stiefel
 Japan|Höflich
@@ -670,7 +635,7 @@ Pisa|Schief
 Transsilvanien|Biss
 München|Teuer
 Istanbul|Brücke` },
-  { id: 'musik', name: 'Musik & Instrumente', woerter: `
+  { id: 'musik', name: 'Musik & Instrumente', art: 'Instrument', woerter: `
 Blockflöte|Schmerzen
 Triangel|Ecke
 Schlagzeug|Nachbarn
@@ -681,55 +646,53 @@ Harfe|Engel
 Akkordeon|Ziehen
 Trompete|Backen
 E-Gitarre|Strom
-Oper|Glas
-Schlager|Klatschen
-Nationalhymne|Aufstehen
-Ohrwurm|Kopf
-Schallplatte|Kratzer
-Dirigent|Stock
-Boyband|Kreischen
-Last Christmas|Jährlich
-Bohemian Rhapsody|Lang
-Atemlos|Nacht
-Happy Birthday|Kerzen
+Oper|Glas|Ort
+Schlager|Klatschen|Musik
+Nationalhymne|Aufstehen|Musik
+Ohrwurm|Kopf|Musik
+Schallplatte|Kratzer|Gegenstand
+Dirigent|Stock|Person
+Boyband|Kreischen|Personengruppe
+Last Christmas|Jährlich|Musik
+Bohemian Rhapsody|Lang|Musik
+Happy Birthday|Kerzen|Musik
 Alphorn|Berg
-Techno|Bum
-Heavy Metal|Haare
-Kopfhörer|Verknotet
-Festival|Matsch
-Eurovision Song Contest|Punkte
-Beatles|Pilz
-Michael Jackson|Rückwärts
-Mozart|Kugel
-Chor|Gemeinsam
-Mikrofon|Test
-Jodeln|Echo
-Maultrommel|Zähne` },
-  { id: 'koerper', name: 'Körper & Gesundheit', woerter: `
+Techno|Bum|Musik
+Heavy Metal|Haare|Musik
+Kopfhörer|Verknotet|Gegenstand
+Festival|Matsch|Ereignis
+Eurovision Song Contest|Punkte|Ereignis
+Beatles|Pilz|Personengruppe
+Michael Jackson|Rückwärts|Person
+Mozart|Kugel|Person
+Chor|Gemeinsam|Personengruppe
+Mikrofon|Test|Gegenstand
+Jodeln|Echo|Aktivität` },
+  { id: 'koerper', name: 'Körper & Gesundheit', art: 'Körper', woerter: `
 Bauchnabel|Fusseln
 Ellenbogen|Ecke
 Schluckauf|Erschrecken
 Gänsehaut|Kalt
 Blinddarm|Überflüssig
 Weisheitszahn|Backe
-Gips|Unterschreiben
+Gips|Unterschreiben|Gegenstand
 Sonnenbrand|Krebs
 Zunge|Frech
 Achselhöhle|Kitzeln
 Glatze|Glänzen
 Augenbraue|Zupfen
 Muskelkater|Treppe
-Niesen|Gesundheit
+Niesen|Gesundheit|Aktivität
 Fieber|Glas
 Pickel|Drücken
 Ohrläppchen|Hängen
 Kniescheibe|Rund
 Mückenstich|Kratzen
-Pflaster|Abreißen
-Spritze|Wegschauen
-Zahnspange|Draht
-Blaue Flecken|Farbe
-Haare|Schlechter Tag
+Pflaster|Abreißen|Gegenstand
+Spritze|Wegschauen|Gegenstand
+Zahnspange|Draht|Gegenstand
+Blauer Fleck|Farbe
+Locken|Wickler
 Schnurrbart|Milch
 Gehirn|Nuss
 Fingerabdruck|Tatort
@@ -737,15 +700,15 @@ Doppelkinn|Foto
 Milchzahn|Wackeln
 Kleiner Zeh|Tischbein
 Magenknurren|Laut
-Gähnen|Ansteckend
+Gähnen|Ansteckend|Aktivität
 Rippe|Gitter
 Lachfalten|Alter` },
-  { id: 'natur', name: 'Natur & Wetter', woerter: `
+  { id: 'natur', name: 'Natur & Wetter', art: 'Natur', woerter: `
 Regenbogen|Topf
 Gewitter|Zählen
 Vulkan|Spucken
 Tornado|Drehen
-Schneemann|Karotte
+Schneemann|Karotte|Gegenstand
 Nordlicht|Grün
 Wasserfall|Rauschen
 Kaktus|Durst
@@ -775,43 +738,40 @@ Heuschnupfen|Frühling
 Pfütze|Gummi
 Sonnenfinsternis|Brille
 Fossil|Stein` },
-  { id: 'technik', name: 'Technik & Internet', woerter: `
-WLAN|Unsichtbar
+  { id: 'technik', name: 'Technik & Internet', art: 'Gegenstand', woerter: `
+WLAN|Unsichtbar|Begriff
 Selfie-Stick|Arm
-Emoji|Gesicht
-Algorithmus|Vorschlag
-Akku leer|Rot
+Emoji|Gesicht|Begriff
+Algorithmus|Vorschlag|Begriff
+Akku|Rot
 Drohne|Summen
 Roboter|Metall
-Cookies akzeptieren|Klicken
-Captcha|Ampel
 USB-Stick|Umdrehen
 Taschenrechner|Zahlen
 Satellit|Oben
 3D-Drucker|Schicht
 Smartwatch|Schritte
-Virenscanner|Schutz
-Streaming|Noch eine
-Podcast|Reden
-Meme|Lachen
-Katzenvideo|Zeit
+Computervirus|Schutz|Begriff
+Streaming|Noch eine|Begriff
+Podcast|Reden|Begriff
+Meme|Lachen|Begriff
+Katzenvideo|Zeit|Begriff
 Ladekabel|Zu kurz
 Alexa|Zuhören
 Taschenlampe|Batterie
-E-Scooter|Gehweg
-Künstliche Intelligenz|Schlau
-Bluescreen|Farbe
-Spam|Prinz
-Screenshot|Beweis
-QR-Code|Quadrat
-Wikipedia|Hausaufgaben
-Autokorrektur|Falsch
+E-Scooter|Gehweg|Fahrzeug
+Künstliche Intelligenz|Schlau|Begriff
+Spam|Prinz|Begriff
+Screenshot|Beweis|Begriff
+QR-Code|Quadrat|Begriff
+Wikipedia|Hausaufgaben|Begriff
+Rechtschreibung|Falsch|Begriff
 Windrad|Drehen
 Solaranlage|Dach
 Faxgerät|Piepen
-Hashtag|Zaun
-Livestream|Jetzt` },
-  { id: 'fahrzeuge', name: 'Fahrzeuge & Verkehr', woerter: `
+Hashtag|Zaun|Begriff
+Livestream|Jetzt|Begriff` },
+  { id: 'fahrzeuge', name: 'Fahrzeuge & Verkehr', art: 'Fahrzeug', woerter: `
 U-Boot|Druck
 Heißluftballon|Korb
 Traktor|Langsam
@@ -834,19 +794,19 @@ Müllauto|Früh
 Rolls-Royce|Reich
 Rikscha|Treten
 Schwebebahn|Elefant
-Blitzer|Foto
-Kreisverkehr|Runden
-Parklücke|Kurbeln
-Stau|Geduld
-Blinker|Vergessen
-Reifenpanne|Luft
-Einkaufswagen|Münze
+Blitzer|Foto|Gegenstand
+Kreisverkehr|Runden|Ort
+Parklücke|Kurbeln|Ort
+Stau|Geduld|Ereignis
+Blinker|Vergessen|Gegenstand
+Reifenpanne|Luft|Ereignis
+Einkaufswagen|Münze|Gegenstand
 Bagger|Loch
 Tretboot|Schwan
-Rolltreppe|Stehen
-Zebrastreifen|Vorsicht
-Warndreieck|Kofferraum` },
-  { id: 'kleidung', name: 'Kleidung & Mode', woerter: `
+Rolltreppe|Stehen|Ort
+Zebrastreifen|Vorsicht|Ort
+Warndreieck|Kofferraum|Gegenstand` },
+  { id: 'kleidung', name: 'Kleidung & Mode', art: 'Kleidung', woerter: `
 Krawatte|Knoten
 Bikini|Zwei
 Lederhose|Tracht
@@ -856,7 +816,6 @@ High Heels|Schmerzen
 Bademantel|Frotté
 Jogginghose|Kontrolle
 Strumpfhose|Laufmasche
-Unterhose|Drunter
 Rollkragenpullover|Hals
 Sonnenbrille|Cool
 Fliege|Hals
@@ -867,21 +826,21 @@ Hochzeitskleid|Einmal
 Crocs|Löcher
 Tennissocken|Weiß
 Handschuhe|Einer weg
-Ohrringe|Loch
-Perücke|Falsch
+Ohrringe|Loch|Gegenstand
+Perücke|Falsch|Gegenstand
 Regenjacke|Kapuze
 Bauchtasche|Tourist
 Skianzug|Toilette
 Kochmütze|Hoch
 Dirndl|Schleife
 Pelzmantel|Farbbeutel
-Reißverschluss|Klemmen
-Knopf|Faden
+Reißverschluss|Klemmen|Gegenstand
+Knopf|Faden|Gegenstand
 Schlaghose|Siebziger
 Weihnachtspullover|Hässlich
 Poncho|Loch
 Zwangsjacke|Umarmung` },
-  { id: 'promis', name: 'Berühmte Personen', woerter: `
+  { id: 'promis', name: 'Berühmte Personen', art: 'Person', woerter: `
 Albert Einstein|Zunge
 Angela Merkel|Raute
 Napoleon|Klein
@@ -916,112 +875,107 @@ Beethoven|Taub
 Isaac Newton|Apfel
 Cäsar|Salat
 Karl Lagerfeld|Zopf` },
-  { id: 'kindheit', name: 'Kindheit & Nostalgie', woerter: `
+  { id: 'kindheit', name: 'Kindheit & Nostalgie', art: 'Gegenstand', woerter: `
 Tamagotchi|Hunger
 Gameboy|Grau
 Kassettenrekorder|Bleistift
-Diddl-Maus|Tauschen
+Diddl-Maus|Tauschen|Figur
 Poesiealbum|Reime
 Furby|Unheimlich
 Lego|Barfuß
 Playmobil|Frisur
-Bobby-Car-Rennen|Hang
-Seilspringen|Reim
-Gummitwist|Beine
-Verstecken spielen|Zählen
+Seilspringen|Reim|Aktivität
+Gummitwist|Beine|Aktivität
+Verstecken|Zählen|Aktivität
 Schultüte|Süß
-Seepferdchen|Abzeichen
+Seepferdchen|Abzeichen|Begriff
 Kaufladen|Klein
 Puppenhaus|Möbel
 Murmeln|Rollen
 Jo-Jo|Schnur
-Überraschungsei|Schütteln
-Capri-Sonne|Strohhalm
-Brausepulver|Kribbeln
+Überraschungsei|Schütteln|Essen
+Capri-Sonne|Strohhalm|Getränk
+Brausepulver|Kribbeln|Essen
 Sandburg|Eimer
-Baumhaus|Leiter
+Baumhaus|Leiter|Ort
 Schaukelpferd|Vor und zurück
-Klingelstreich|Rennen
+Klingelstreich|Rennen|Aktivität
 Steckenpferd|Reiten
 Knete|Formen
 Seifenblasen|Platzen
-Drachen steigen lassen|Herbst
+Lenkdrachen|Herbst
 Teddybär|Kuscheln
-Klapprad|Halb
-Videothek|Zurückspulen
-Telefonzelle|Münzen
-Wassereis|Aufschneiden` },
-  { id: 'schule', name: 'Schule & Uni', woerter: `
+Klapprad|Halb|Fahrzeug
+Videothek|Zurückspulen|Ort
+Telefonzelle|Münzen|Ort
+Wassereis|Aufschneiden|Essen` },
+  { id: 'schule', name: 'Schule & Uni', art: 'Gegenstand', woerter: `
 Tafel|Quietschen
 Spickzettel|Klein
-Pausenbrot|Tauschen
-Klassenfahrt|Bus
-Hausmeister-Kiosk|Pause
+Pausenbrot|Tauschen|Essen
+Klassenfahrt|Bus|Ereignis
 Bunsenbrenner|Flamme
 Geodreieck|Winkel
 Zeugnis|Unterschrift
 Overheadprojektor|Folie
 Turnbeutel|Vergessen
-Elternsprechtag|Angst
-Hitzefrei|Jubel
-Nachsitzen|Strafe
+Elternsprechtag|Angst|Ereignis
+Hitzefrei|Jubel|Ereignis
+Nachsitzen|Strafe|Ereignis
 Radiergummi|Weg
 Füller|Patrone
-Vokabeltest|Zettel
-Bundesjugendspiele|Urkunde
-Abiball|Kleid
-Gedichtinterpretation|Blauer Vorhang
-Pythagoras|Quadrat
-Vertretungsstunde|Film
-Klassenclown|Lachen
-Streber|Erste Reihe
-Mensa|Schlange
-Hausarbeit in letzter Nacht|Kaffee
-WG-Putzplan|Ignorieren
+Vokabeltest|Zettel|Ereignis
+Bundesjugendspiele|Urkunde|Ereignis
+Abiball|Kleid|Ereignis
+Gedicht|Reim|Begriff
+Pythagoras|Quadrat|Person
+Klassenclown|Lachen|Person
+Streber|Erste Reihe|Person
+Mensa|Schlange|Ort
+Hausarbeit|Kaffee|Begriff
+Putzplan|WG
 Zirkel|Kreis
-Skelett im Bioraum|Knochen
-Schulbus|Hinten
-Sitzenbleiben|Nochmal
-Gruppenarbeit|Einer
-Hund fraß Hausaufgaben|Ausrede
-Schwänzen|Verstecken
-Völkerball|Abwerfen` },
-  { id: 'feste', name: 'Feste & Feiertage', woerter: `
-Adventskalender|Türchen
+Skelett|Biologie
+Schulbus|Hinten|Fahrzeug
+Sitzenbleiben|Nochmal|Ereignis
+Gruppenarbeit|Einer|Aktivität
+Hausaufgaben|Vergessen|Begriff
+Schwänzen|Verstecken|Aktivität
+Völkerball|Abwerfen|Aktivität` },
+  { id: 'feste', name: 'Feste & Feiertage', art: 'Ereignis', woerter: `
+Adventskalender|Türchen|Gegenstand
 Halloween|Klingeln
 Silvester|Knall
-Ostereier|Bunt
-Nikolaus|Stiefel
-Lametta|Früher
-Christkind|Glöckchen
-Maibaum|Klauen
+Ostereier|Bunt|Essen
+Nikolaus|Stiefel|Figur
+Lametta|Früher|Gegenstand
+Christkind|Glöckchen|Figur
+Maibaum|Klauen|Gegenstand
 Rosenmontag|Wagen
 Taufe|Wasser
 Konfirmation|Umschlag
 Muttertag|Frühstück
 Vatertag|Bollerwagen
-Adventskranz|Vier
-Weihnachtsmarkt|Tasse
-Krippe|Stroh
-Wichteln|Auslosen
-Geschenkpapier|Reißen
-Gutschein|Einfallslos
-Neujahrsvorsätze|Februar
+Adventskranz|Vier|Gegenstand
+Weihnachtsmarkt|Tasse|Ort
+Krippe|Stroh|Gegenstand
+Wichteln|Auslosen|Aktivität
+Geschenkpapier|Reißen|Gegenstand
+Gutschein|Einfallslos|Gegenstand
+Vorsätze|Februar|Begriff
 Polterabend|Scherben
 Goldene Hochzeit|Lang
 Richtfest|Dach
-Plätzchen backen|Mehl
-Weihnachtsgans|Ofen
-Lebkuchenhaus|Zuckerguss
-Kürbis|Gesicht
-April, April!|Glauben
-Tanz in den Mai|Nacht
+Plätzchen backen|Mehl|Aktivität
+Weihnachtsgans|Ofen|Essen
+Lebkuchenhaus|Zuckerguss|Essen
+Kürbis|Gesicht|Essen
+Aprilscherz|Glauben
 Einschulung|Tüte
-Fasching in der Schule|Cowboy
 Erntedankfest|Korb
-Räuchermännchen|Mund
-Lichterkette|Knoten` },
-  { id: 'gegenstand', name: 'Erfindungen & Kurioses', woerter: `
+Räuchermännchen|Mund|Gegenstand
+Lichterkette|Knoten|Gegenstand` },
+  { id: 'gegenstand', name: 'Erfindungen & Kurioses', art: 'Gegenstand', woerter: `
 Kompass|Norden
 Schatzkarte|Kreuz
 Lupe|Nah
@@ -1034,7 +988,6 @@ Lottoschein|Hoffnung
 Fernglas|Weit
 Voodoo-Puppe|Nadel
 Bumerang|Zurück
-Taucherglocke|Tief
 Falltür|Unten
 Tresor|Drehen
 Flaschenpost|Meer
@@ -1056,144 +1009,168 @@ Walkie-Talkie|Over
 Lavalampe|Blubbern
 Wasserpistole|Sommer
 Sparschwein|Hammer` },
-  { id: 'urlaub', name: 'Urlaubs-Chaos', witzig: true, woerter: `
-Koffer verloren|Band
-Buffetschlacht|Teller
-Animateur|Gute Laune
-Sonnencreme vergessen|Rot
-All-inclusive-Bändchen|Handgelenk
-Fähre verpasst|Winken
-Zelt im Sturm|Festhalten
-Durchfall in Ägypten|Eis
-Mit Händen und Füßen reden|Sprache
-Sand in der Badehose|Reiben
-Klatschen nach der Landung|Applaus
-Im Mittelsitz eingeklemmt|Armlehne
-Überteuertes Eis|Tourist
-Selfie am Abgrund|Kante
-Affe klaut Brille|Frech
-Roaming-Rechnung|Handy
-Jetlag|Drei Uhr
-Reiseübelkeit|Tüte
-Hotel sieht anders aus|Foto
-Baustelle vor dem Balkon|Meerblick
-Strandverkäufer|Kette
-Kamelreiten|Schaukeln
-Luftmatratze treibt ab|Horizont
-Reisepass abgelaufen|Schalter
-Postkarte kommt nach drei Monaten|Marke
-Navi führt ins Feld|Links
-Sind wir bald da?|Rückbank
-Bananenboot|Festhalten
-Dixi-Klo|Blau
-Souvenir-Magnet|Kühlschrank
-Mietwagen zerkratzt|Kaution
-Kakerlake im Hotelzimmer|Beine
-Schnorchel voller Wasser|Husten
-Wanderung in Flipflops|Bergwacht` },
-  { id: 'sprueche', name: 'Sprichwörter & Redensarten', witzig: true, woerter: `
-Tomaten auf den Augen|Blind
-Die Katze im Sack kaufen|Überraschung
-Ins Fettnäpfchen treten|Fuß
-Den Nagel auf den Kopf treffen|Genau
-Schmetterlinge im Bauch|Kribbeln
-Der frühe Vogel fängt den Wurm|Wecker
-Perlen vor die Säue|Verschwendung
-Die beleidigte Leberwurst|Schmollen
-Einen Bären aufbinden|Lüge
-Da steppt der Bär|Tanz
-Den Löffel abgeben|Ende
-Auf den Hund gekommen|Pleite
-Ich verstehe nur Bahnhof|Gleis
-Alles in Butter|Gut
-Das ist mir Wurst|Egal
-Schwein gehabt|Glück
-Unter dem Pantoffel stehen|Zuhause
-Aus dem Nähkästchen plaudern|Geheim
-Wer anderen eine Grube gräbt|Schaufel
-Elefant im Porzellanladen|Scherben
-Zwei Fliegen mit einer Klappe|Doppelt
-Die Kirche im Dorf lassen|Übertreiben
-Kalte Füße bekommen|Rückzug
-Ins Gras beißen|Kauen
-Hals über Kopf|Eilig
-Auf Wolke sieben|Oben
-Morgenstund hat Gold im Mund|Reich
-Seinen Senf dazugeben|Meinung
-Jemandem die Daumen drücken|Hoffen
-Den Kopf in den Sand stecken|Vogel
-Eulen nach Athen tragen|Unnötig
-Blau machen|Montag
-Um den heißen Brei reden|Umweg
-Lügen haben kurze Beine|Rennen` },
-  { id: 'superkraft', name: 'Nutzlose Superkräfte', witzig: true, woerter: `
-Mit Tauben reden|Brot
-Immer die langsamste Schlange wählen|Kasse
-Zwei Zentimeter schweben|Knapp
-Toast riechen können|Morgen
-Unsichtbar, aber nur im Dunkeln|Schalter
-Socken-Telepathie|Paar
-Eine Minute in die Zukunft sehen|Kurz
-Lauwarmes Wasser erzeugen|Hahn
-Gedanken von Goldfischen lesen|Blubb
-Haare in Zeitlupe wachsen lassen|Geduld
-Im Stehen schlafen|Pferd
-Mit den Ohren wackeln|Kopf
-Jeden Parkplatz knapp verpassen|Blinker
-Käse durch Blicke schmelzen|Augen
-Nur rückwärts fliegen|Spiegel
-Superstärke im kleinen Finger|Gurkenglas
-Mit Pflanzen streiten|Gießen
-Regen, aber nur über sich selbst|Wolke
-Laser aus dem Bauchnabel|Licht
-Immer wissen, wie spät es war|Uhr
-Durch offene Türen gehen|Rahmen
-Leuchtende Nase|Rentier
-Jeden Witz vorher kennen|Pointe
-Seifenblasen rülpsen|Bauch
-Joghurtdeckel sauber öffnen|Lecken
-Sich in eine Topfpflanze verwandeln|Fensterbank
-USB-Stick sofort richtig einstecken|Erster Versuch
-Unzerstörbare Fingernägel|Kratzen
-Kaugummi ewig kauen|Kiefer
-Ampeln auf Rot stellen|Warten
-Schneller Blinzeln|Lider
-Nudeln perfekt abmessen|Portion
-Klopapier teleportieren|Rettung
-Zeitreise zum letzten Montag|Kalender` },
-  { id: 'supermarkt', name: 'Supermarkt-Wahnsinn', witzig: true, woerter: `
-Kassenband-Trennstab|Grenze
-Zweite Kasse bitte!|Sprint
-Einkaufszettel vergessen|Daheim
-Wagen mit kaputtem Rad|Links
-Pfandbon|Reichtum
-Hungrig einkaufen|Zu viel
-Quengelware|Augenhöhe
-Rentner zahlt mit Kleingeld|Cent
-Eier kontrollieren|Aufklappen
-Avocado drücken|Daumen
-Gratisprobe|Zahnstocher
-Payback-Karte|Frage
-Klopapier hamstern|Panik
-Tiefkühlpizza-Regal|Beschlagen
-Aufbackbrötchen|Zange
-Tüte geht nicht auf|Finger
-Etwas im falschen Regal ablegen|Heimlich
-Kind schreit im Gang|Boden
-Selbstbedienungskasse|Hilfe
-Wassermelone abklopfen|Klang
-Obst wiegen vergessen|Rückweg
-Lebkuchen im August|Zu früh
-Ladendetektiv|Unauffällig
-Aktionsware Schlauchboot|Mittwoch
-Joghurt kurz vor Ablauf|Rabatt
-Wurstscheibe für Kinder|Gesicht
-Umgefallenes Dosenregal|Pyramide
-Vordrängler|Nur schnell
-Tasche reißt|Orangen
-Feierabend-Gedränge|Achtzehn Uhr
-Bon wird immer länger|Papier
-Kaputtes Gurkenglas|Wischen
-Ex vor dem Tiefkühlfach|Ducken
-Weinflasche nach Etikett kaufen|Schön` },
-].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));
+  { id: 'urlaub', name: 'Urlaub & Reisen', witzig: true, art: 'Gegenstand', woerter: `
+Koffer|Rollen
+Buffet|Teller|Essen
+Animateur|Gute Laune|Person
+Sonnencreme|Rücken
+Fähre|Winken|Fahrzeug
+Zelt|Aufbauen
+Strand|Handtuch|Ort
+Liegestuhl|Klappen
+Reisepass|Stempel
+Postkarte|Marke
+Souvenir|Kühlschrank
+Mietwagen|Kaution|Fahrzeug
+Kamelreiten|Schaukeln|Aktivität
+Schnorchel|Atmen
+Bananenboot|Festhalten|Fahrzeug
+Dixi-Klo|Blau|Ort
+Hotel|Schlüssel|Ort
+Jugendherberge|Etagenbett|Ort
+Rucksack|Schwer
+Schlafsack|Reißverschluss
+Jetlag|Uhr|Körper
+Stadtplan|Falten
+Reiseführer|Regenschirm
+Flugzeug|Flügel|Fahrzeug
+Stewardess|Tomatensaft|Person
+Pool|Chlor|Ort
+Sonnenschirm|Schatten
+Sonnenuntergang|Romantisch|Natur
+Kokosnuss|Hart|Essen
+Palme|Insel|Natur
+Cocktailbar|Abend|Ort
+Meer|Salz|Ort
+Skilift|Bügel
+Safari|Jeep|Aktivität
+Navi|Wenden
+Zoll|Fragen|Ort
+Wohnwagen|Anhänger|Fahrzeug
+Ferienwohnung|Selbst kochen|Ort
+Handgepäck|Klein
+Flip-Flops|Zehen|Kleidung
+Surfbrett|Welle
+Seekrankheit|Übel|Körper` },
+  { id: 'gefuehle', name: 'Gefühle & Verhalten', witzig: true, art: 'Gefühl oder Eigenschaft', woerter: `
+Angst|Dunkel
+Langeweile|Sonntag
+Heimweh|Zuhause
+Lampenfieber|Bühne
+Schadenfreude|Lachen
+Neid|Nachbar
+Wut|Rot
+Glück|Klee
+Ungeduld|Warten
+Faulheit|Sofa
+Stolz|Brust
+Scham|Boden
+Hunger|Loch
+Müdigkeit|Augen
+Ekel|Nase
+Höhenangst|Unten
+Geiz|Sparen
+Verliebtheit|Bauch
+Stress|Termin
+Sehnsucht|Fern
+Vorfreude|Bald
+Überraschung|Plötzlich
+Trauer|Schwarz
+Mut|Löwe
+Schüchternheit|Leise
+Neugier|Schlüsselloch
+Albtraum|Schreien|Ereignis
+Fluchen|Wort|Aktivität
+Träumen|Nacht|Aktivität
+Flirten|Zwinkern|Aktivität
+Angeben|Muskeln|Aktivität
+Schmollen|Lippe|Aktivität
+Petzen|Lehrer|Aktivität
+Schummeln|Karten|Aktivität
+Tanzen|Füße|Aktivität
+Streiten|Laut|Aktivität
+Kuscheln|Decke|Aktivität
+Klatschen|Hände|Aktivität
+Pfeifen|Lippen|Aktivität
+Flüstern|Ohr|Aktivität` },
+  { id: 'superkraft', name: 'Superhelden & Superkräfte', witzig: true, art: 'Fähigkeit', woerter: `
+Fliegen|Oben
+Unsichtbarkeit|Weg
+Gedankenlesen|Kopf
+Zeitreise|Uhr
+Superstärke|Muskeln
+Röntgenblick|Knochen
+Teleportation|Schnell
+Unsterblichkeit|Ewig
+Superman|Umhang|Figur
+Hulk|Grün|Figur
+Iron Man|Rüstung|Figur
+Thor|Hammer|Figur
+Wonder Woman|Lasso|Figur
+Captain America|Schild|Figur
+Catwoman|Krallen|Figur
+Wolverine|Krallen|Figur
+Joker|Grinsen|Figur
+Robin|Zweiter|Figur
+Aquaman|Fische|Figur
+Flash|Blitz|Figur
+Black Panther|Anzug|Figur
+Deadpool|Witze|Figur
+Hellsehen|Kugel
+Gestaltwandler|Verkleidung|Figur
+Laseraugen|Rot
+Telekinese|Löffel
+Wunderheilung|Hände
+Superschurke|Lachen|Figur
+Geheimidentität|Brille|Begriff
+Superheldenkostüm|Eng|Kleidung
+Geheimversteck|Höhle|Ort
+Batmobil|Schwarz|Fahrzeug
+Feuerspucken|Heiß
+Unterwasseratmung|Kiemen
+Kraftfeld|Schutz
+Klonen|Doppelt
+Schrumpfen|Klein
+Zaubertrank|Kessel|Getränk` },
+  { id: 'supermarkt', name: 'Supermarkt & Einkaufen', witzig: true, art: 'Gegenstand', woerter: `
+Kasse|Schlange|Ort
+Einkaufszettel|Vergessen
+Kassenbon|Papier
+Kassenband|Rollen
+Warentrenner|Grenze
+Pfandautomat|Flaschen
+Gratisprobe|Zahnstocher|Essen
+Tiefkühlpizza|Ofen|Essen
+Ladendetektiv|Unauffällig|Person
+Sonderangebot|Rot|Begriff
+Einkaufstasche|Tragen
+Plastiktüte|Rascheln
+Wursttheke|Scheibe|Ort
+Käsetheke|Geruch|Ort
+Brötchen|Morgens|Essen
+Milch|Kuh|Getränk
+Eier|Karton|Essen
+Butter|Weich|Essen
+Mehl|Staub|Essen
+Zucker|Süß|Essen
+Nudeln|Kochen|Essen
+Ketchup|Flasche|Essen
+Tiefkühltruhe|Kalt
+Obstwaage|Knopf
+Kleingeld|Zählen
+EC-Karte|Geheim
+Rabatt|Prozent|Begriff
+Mindesthaltbarkeitsdatum|Ablauf|Begriff
+Regal|Reihe
+Klopapier|Panik
+Gummibärchen|Tüte|Essen
+Schokolade|Schmelzen|Essen
+Kiosk|Ecke|Ort
+Wochenmarkt|Stand|Ort
+Schaufenster|Puppe|Ort
+Umkleidekabine|Vorhang|Ort
+Umtausch|Quittung|Aktivität
+Online-Shopping|Paket|Aktivität
+Ladendieb|Jacke|Person
+Drogerie|Shampoo|Ort` },
+].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')).map(([w, h, a]) => [w, h, a || k.art]) }));
