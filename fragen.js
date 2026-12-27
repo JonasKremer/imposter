@@ -27,7 +27,17 @@ Was riecht für dich richtig gut?|Welchen Geruch hältst du keine Minute aus?
 Welche Jahreszeit magst du am liebsten?|In welchem Monat hast du die schlechteste Laune?
 Welche Angewohnheit willst du loswerden?|Welche Angewohnheit stört dich bei anderen?
 Wie viele ungelesene Nachrichten hast du gerade?|Wie viele Fotos hast du heute gemacht?
-Was machst du beim Autofahren oder in der Bahn?|Was machst du unter der Dusche?` },
+Was machst du beim Autofahren oder in der Bahn?|Was machst du unter der Dusche?
+Was hängt bei dir an der Wand?|Was steht bei dir im Keller herum?
+Was machst du, wenn du nicht einschlafen kannst?|Was machst du, wenn du auf jemanden warten musst?
+Was nervt dich an deinen Nachbarn?|Was nervt dich an deiner Wohnung?
+Was hast du heute schon geschafft?|Was hättest du heute eigentlich machen sollen?
+Welches Emoji benutzt du am häufigsten?|Welches Emoji findest du schrecklich?
+Wem hast du zuletzt geschrieben?|Mit wem hast du zuletzt gestritten?
+Welches Gerät könntest du nicht entbehren?|Welches Gerät hast du gekauft und nie benutzt?
+Womit belohnst du dich nach einem harten Tag?|Womit startest du in einen guten Tag?
+Was steht ganz oben auf deiner To-do-Liste?|Was steht ganz oben auf deiner Wunschliste?
+Was ist auf deinem Handy-Hintergrund zu sehen?|Was hast du zuletzt fotografiert?` },
   { id: 'f-ich', name: 'Ganz persönlich', woerter: `
 Wovor hast du am meisten Angst?|Worüber hast du zuletzt laut gelacht?
 Worauf bist du richtig stolz?|Was kriegst du einfach nicht hin?
@@ -60,7 +70,17 @@ Auf einer Skala von 1 bis 10: Wie gut siehst du aus?|Auf einer Skala von 1 bis 1
 Auf einer Skala von 1 bis 10: Wie zufrieden bist du mit deinem Job oder der Schule?|Auf einer Skala von 1 bis 10: Wie faul bist du?
 Auf einer Skala von 1 bis 10: Wie selbstbewusst bist du?|Auf einer Skala von 1 bis 10: Wie schüchtern bist du bei Fremden?
 Auf einer Skala von 1 bis 10: Wie nachtragend bist du?|Auf einer Skala von 1 bis 10: Wie neugierig bist du?
-Wie viele Euro hast du mal für etwas völlig Unnötiges ausgegeben?|Wie viele Euro möchtest du im Monat verdienen?` },
+Wie viele Euro hast du mal für etwas völlig Unnötiges ausgegeben?|Wie viele Euro möchtest du im Monat verdienen?
+Wofür bist du dankbar?|Worauf könntest du locker verzichten?
+Was hat dich dieses Jahr am meisten überrascht?|Was hat dich dieses Jahr am meisten genervt?
+Welchen Rat hättest du besser befolgt?|Welchen Rat gibst du anderen ständig?
+Was hast du von deiner Mutter geerbt?|Was machst du ganz anders als deine Eltern?
+Wer bringt dich immer zum Lachen?|Wer bringt dich immer zur Weißglut?
+Was gibt dir Energie?|Was raubt dir Energie?
+Mit welchem Wort würdest du dich beschreiben?|Mit welchem Wort würde dich dein Ex beschreiben?
+Was wolltest du schon immer lernen?|Was hast du gelernt und nie wieder gebraucht?
+Welche Regel brichst du regelmäßig?|Welche Regel ist dir heilig?
+Wofür würdest du nachts um vier aufstehen?|Wofür würdest du nie eine Party verlassen?` },
   { id: 'f-zahlen', name: 'Zahlen & Schätzen', woerter: `
 Wie viele Paar Schuhe hast du?|Wie viele Pflanzen hast du?
 Wie alt möchtest du werden?|Ab welchem Alter findest du jemanden alt?
@@ -83,7 +103,17 @@ Wie oft in der Woche bestellst du Essen?|Wie oft in der Woche machst du Sport?
 Wie viele Kinder möchtest du haben?|Wie viele Haustiere hättest du gern?
 Wie viele Wecker stellst du dir?|Wie viele Tabs hast du im Browser offen?
 Wie viele Tage trägst du dieselbe Jeans?|Wie viele Tage hältst du eine Diät durch?
-Wie viele Euro hast du gerade in bar dabei?|Wie viele Euro war dein teuerstes T-Shirt wert?` },
+Wie viele Euro hast du gerade in bar dabei?|Wie viele Euro war dein teuerstes T-Shirt wert?
+Wie viele Pullover besitzt du?|Wie viele Tassen stehen in deinem Schrank?
+Wie viele Stunden warst du am längsten am Stück wach?|Wie viele Stunden hast du am längsten auf einen Zug oder Flug gewartet?
+Wie viele Apps hast du auf dem Handy?|Wie viele Telefonnummern kannst du auswendig?
+Wie viele Kilometer läufst du höchstens zu Fuß, bevor du ein Taxi nimmst?|Wie viele Kilometer würdest du für ein gutes Konzert fahren?
+Wie viele Euro würdest du einem Freund leihen?|Wie viele Euro zahlst du höchstens für einen Haarschnitt?
+Wie viele Bücher hast du dieses Jahr gelesen?|Wie viele Serien hast du dieses Jahr geschaut?
+Wie viele Sprachen möchtest du sprechen können?|Wie viele Instrumente hast du schon ausprobiert?
+Auf einer Skala von 1 bis 10: Wie gern gehst du auf Partys?|Auf einer Skala von 1 bis 10: Wie gern stehst du früh auf?
+Auf einer Skala von 1 bis 10: Wie geduldig bist du?|Auf einer Skala von 1 bis 10: Wie abergläubisch bist du?
+Auf einer Skala von 1 bis 10: Wie gern magst du Kinder?|Auf einer Skala von 1 bis 10: Wie gern magst du Katzen?` },
   { id: 'f-essen', name: 'Essen & Trinken', woerter: `
 Was ist dein Lieblingsessen?|Welches Essen konntest du als Kind nicht ausstehen?
 Was willst du auf keinen Fall auf deiner Pizza?|Was muss unbedingt auf deine Pizza?
@@ -104,7 +134,15 @@ Aus welchem Land magst du das Essen am liebsten?|Aus welchem Land findest du das
 Was isst du bei Liebeskummer?|Was isst du, wenn du dich gesund ernähren willst?
 Welche Chipssorte kaufst du am liebsten?|Welche Chipssorte würdest du verbieten?
 Was bringst du zur Grillparty mit?|Was kochst du, wenn deine Schwiegereltern kommen?
-Welches Essen isst du nur mit den Händen?|Welches Essen würdest du nie im Bus essen?` },
+Welches Essen isst du nur mit den Händen?|Welches Essen würdest du nie im Bus essen?
+Was isst du, wenn du keine Lust zum Kochen hast?|Was kochst du, wenn du jemanden beeindrucken willst?
+Welches Fast Food magst du am liebsten?|Welches Fast Food würdest du nie wieder essen?
+Was trinkst du beim Feiern?|Was trinkst du am Morgen danach?
+Welches Gewürz benutzt du ständig?|Welches Gewürz schmeckt für dich nach Seife?
+Was klaust du anderen vom Teller?|Was lässt du auf dem Teller liegen?
+Was kommt bei dir aufs Brot?|Was kommt bei dir in den Salat?
+Welches Gericht kocht deine Mutter am besten?|Welches Gericht aus der Kantine fandest du furchtbar?
+Welchen Kuchen wünschst du dir zum Geburtstag?|Welchen Kuchen rührst du nicht an?` },
   { id: 'f-frueher', name: 'Kindheit & Schule', woerter: `
 Was wolltest du als Kind werden?|Welchen Beruf hättest du heute gern?
 Welches Schulfach war dein liebstes?|In welchem Schulfach warst du am schlechtesten?
@@ -123,7 +161,17 @@ Was hast du als Kind gesammelt?|Was hast du als Kind kaputt gemacht?
 Welches Spiel hast du früher draußen gespielt?|Welches Brettspiel hast du früher gespielt?
 Welche Ausrede hattest du für fehlende Hausaufgaben?|Welche Ausrede benutzt du, wenn du zu spät kommst?
 Wie alt warst du beim ersten Kuss?|Wie alt warst du, als du zum ersten Mal verliebt warst?
-Woran hast du als Kind geglaubt?|Was hast du als Kind falsch verstanden?` },
+Woran hast du als Kind geglaubt?|Was hast du als Kind falsch verstanden?
+Welcher Lehrer ist dir in Erinnerung geblieben und warum?|Welcher Mitschüler ist dir in Erinnerung geblieben und warum?
+Was hattest du in deinem Kinderzimmer?|Was hattest du in deinem Schulranzen?
+Was hast du mit deinem Taschengeld gekauft?|Was hast du von deinem ersten Gehalt gekauft?
+Was musstest du zu Hause immer helfen?|Was durftest du zu Hause nie?
+Wohin seid ihr mit deiner Familie in den Urlaub gefahren?|Wohin ging deine schönste Klassenfahrt?
+Als was hast du dich an Karneval verkleidet?|Als was würdest du dich heute verkleiden?
+Was hast du als Kind heimlich gemacht?|Was hast du als Kind zusammen mit Oma oder Opa gemacht?
+Was war dein größter Unfall als Kind?|Was war dein größter Erfolg als Kind?
+Welches Haustier hattest du als Kind?|Welches Tier hat dich schon mal gebissen?
+Welches Essen musstest du als Kind aufessen?|Welches Essen hast du dir als Kind immer gewünscht?` },
   { id: 'f-reisen', name: 'Reisen & Freizeit', woerter: `
 In welches Land würdest du auswandern?|In welches Land würdest du nie reisen?
 Was vergisst du immer beim Kofferpacken?|Was packst du für den Urlaub ein und benutzt es nie?
@@ -140,7 +188,17 @@ Mit welchem Promi würdest du verreisen?|Mit welchem Promi würdest du im Aufzug
 Was machst du am Strand?|Was machst du beim Wandern?
 Wohin würdest du spontan übers Wochenende fahren?|Wohin würdest du in die Flitterwochen fahren?
 Welche Sprache würdest du gern können?|Welche Sprache klingt für dich am lustigsten?
-Was steht auf deiner Bucketlist?|Was hast du dich schon mal getraut, worauf du stolz bist?` },
+Was steht auf deiner Bucketlist?|Was hast du dich schon mal getraut, worauf du stolz bist?
+Was war dein schönster Urlaub?|Was war dein schlimmster Urlaub?
+Was bestellst du an der Strandbar?|Was bestellst du an der Skihütte?
+Welche Sehenswürdigkeit willst du unbedingt sehen?|Welche Sehenswürdigkeit hat dich enttäuscht?
+Mit wem würdest du nie wieder verreisen?|Mit wem würdest du sofort eine Weltreise machen?
+Was machst du auf langen Autofahrten?|Was machst du abends im Hotel?
+Was hast du auf einer Reise mal verloren?|Was hast du auf einer Reise zu viel bezahlt?
+Welchen Sport würdest du gern beherrschen?|Bei welchem Sport hast du dich blamiert?
+Welches Souvenir steht bei dir zu Hause?|Welches Spiel hast du zu Hause im Schrank?
+Worauf freust du dich im Sommer?|Worauf freust du dich im Winter?
+Was machst du im Schwimmbad als Erstes?|Was machst du im Freizeitpark als Erstes?` },
   { id: 'f-medien', name: 'Filme, Musik & Stars', woerter: `
 Welchen Film kannst du mitsprechen?|Bei welchem Film schläfst du ein?
 Bei welchem Song tanzt du sofort los?|Welchen Song kannst du nicht mehr hören?
@@ -157,7 +215,17 @@ Welches Lied ist dein peinlichster Lieblingssong?|Welches Lied macht dich trauri
 Welchen Superhelden findest du am coolsten?|Welchen Superhelden findest du langweilig?
 In welcher Show würdest du mitmachen?|Welche Show schaust du heimlich?
 Welches Buch hast du zuletzt gelesen?|Welches Buch musstest du in der Schule lesen?
-Welchen Promi würdest du zum Bundeskanzler wählen?|Welchen Promi hättest du gern als Mitbewohner?` },
+Welchen Promi würdest du zum Bundeskanzler wählen?|Welchen Promi hättest du gern als Mitbewohner?
+Welche Serie könntest du immer wieder schauen?|Welche Serie finden alle toll, nur du nicht?
+Welches Lied war dein letzter Ohrwurm?|Welches Lied hörst du, wenn du wütend bist?
+Welcher Film hat dich als Kind verstört?|Welchen Film hast du im Kino gesehen und bereut?
+Welchem Promi folgst du auf Social Media?|Welchem Promi würdest du gern mal die Meinung sagen?
+Welches Konzert war dein bestes?|Zu welchem Konzert würde man dich nie kriegen?
+In welchem Film würdest du gern leben?|In welchem Film würdest du als Erster sterben?
+Welche Zeichentrickfigur ähnelt dir?|Welche Zeichentrickfigur hat dich als Kind genervt?
+Mit welcher Serienfigur wärst du gern befreundet?|Welche Serienfigur könntest du ohrfeigen?
+Worüber würdest du einen Podcast machen?|Worüber hast du zuletzt ein Video geschaut?
+Welches Instrument würdest du gern spielen?|Welches Instrument kannst du nicht mehr hören?` },
   { id: 'f-waswaere', name: 'Was wäre, wenn …', woerter: `
 Was würdest du mit einer Million Euro machen?|Was würdest du mit 1000 Euro machen?
 Welche Superkraft hättest du gern?|Welche Superkraft könntest du überhaupt nicht gebrauchen?
@@ -174,7 +242,19 @@ Was würdest du klauen, wenn es straffrei wäre?|Was würdest du nie weggeben, e
 Was würdest du dir von einer Fee wünschen?|Was würdest du deinem schlimmsten Feind wünschen?
 Welcher Name würde besser zu dir passen?|Wie würdest du dein Kind nennen?
 Was würde auf deinem Grabstein stehen?|Was würde auf deinem T-Shirt stehen?
-Welchen Beruf könntest du nie machen?|Welchen Beruf würdest du für einen Tag ausprobieren?` },
+Welchen Beruf könntest du nie machen?|Welchen Beruf würdest du für einen Tag ausprobieren?
+Was würdest du tun, wenn du morgen berühmt aufwachst?|Was würdest du tun, wenn du morgen dein ganzes Geld verlierst?
+Was würdest du tun, wenn du die Zeit anhalten könntest?|Was würdest du tun, wenn du fliegen könntest?
+Welchen Laden würdest du eröffnen?|In welchem Laden würdest du dich einschließen lassen?
+Wofür würdest du ins Gefängnis kommen?|Wofür würdest du einen Preis gewinnen?
+Was würdest du auf eine riesige Plakatwand schreiben?|Was würdest du in eine Flaschenpost schreiben?
+Was würdest du in deinem Traumhaus einbauen?|Was würdest du in deinen Bunker mitnehmen?
+Welche Schlagzeile würde über dich in der Zeitung stehen?|Welcher Satz würde in deinem Glückskeks stehen?
+Was würdest du fragen, wenn du einem Außerirdischen begegnest?|Was würdest du fragen, wenn dein Haustier sprechen könnte?
+Was würdest du als König als Erstes verbieten?|Was würdest du als König als Erstes verschenken?
+Was würdest du machen, wenn du nie wieder arbeiten müsstest?|Was würdest du machen, wenn dich einen Tag lang niemand erkennt?
+Welche Olympiadisziplin würdest du gewinnen?|Welche Quizkategorie würdest du verlieren?
+Womit würdest du bei „Das Supertalent“ auftreten?|Womit würdest du bei „Wetten, dass ..?“ scheitern?` },
   { id: 'f-peinlich', name: 'Peinliche Wahrheiten', woerter: `
 Was ist dir zuletzt peinlich gewesen?|Was ist dir zuletzt richtig gut gelungen?
 Wobei wurdest du schon mal erwischt?|Wobei hast du dich schon mal verletzt?
@@ -191,7 +271,17 @@ Wie viele Tage hast du mal nicht geduscht?|Wie viele Tage hast du mal kein Wort 
 Welche schlechte Angewohnheit hast du im Bad?|Welche schlechte Angewohnheit hast du beim Essen?
 Womit könnte man dich erpressen?|Womit kann man dir eine Freude machen?
 Wovor ekelst du dich?|Was finden andere eklig, du aber nicht?
-Welche Frisur bereust du?|Welchen Kauf bereust du?` },
+Welche Frisur bereust du?|Welchen Kauf bereust du?
+Was hast du schon mal kaputt gemacht und nicht zugegeben?|Was hast du schon mal gefunden und behalten?
+Was war deine peinlichste Phase?|Was war dein peinlichstes Hobby?
+Was hast du schon mal in der Öffentlichkeit laut gesagt und bereut?|Was wolltest du schon mal sagen und hast dich nicht getraut?
+Bei wem hast du dich schon mal blamiert?|Bei wem hast du dich schon mal heimlich beschwert?
+Was tust du so, als ob du es verstehst?|Was tust du so, als ob es dir gefällt?
+Was sollte niemand auf deinem Handy finden?|Was sollte niemand unter deinem Bett finden?
+Was hast du schon mal betrunken gekauft oder bestellt?|Was hast du schon mal vor Wut weggeworfen?
+Welche Nachricht hast du zu spät beantwortet?|Welche Nachricht hättest du lieber nie geschickt?
+Welches Geschenk hast du heimlich weiterverschenkt?|Welches Geschenk hast du in letzter Minute gekauft?
+Wovor drückst du dich immer?|Worin übertreibst du immer?` },
   { id: 'f-spicy', name: 'Spicy', ab18: true, woerter: `
 Wen hier findest du am attraktivsten?|Wen hier würdest du beim ersten Date sitzen lassen?
 Wen hier würdest du küssen?|Mit wem hier hältst du es keine Woche in einer WG aus?
@@ -308,5 +398,15 @@ Wie lange war deine längste Durststrecke?|Wie lange war deine längste Beziehun
 Was darf in deinem Schlafzimmer nicht fehlen?|Was darf auf keinen Fall in dein Schlafzimmer?
 Welche Eigenschaft findest du sexy?|Welche Eigenschaft findest du unerträglich?
 Was denkst du beim ersten Kuss?|Was denkst du, wenn sich jemand auszieht?
-Womit kann man dich verführen?|Womit kann man dich im Bett vergraulen?` },
+Womit kann man dich verführen?|Womit kann man dich im Bett vergraulen?
+Was hat dich zuletzt so richtig heiß gemacht?|Was hat dich zuletzt beim Date gelangweilt?
+Was flüsterst du jemandem ins Ohr?|Was rufst du, wenn es richtig gut ist?
+Was ist dein Trick, um jemanden rumzukriegen?|Was ist dein Trick, um jemanden loszuwerden?
+Was ziehst du beim Strip-Poker als Erstes aus?|Was behältst du im Bett immer an?
+Welches Date würdest du gern wiederholen?|Welches Date würdest du gern vergessen?
+Was machst du beim Vorspiel am liebsten?|Was machst du beim Sexting am liebsten?
+Womit könnte dich jemand im Schlafzimmer überraschen?|Womit könnte dich jemand im Schlafzimmer verjagen?
+Wie viele Tage nach der Trennung hattest du wieder ein Date?|Wie viele Tage war deine kürzeste Beziehung lang?
+Wie viele Leute hier hast du schon mal geküsst?|Wie viele Leute hier wissen von deinem letzten Date?
+Auf einer Skala von 1 bis 10: Wie abenteuerlustig bist du im Bett?|Auf einer Skala von 1 bis 10: Wie nervös bist du vor dem ersten Mal mit jemandem?` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));
