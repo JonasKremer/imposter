@@ -38,7 +38,7 @@ Welches Gerät könntest du nicht entbehren?|Welches Gerät hast du gekauft und 
 Womit belohnst du dich nach einem harten Tag?|Womit startest du in einen guten Tag?
 Was steht ganz oben auf deiner To-do-Liste?|Was steht ganz oben auf deiner Wunschliste?
 Was ist auf deinem Handy-Hintergrund zu sehen?|Was hast du zuletzt fotografiert?
-Was machst du unter der Dusche?|Was machst du im Wartezimmer?` },
+Was machst du allein im Aufzug?|Was machst du auf einer Familienfeier?` },
   { id: 'f-ich', name: 'Ganz persönlich', woerter: `
 Wovor hast du am meisten Angst?|Worüber hast du zuletzt laut gelacht?
 Worauf bist du richtig stolz?|Was hast du im Kindergarten gelernt?
