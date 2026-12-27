@@ -204,6 +204,7 @@ const nav = t => `<div class="nav"><span>${t}</span>${btn('setup', '', 'Runde ab
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
 const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} ${istFrage() ? (k.woerter.length === 1 ? 'Runde' : 'Runden') : 'Wörter'}</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const darfWeiter = () => S.r.gesehen && (S.r.modus !== 'frage' || !!S.r.entwurf.trim());
 const verdeckt = () => `${figur(nachId(S.r.ids[S.r.i]))}<span class="big">Gedrückt halten</span><span>Nur ${esc(nameVon(nachId(S.r.ids[S.r.i])))} darf gucken. Loslassen verdeckt die Karte wieder.</span>`;
 const offen = () => {
   const r = S.r;
@@ -241,10 +242,10 @@ const V = {
     const r = S.r, p = nachId(r.ids[r.i]), n = r.ids[r.i + 1];
     const f = r.modus === 'frage';
     return `<div class="play">${nav(`Karte ${r.i + 1} von ${r.ids.length}`)}<div><p>Handy geht an</p><h1>${esc(nameVon(p))}</h1></div>
-    <button type="button" class="secret ${f && r.gesehen ? 'klein' : ''}" id="secret">${verdeckt()}</button>
-    ${f && r.gesehen ? r.tippen ? `<div><p><b>Deine Antwort</b></p><div class="vote" style="margin-top:8px">${r.ids.map(id => btn('antwort', id, esc(nameVon(nachId(id))), '', `aria-pressed="${r.entwurf === nameVon(nachId(id))}"`)).join('')}</div></div>`
+    <button type="button" class="secret ${f ? 'klein' : ''}" id="secret">${verdeckt()}</button>
+    ${f ? r.tippen ? `<div><p><b>Deine Antwort</b></p><div class="vote" style="margin-top:8px">${r.ids.map(id => btn('antwort', id, esc(nameVon(nachId(id))), '', `aria-pressed="${r.entwurf === nameVon(nachId(id))}"`)).join('')}</div></div>`
       : `<label><b>Deine Antwort</b><input type="text" id="antwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="Kurz und ehrlich"></label>` : ''}
-    ${btn('weiter', '', n ? `Weiter an ${esc(nameVon(nachId(n)))}` : f ? 'Alle Antworten zeigen' : 'Alle wissen Bescheid', 'go', r.gesehen && (!f || r.entwurf.trim()) ? '' : 'disabled')}</div>`;
+    ${btn('weiter', '', n ? `Weiter an ${esc(nameVon(nachId(n)))}` : f ? 'Alle Antworten zeigen' : 'Alle wissen Bescheid', 'go', darfWeiter() ? '' : 'disabled')}</div>`;
   },
   reden() {
     const r = S.r;
@@ -295,7 +296,7 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.n) nachId(+t.dataset.n).name = t.value;
-  else if (t.id === 'antwort') { S.r.entwurf = t.value; document.getElementById('b-weiter-').disabled = !t.value.trim(); }
+  else if (t.id === 'antwort') { S.r.entwurf = t.value; document.getElementById('b-weiter-').disabled = !darfWeiter(); }
   else if (t.id === 'eigene' || t.id === 'eigeneF') {
     const vorher = eigenKat().woerter.length; S[t.id] = t.value; const { id, woerter } = eigenKat();
     if (!vorher && woerter.length && !S.kats.includes(id)) S.kats.push(id);
@@ -324,8 +325,7 @@ const auf = () => {
 const zu = () => {
   if (!haelt) return; haelt = false;
   const s = document.getElementById('secret'); if (!s) return;
-  if (S.r.modus === 'frage') return zeigen();
-  s.innerHTML = verdeckt(); document.getElementById('b-weiter-').disabled = false;
+  s.innerHTML = verdeckt(); document.getElementById('b-weiter-').disabled = !darfWeiter();
 };
 app.addEventListener('pointerdown', e => { if (e.target.closest('#secret') && e.button === 0) auf(); });
 for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, zu);
