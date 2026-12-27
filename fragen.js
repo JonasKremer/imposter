@@ -1,6 +1,6 @@
 // Fragenpaare für den Modus „Falsche Frage“. Format pro Zeile: Frage|Ähnliche Frage
 // Das Spiel lost aus, welche der beiden der Imposter bekommt. Beide müssen dieselbe Sorte Antwort haben.
-// Beginnen beide mit „Wer von euch“, tippt man statt zu schreiben einen Mitspieler an.
+// Jede Frage spricht den Spieler direkt an (über sich selbst oder die eigene Meinung), und zwar so, dass man mit einer Zahl oder freiem Text antwortet (keine Entweder-oder-Fragen).
 const FRAGEN = [
   { id: 'f-alltag', name: 'Alltag', woerter: `
 Wie viele Minuten brauchst du morgens im Bad?|Wie viele Minuten bleibst du nach dem Wecker noch liegen?
@@ -13,7 +13,7 @@ Was kaufst du viel zu oft?|Was hast du zuletzt gekauft?
 Welches Geräusch nervt dich am meisten?|Welches Geräusch findest du beruhigend?
 Was liegt gerade neben deinem Bett?|Was liegt gerade auf deinem Küchentisch?
 Womit verschwendest du die meiste Zeit?|Womit entspannst du dich am besten?
-Welcher Wochentag ist der schlimmste?|Welcher Wochentag ist der beste?
+Welchen Wochentag magst du am wenigsten?|Welchen Wochentag magst du am liebsten?
 Wie viele Stunden Schlaf brauchst du?|Wie viele Stunden am Tag bist du am Handy?
 Welche Farbe trägst du am häufigsten?|Welche Farbe hat dein Zimmer?
 Was machst du an einem Regentag?|Was machst du, wenn du krank bist?
@@ -27,41 +27,49 @@ Welche Jahreszeit magst du am liebsten?|In welcher Jahreszeit bist du am faulste
 Welche Angewohnheit willst du loswerden?|Welche Angewohnheit stört dich bei anderen?
 Wie viele ungelesene Nachrichten hast du gerade?|Wie viele Fotos hast du heute gemacht?
 Was machst du beim Autofahren oder in der Bahn?|Was machst du unter der Dusche?` },
-  { id: 'f-wer', name: 'Wer von euch?', woerter: `
-Wer von euch würde als Erster bei einer Zombie-Apokalypse sterben?|Wer von euch würde am längsten auf einer einsamen Insel überleben?
-Wer von euch kommt immer zu spät?|Wer von euch sagt am häufigsten kurzfristig ab?
-Wer von euch wird mal reich?|Wer von euch gibt am meisten Geld für Unsinn aus?
-Wer von euch könnte berühmt werden?|Wer von euch würde in einer Realityshow mitmachen?
-Wer von euch kann am schlechtesten lügen?|Wer von euch kann am schlechtesten ein Geheimnis behalten?
-Wer von euch lacht am lautesten?|Wer von euch redet am meisten?
-Wer von euch wäre der beste Chef?|Wer von euch wäre der strengste Lehrer?
-Wer von euch weint am ehesten bei einem Film?|Wer von euch hat am meisten Angst bei Horrorfilmen?
-Wer von euch kocht am besten?|Wer von euch lebt nur von Lieferdienst?
-Wer von euch würde aus Versehen etwas in Brand setzen?|Wer von euch würde sich im eigenen Haus aussperren?
-Wer von euch landet mal im Gefängnis?|Wer von euch wäre der beste Bankräuber?
-Wer von euch ist am Handy süchtig?|Wer von euch antwortet nie auf Nachrichten?
-Wer von euch ist der größte Sturkopf?|Wer von euch ist der schlechteste Verlierer?
-Wer von euch hat den besten Musikgeschmack?|Wer von euch singt am lautesten im Auto?
-Wer von euch gibt die besten Ratschläge?|Wer von euch hört nie auf Ratschläge?
-Wer von euch schläft überall ein?|Wer von euch ist morgens unausstehlich?
-Wer von euch wandert mal aus?|Wer von euch bleibt für immer in der Heimat?
-Wer von euch wäre der beste Superheld?|Wer von euch wäre der beste Bösewicht?
-Wer von euch würde einen Marathon schaffen?|Wer von euch würde beim Marathon nach 500 Metern aufgeben?
-Wer von euch hat die verrücktesten Ideen?|Wer von euch macht jeden Quatsch mit?
-Wer von euch glaubt am ehesten an Geister?|Wer von euch fällt auf jeden Scherz rein?
-Wer von euch braucht am längsten im Bad?|Wer von euch hat die meisten Klamotten?
-Wer von euch wird die coolste Oma oder der coolste Opa?|Wer von euch benimmt sich jetzt schon wie 80?
-Wer von euch würde sich im Wald verlaufen?|Wer von euch hat trotz Navi keine Orientierung?` },
+  { id: 'f-ich', name: 'Ganz persönlich', woerter: `
+Wovor hast du am meisten Angst?|Was macht dich nachts wach?
+Worauf bist du richtig stolz?|Was kannst du besser als die meisten?
+Was bereust du am meisten?|Was hättest du gern früher gewusst?
+Was ist deine größte Schwäche?|Was ist deine größte Stärke?
+Was macht dich sofort wütend?|Was macht dich sofort traurig?
+Was macht dich sofort glücklich?|Was beruhigt dich, wenn du gestresst bist?
+Wen rufst du an, wenn es dir schlecht geht?|Wen rufst du an, wenn du gute Nachrichten hast?
+Was würdest du an dir ändern?|Was magst du an dir am liebsten?
+Was denken andere zuerst über dich?|Was verstehen andere an dir immer falsch?
+Welches Kompliment hörst du am liebsten?|Welches Kompliment hat dich mal überrascht?
+Was hast du noch nie jemandem erzählt?|Was hast du deinen Eltern nie erzählt?
+Was war der schönste Tag in deinem Leben?|Was war der aufregendste Tag in deinem Leben?
+Was war deine schlechteste Entscheidung?|Was war deine mutigste Entscheidung?
+Worum beneidest du andere?|Worum beneiden dich andere?
+Was willst du in fünf Jahren erreicht haben?|Was wolltest du dieses Jahr schaffen?
+Welcher Mensch hat dich am meisten geprägt?|Welchen Menschen vermisst du am meisten?
+Was ist dir in einer Freundschaft am wichtigsten?|Woran ist bei dir mal eine Freundschaft zerbrochen?
+Worüber denkst du zu viel nach?|Worüber redest du nicht gern?
+Wofür gibst du zu viel Geld aus?|Wofür würdest du nie Geld ausgeben?
+Welche Lüge erzählst du oft über dich?|Welche Wahrheit über dich glaubt keiner?
+Was war dein bisher größter Streit?|Wofür müsstest du dich noch entschuldigen?
+Wie alt fühlst du dich?|Welches Alter war bisher dein bestes?
+Wie viele Leute kennen dich wirklich gut?|Wie viele Leute würdest du nachts um drei anrufen?
+Wie oft hast du dieses Jahr geweint?|Wie oft hast du dieses Jahr richtig gestritten?
+Wie oft am Tag schaust du in den Spiegel?|Wie oft am Tag denkst du ans Essen?
+Auf einer Skala von 1 bis 10: Wie glücklich bist du gerade?|Auf einer Skala von 1 bis 10: Wie gestresst bist du gerade?
+Auf einer Skala von 1 bis 10: Wie ehrlich bist du?|Auf einer Skala von 1 bis 10: Wie stur bist du?
+Auf einer Skala von 1 bis 10: Wie gut siehst du aus?|Auf einer Skala von 1 bis 10: Wie schlau bist du?
+Auf einer Skala von 1 bis 10: Wie zufrieden bist du mit deinem Job oder der Schule?|Auf einer Skala von 1 bis 10: Wie faul bist du?
+Auf einer Skala von 1 bis 10: Wie selbstbewusst bist du?|Auf einer Skala von 1 bis 10: Wie schüchtern bist du bei Fremden?
+Auf einer Skala von 1 bis 10: Wie nachtragend bist du?|Auf einer Skala von 1 bis 10: Wie neugierig bist du?
+Wie viele Euro hast du mal für etwas völlig Unnötiges ausgegeben?|Wie viele Euro möchtest du im Monat verdienen?` },
   { id: 'f-zahlen', name: 'Zahlen & Schätzen', woerter: `
 Wie viele Paar Schuhe hast du?|Wie viele Jacken hast du?
-Wie alt möchtest du werden?|Mit welchem Alter ist man wirklich alt?
+Wie alt möchtest du werden?|Ab welchem Alter findest du jemanden alt?
 Wie viele Liegestütze schaffst du?|Wie viele Kniebeugen schaffst du?
-Wie viele Euro ist der perfekte Döner wert?|Wie viele Euro gibst du für einen Kaffee höchstens aus?
+Wie viele Euro zahlst du höchstens für einen Döner?|Wie viele Euro zahlst du höchstens für einen Kaffee?
 Wie viele Stücke Pizza schaffst du?|Wie viele Kugeln Eis schaffst du?
 Wie viele Tage hältst du es ohne Handy aus?|Wie viele Tage hältst du es ohne andere Menschen aus?
 Wie viele Tassen Kaffee oder Tee trinkst du am Tag?|Wie viele Gläser Wasser trinkst du am Tag?
 Wie viele Kissen liegen in deinem Bett?|Wie viele Handtücher besitzt du?
-Wie viele enge Freunde braucht man?|Wie viele Leute lädst du zum Geburtstag ein?
+Wie viele enge Freunde hast du?|Wie viele Leute lädst du zum Geburtstag ein?
 Wie viele Länder hast du besucht?|Wie viele Länder willst du noch besuchen?
 Wie viele Stunden könntest du am Stück Serien schauen?|Wie viele Stunden hast du am längsten am Stück geschlafen?
 Auf einer Skala von 1 bis 10: Wie ordentlich bist du?|Auf einer Skala von 1 bis 10: Wie pünktlich bist du?
@@ -69,33 +77,33 @@ Auf einer Skala von 1 bis 10: Wie gut kannst du kochen?|Auf einer Skala von 1 bi
 Auf einer Skala von 1 bis 10: Wie mutig bist du?|Auf einer Skala von 1 bis 10: Wie schmerzempfindlich bist du?
 Auf einer Skala von 1 bis 10: Wie gut kannst du singen?|Auf einer Skala von 1 bis 10: Wie gut fährst du Auto oder Fahrrad?
 Wie viele Euro müsste man dir zahlen, damit du dir eine Glatze rasierst?|Wie viele Euro müsste man dir zahlen, damit du eine Spinne isst?
-Wie viele Minuten Verspätung sind noch okay?|Wie viele Minuten wartest du in einer Schlange, bevor du gehst?
+Wie viele Minuten Verspätung findest du noch okay?|Wie viele Minuten wartest du in einer Schlange, bevor du gehst?
 Wie oft in der Woche bestellst du Essen?|Wie oft in der Woche machst du Sport?
-Wie viele Kinder sind perfekt?|Wie viele Haustiere sind perfekt?
+Wie viele Kinder möchtest du haben?|Wie viele Haustiere hättest du gern?
 Wie viele Wecker stellst du dir?|Wie viele Tabs hast du im Browser offen?
-Wie viele Tage kann man dieselbe Jeans tragen?|Wie viele Tage kann man Bettwäsche benutzen?
+Wie viele Tage trägst du dieselbe Jeans?|Wie viele Tage benutzt du dieselbe Bettwäsche?
 Wie viele Euro hast du gerade in bar dabei?|Wie viele Euro war dein teuerstes T-Shirt wert?` },
   { id: 'f-essen', name: 'Essen & Trinken', woerter: `
 Was ist dein Lieblingsessen?|Was könntest du jeden Tag essen?
-Was gehört auf keinen Fall auf eine Pizza?|Was gehört unbedingt auf eine Pizza?
-Welches Gemüse ist das schlimmste?|Welches Gemüse ist das beste?
+Was willst du auf keinen Fall auf deiner Pizza?|Was muss unbedingt auf deine Pizza?
+Welches Gemüse kannst du nicht ausstehen?|Welches Gemüse isst du am liebsten?
 Was isst du nachts um drei?|Was isst du beim Filmabend?
 Was kannst du am besten kochen?|Was hast du beim Kochen schon mal verbrannt?
 Was bestellst du im Restaurant fast immer?|Was bestellst du nie im Restaurant?
 Welches Getränk brauchst du morgens?|Welches Getränk bestellst du abends in der Bar?
-Welche Eissorte ist die beste?|Welche Eissorte ist völlig überbewertet?
-Was gibt es bei euch an Weihnachten zu essen?|Was gibt es bei deiner Oma immer zu essen?
-Welche Süßigkeit ist die beste?|Welche Süßigkeit hast du als Kind geliebt?
+Welche Eissorte nimmst du immer?|Welche Eissorte findest du völlig überbewertet?
+Was isst du an Weihnachten?|Was isst du bei deiner Oma am liebsten?
+Bei welcher Süßigkeit kannst du nicht aufhören?|Welche Süßigkeit hast du als Kind geliebt?
 Was wäre deine Henkersmahlzeit?|Was würdest du beim ersten Date kochen?
-Welche Soße passt zu Pommes?|Welche Soße passt zu allem?
-Was hast du heute gefrühstückt?|Was ist das perfekte Frühstück?
+Welche Soße nimmst du zu Pommes?|Welche Soße könntest du zu allem essen?
+Was hast du heute gefrühstückt?|Wie sieht dein perfektes Frühstück aus?
 Welches Lebensmittel ist immer in deinem Kühlschrank?|Welches Lebensmittel vergammelt bei dir ständig?
-Welches Obst wärst du?|Welches Obst nervt beim Essen?
-Welches Land hat das beste Essen?|Welches Land hat das merkwürdigste Essen?
+Welches Obst isst du am liebsten?|Welches Obst nervt dich beim Essen?
+Aus welchem Land magst du das Essen am liebsten?|Aus welchem Land findest du das Essen merkwürdig?
 Was isst du bei Liebeskummer?|Was isst du, wenn du krank bist?
-Welche Chipssorte ist die beste?|Welche Chipssorte sollte verboten werden?
-Was gehört auf jede Grillparty?|Was gehört in jedes Picknick?
-Welches Essen isst du nur mit den Händen?|Welches Essen macht am meisten Sauerei?` },
+Welche Chipssorte kaufst du am liebsten?|Welche Chipssorte würdest du verbieten?
+Was bringst du zur Grillparty mit?|Was packst du für ein Picknick ein?
+Welches Essen isst du nur mit den Händen?|Mit welchem Essen kleckerst du dich immer voll?` },
   { id: 'f-frueher', name: 'Kindheit & Schule', woerter: `
 Was wolltest du als Kind werden?|Welchen Beruf hättest du heute gern?
 Welches Schulfach war dein liebstes?|In welchem Schulfach warst du am schlechtesten?
@@ -111,7 +119,7 @@ Wie lautete dein Spitzname?|Wie nennt dich deine Familie?
 Was war das beste Geschenk deiner Kindheit?|Was war das schlechteste Geschenk, das du je bekommen hast?
 Welche Mode aus deiner Jugend ist heute peinlich?|Welche Mode aus deiner Jugend sollte zurückkommen?
 Was hast du als Kind gesammelt?|Was hast du als Kind kaputt gemacht?
-Welches Spiel habt ihr früher draußen gespielt?|Welches Brettspiel habt ihr früher gespielt?
+Welches Spiel hast du früher draußen gespielt?|Welches Brettspiel hast du früher gespielt?
 Welche Ausrede hattest du für fehlende Hausaufgaben?|Welche Ausrede benutzt du, wenn du zu spät kommst?
 Wie alt warst du beim ersten Kuss?|Wie alt warst du, als du zum ersten Mal verliebt warst?
 Woran hast du als Kind geglaubt?|Was hast du als Kind falsch verstanden?` },
@@ -119,39 +127,39 @@ Woran hast du als Kind geglaubt?|Was hast du als Kind falsch verstanden?` },
 In welches Land würdest du auswandern?|In welches Land würdest du nie reisen?
 Was vergisst du immer beim Kofferpacken?|Was nimmst du auf jede Reise mit?
 Was machst du am ersten Urlaubstag?|Was machst du am letzten Urlaubstag?
-Welche Stadt ist die schönste?|Welche Stadt ist überbewertet?
-Was nervt im Flugzeug am meisten?|Was nervt im Hotel am meisten?
+Welche Stadt findest du am schönsten?|Welche Stadt findest du überbewertet?
+Was nervt dich im Flugzeug am meisten?|Was nervt dich im Hotel am meisten?
 Welches Hobby würdest du gern anfangen?|Welches Hobby hast du schnell wieder aufgegeben?
 Was würdest du auf eine einsame Insel mitnehmen?|Was würdest du zum Camping mitnehmen?
-Welche Sportart schaust du gern?|Welche Sportart ist todlangweilig?
+Welche Sportart schaust du gern?|Welche Sportart findest du todlangweilig?
 Was machst du an einem freien Samstag?|Was machst du an einem freien Sonntag?
 Welches Tier würdest du gern im Urlaub sehen?|Welchem Tier willst du im Urlaub nie begegnen?
 Was bringst du aus dem Urlaub mit?|Was bringst du als Gastgeschenk mit?
 Mit welchem Promi würdest du verreisen?|Mit welchem Promi würdest du im Aufzug stecken bleiben?
 Was machst du am Strand?|Was machst du am Pool?
-Was ist das beste Ziel für einen Kurztrip?|Was ist das beste Ziel für Flitterwochen?
-Welche Sprache würdest du gern können?|Welche Sprache klingt am lustigsten?
+Wohin würdest du spontan übers Wochenende fahren?|Wohin würdest du in die Flitterwochen fahren?
+Welche Sprache würdest du gern können?|Welche Sprache klingt für dich am lustigsten?
 Was steht auf deiner Bucketlist?|Was hast du dich schon mal getraut, worauf du stolz bist?` },
   { id: 'f-medien', name: 'Filme, Musik & Stars', woerter: `
 Welchen Film kannst du mitsprechen?|Bei welchem Film schläfst du ein?
-Welcher Song läuft auf jeder Party?|Welcher Song sollte verboten werden?
+Bei welchem Song tanzt du sofort los?|Welchen Song kannst du nicht mehr hören?
 Welche Serie hast du zuletzt geschaut?|Welche Serie hast du abgebrochen?
 Welcher Promi nervt dich?|Welchen Promi würdest du gern treffen?
 Welcher Film hat dich zum Weinen gebracht?|Welcher Film hat dir Angst gemacht?
 Welches Lied singst du unter der Dusche?|Welches Lied singst du beim Karaoke?
 Welche Filmfigur wärst du gern?|Welche Filmfigur würdest du heiraten?
-Welcher Schauspieler soll dich im Film deines Lebens spielen?|Welcher Schauspieler ist überbewertet?
-Welche Band würdest du gern live sehen?|Welche Band hören nur komische Leute?
-Welches Computerspiel ist das beste?|Bei welchem Computerspiel bist du ausgerastet?
-Welcher Disneyfilm ist der beste?|Welcher Disneyfilm ist der traurigste?
+Welcher Schauspieler soll dich im Film deines Lebens spielen?|Welchen Schauspieler findest du überbewertet?
+Welche Band würdest du gern live sehen?|Welche Band findest du schrecklich?
+Welches Computerspiel hast du am längsten gespielt?|Bei welchem Computerspiel bist du ausgerastet?
+Welchen Disneyfilm magst du am liebsten?|Bei welchem Disneyfilm musst du weinen?
 Welches Lied ist dein peinlichster Lieblingssong?|Welches Lied erinnert dich an die Schulzeit?
-Welcher Superheld ist der coolste?|Welcher Superheld ist der langweiligste?
+Welchen Superhelden findest du am coolsten?|Welchen Superhelden findest du langweilig?
 In welcher Show würdest du mitmachen?|Welche Show schaust du heimlich?
 Welches Buch hast du zuletzt gelesen?|Welches Buch musstest du in der Schule lesen?
-Welcher Promi wäre ein guter Bundeskanzler?|Welcher Promi wäre ein schrecklicher Mitbewohner?` },
+Welchen Promi würdest du zum Bundeskanzler wählen?|Welchen Promi hättest du gern als Mitbewohner?` },
   { id: 'f-waswaere', name: 'Was wäre, wenn …', woerter: `
 Was würdest du mit einer Million Euro machen?|Was würdest du mit 1000 Euro machen?
-Welche Superkraft hättest du gern?|Welche Superkraft wäre total nutzlos?
+Welche Superkraft hättest du gern?|Welche Superkraft könntest du überhaupt nicht gebrauchen?
 Was würdest du an deinem letzten Tag auf der Erde tun?|Was würdest du tun, wenn du einen Tag unsichtbar wärst?
 Welches Tier wärst du?|Welches Tier hättest du gern als Haustier?
 Welches Gesetz würdest du als Kanzler einführen?|Welches Gesetz würdest du abschaffen?
@@ -184,41 +192,56 @@ Womit könnte man dich erpressen?|Was darf dein Chef oder Lehrer nie erfahren?
 Wovor ekelst du dich?|Was finden andere eklig, du aber nicht?
 Welche Frisur bereust du?|Welchen Kauf bereust du?` },
   { id: 'f-spicy', name: 'Spicy', ab18: true, woerter: `
-Wer von euch küsst am besten?|Wer von euch flirtet am besten?
-Wer von euch hatte die meisten Dates?|Wer von euch bricht die meisten Herzen?
-Wer von euch hat die wildeste Vergangenheit?|Wer von euch hat die meisten Geheimnisse?
-Wer von euch würde fremdgehen?|Wer von euch würde am schnellsten heiraten?
-Wer von euch würde den Ex zurücknehmen?|Wer von euch schreibt betrunken dem Ex?
-Wer von euch würde Nacktbilder verschicken?|Wer von euch würde aus Versehen ein Nacktbild in die Familiengruppe schicken?
-Wer von euch würde nackt baden gehen?|Wer von euch würde in die gemischte Sauna gehen?
-Wer von euch hat das heißeste Lächeln?|Wer von euch hat die schönsten Augen?
-Wer von euch hatte schon was mit jemandem aus dem Freundeskreis?|Wer von euch stand schon mal heimlich auf jemanden hier?
-Wer von euch würde einen Dreier mitmachen?|Wer von euch würde in einen Swingerclub gehen?
-Wer von euch ist im Bett am lautesten?|Wer von euch ist im Bett am faulsten?
-Wer von euch hat Handschellen im Nachttisch?|Wer von euch besitzt die gewagteste Unterwäsche?
-Wer von euch würde beim ersten Date mit nach Hause gehen?|Wer von euch würde beim ersten Date weglaufen?
-Wer von euch könnte strippen?|Wer von euch könnte als Unterwäschemodel arbeiten?
-Wer von euch hat die meisten One-Night-Stands?|Wer von euch hat die meisten Dating-App-Matches?
-Wer von euch würde etwas mit dem Chef anfangen?|Wer von euch würde etwas mit dem besten Freund des Ex anfangen?
-Wer von euch ist am eifersüchtigsten?|Wer von euch kontrolliert heimlich das Handy vom Partner?
-Wer von euch hatte Sex am ungewöhnlichsten Ort?|Wer von euch wurde schon mal dabei erwischt?
-Wer von euch würde bei „Temptation Island“ schwach werden?|Wer von euch würde beim Bachelor die letzte Rose bekommen?
-Wer von euch hat den schlechtesten Männer- oder Frauengeschmack?|Wer von euch hat die höchsten Ansprüche?
-Wer von euch täuscht am besten einen Orgasmus vor?|Wer von euch könnte am besten Telefonsex?
-Wer von euch zieht beim Strip-Poker als Erster blank?|Wer von euch würde beim Strip-Poker schummeln?
-Wer von euch hat die schmutzigste Fantasie?|Wer von euch macht aus allem etwas Zweideutiges?
-Wer von euch hält es am längsten ohne Sex aus?|Wer von euch hält es am längsten ohne Partner aus?
-Wer von euch würde für Geld Fußbilder verkaufen?|Wer von euch hätte heimlich einen OnlyFans-Account?
+Wen hier findest du am attraktivsten?|Mit wem hier würdest du auf ein Date gehen?
+Wen hier würdest du küssen?|Neben wem hier würdest du gern aufwachen?
+Was war dein heißester Kuss?|Was war dein peinlichster Kuss?
+Was war dein bestes Date?|Was war dein teuerstes Date?
+Was hat dich beim letzten Flirt schwach gemacht?|Was hat dich an deinem letzten Schwarm gestört?
+Was war das Mutigste, was du beim Flirten getan hast?|Was war das Peinlichste, was du beim Flirten getan hast?
+Was hast du schon mal nackt gemacht?|Was hast du schon mal in Unterwäsche gemacht?
+Bei welchem Kompliment wirst du schwach?|Bei welchem Kompliment ergreifst du die Flucht?
+Welches Geheimnis kennt dein Ex von dir?|Welches Geheimnis kennst du von deinem Ex?
+Warum ging deine letzte Beziehung zu Ende?|Warum bist du mal bei einem Date gegangen?
+In wen warst du verliebt, obwohl es nicht ging?|In wen warst du verliebt, ohne es je zu sagen?
+Was ist dein größter Fehler in Beziehungen?|Was ist dein größter Fehler beim Dating?
+Was macht dich eifersüchtig?|Was macht dich in einer Beziehung unsicher?
+Was hast du an einem One-Night-Stand bereut?|Was hast du an deiner letzten Beziehung bereut?
+Womit hat dich jemand im Bett überrascht?|Womit hat dich jemand beim Date überrascht?
+Was war die beste Nachricht, die du nachts verschickt hast?|Was war die schlimmste Nachricht, die du nachts verschickt hast?
+Was trägst du, wenn du verführen willst?|Was trägst du, wenn du garantiert keinen Besuch erwartest?
+Wo hattest du deinen letzten Kuss?|Wo hättest du gern mal Sex?
+Wobei wärst du beim Sex fast erwischt worden?|Wobei wärst du beim Knutschen fast erwischt worden?
+Was sollte dein Partner im Bett öfter machen?|Was sollte dein Partner im Alltag öfter machen?
+Was findest du heiß, was andere komisch finden?|Was finden andere heiß, was dich kaltlässt?
+Was brauchst du, um in Stimmung zu kommen?|Was ruiniert dir sofort die Stimmung?
+Was machst du direkt nach dem Sex?|Was machst du direkt nach einem Date?
+Wie viele One-Night-Stands hattest du?|Wie viele Freundschaften plus hattest du?
+Wie viele Leute hier hast du dir schon mal nackt vorgestellt?|Wie viele Leute hier würdest du küssen?
+Wie viele Nacktbilder hast du schon verschickt?|Wie viele Nacktbilder hast du schon bekommen?
+Wie viele Leute hast du schon geghostet?|Wie viele Leute haben dich schon geghostet?
+Wie viele Dating-Apps hattest du schon?|Wie viele Matches wurden bei dir zu echten Dates?
+Wie viele Leute hast du an einem Abend maximal geküsst?|Wie viele Drinks brauchst du, um jemanden anzusprechen?
+Wie oft hast du schon einen Orgasmus vorgetäuscht?|Wie oft hast du schon Kopfschmerzen vorgetäuscht?
+Wie oft hast du deinem Ex schon betrunken geschrieben?|Wie oft hast du das Profil deines Ex schon gestalkt?
+Wie viele Wochen war dein letztes Mal her?|Wie viele Wochen war dein letzter Kuss her?
+Wie viele Euro müsste man dir für ein Nacktfoto zahlen?|Wie viele Euro müsste man dir für einen Strip zahlen?
+Auf einer Skala von 1 bis 10: Wie heiß findest du dich nackt?|Auf einer Skala von 1 bis 10: Wie wohl fühlst du dich in der Sauna?
+Auf einer Skala von 1 bis 10: Wie laut bist du im Bett?|Auf einer Skala von 1 bis 10: Wie faul bist du im Bett?
+Auf einer Skala von 1 bis 10: Wie gern würdest du einen Dreier haben?|Auf einer Skala von 1 bis 10: Wie gern würdest du nackt baden gehen?
+Auf einer Skala von 1 bis 10: Wie gut war dein letztes Mal?|Auf einer Skala von 1 bis 10: Wie gut war dein letztes Date?
+Auf einer Skala von 1 bis 10: Wie sehr stehst du auf Dirty Talk?|Auf einer Skala von 1 bis 10: Wie sehr stehst du auf Kuscheln?
+Auf einer Skala von 1 bis 10: Wie leicht bist du zu verführen?|Auf einer Skala von 1 bis 10: Wie leicht verliebst du dich?
+Auf einer Skala von 1 bis 10: Wie sehr hängst du noch am Ex?|Auf einer Skala von 1 bis 10: Wie sehr nervt dich dein Ex?
 Mit wie vielen Leuten hast du schon geknutscht?|Wie viele Dates hattest du schon?
 Mit wie vielen Leuten hast du geschlafen?|Wie viele Leute hast du schon nackt gesehen?
 Wie viele Dates wartest du bis zum ersten Mal?|Wie viele Dates wartest du bis zum ersten Kuss?
 Wie viele Körbe hast du schon bekommen?|Wie viele Körbe hast du schon verteilt?
 Wie viele Beziehungen hattest du?|Wie oft warst du richtig verliebt?
-Wie oft in der Woche ist Sex ideal?|Wie oft in der Woche denkst du an Sex?
-Wie viele Minuten dauert guter Sex?|Wie viele Minuten dauert ein gutes Vorspiel?
+Wie oft in der Woche hättest du am liebsten Sex?|Wie oft in der Woche denkst du an Sex?
+Wie viele Minuten Sex sind für dich ideal?|Wie viele Minuten Vorspiel sind für dich ideal?
 Wie viele Tage hältst du es höchstens ohne Sex aus?|Wie viele Tage wartest du nach einem Date mit der Nachricht?
 Wie viele Ex-Partner hast du noch in den Kontakten?|Wie viele Ex-Partner würdest du noch mal küssen?
-Wie viele Jahre Altersunterschied sind okay?|Wie viele Jahre älter war dein ältestes Date?
+Wie viele Jahre Altersunterschied sind für dich okay?|Wie viele Jahre älter war dein ältestes Date?
 Auf einer Skala von 1 bis 10: Wie gut küsst du?|Auf einer Skala von 1 bis 10: Wie gut flirtest du?
 Auf einer Skala von 1 bis 10: Wie gut bist du im Bett?|Auf einer Skala von 1 bis 10: Wie wichtig ist dir Sex?
 Auf einer Skala von 1 bis 10: Wie experimentierfreudig bist du?|Auf einer Skala von 1 bis 10: Wie romantisch bist du?
@@ -228,30 +251,30 @@ Auf einer Skala von 1 bis 10: Wie gern magst du es, wenn man dich beißt?|Auf ei
 Was findest du an anderen am attraktivsten?|Was fällt dir an anderen zuerst auf?
 Welches Körperteil findest du am heißesten?|Welches Körperteil magst du an dir am liebsten?
 Wo wirst du am liebsten geküsst?|Wo wirst du am liebsten massiert?
-Welcher Ort wäre perfekt für heimlichen Sex?|Welcher Ort wäre perfekt zum Knutschen?
+Wo würdest du gern mal heimlich Sex haben?|Wo würdest du gern mal heimlich knutschen?
 Was war der verrückteste Ort, an dem du Sex hattest?|Was war der verrückteste Ort, an dem du aufgewacht bist?
-Was ist ein absoluter Abturner im Bett?|Was ist ein absoluter Abturner beim ersten Date?
+Was turnt dich im Bett sofort ab?|Was turnt dich beim ersten Date sofort ab?
 Was macht dich sofort an?|Was findest du romantisch?
 Welcher Promi dürfte sofort in dein Bett?|Welchen Promi würdest du heiraten?
-Welcher Promi ist heiß, obwohl man es nicht zugibt?|Welcher Promi war dein erster Schwarm?
-Welche Musik läuft beim Sex?|Welche Musik läuft beim Aufräumen?
+Welchen Promi findest du heimlich heiß?|Welcher Promi war dein erster Schwarm?
+Welche Musik hörst du beim Sex?|Welche Musik hörst du beim Aufräumen?
 Welcher Song passt zu deinem Liebesleben?|Welcher Song passt zu deinem letzten Date?
 Was trägst du im Bett?|Was trägst du beim ersten Date?
-Welche Farbe hat deine Unterwäsche gerade?|Welche Farbe hat die heißeste Unterwäsche?
+Welche Farbe hat deine Unterwäsche gerade?|Welche Farbe findest du bei Unterwäsche am heißesten?
 Was sagst du nach dem Sex?|Was sagst du nach einem schlechten Date?
-Was sollte man beim Sex niemals sagen?|Was sollte man beim ersten Date niemals sagen?
-Welcher Name wäre beim Sex am unpassendsten zu rufen?|Welchen Namen würdest du nie daten?
+Was willst du beim Sex niemals hören?|Was willst du beim ersten Date niemals hören?
+Mit welchem Vornamen könntest du niemanden daten?|Welchen Vornamen findest du sexy?
 Was ist dein bester Anmachspruch?|Was ist der schlechteste Anmachspruch, den du kennst?
 Welches Wort beschreibt dein Liebesleben?|Welches Wort beschreibt deinen letzten Kuss?
 Welches Wort beschreibt dich im Bett?|Welches Wort beschreibt dich morgens?
 Welches Tier bist du im Bett?|Welches Tier bist du auf der Tanzfläche?
-Welches Essen gehört ins Schlafzimmer?|Welches Essen ist beim ersten Date verboten?
+Welches Essen findest du erotisch?|Welches Essen würdest du beim ersten Date nie bestellen?
 Welches Getränk macht dich mutig beim Flirten?|Welches Getränk hat dich schon mal abstürzen lassen?
-Welcher Beruf ist richtig sexy?|Welcher Beruf wäre beim Date ein Warnsignal?
+Welchen Beruf findest du richtig sexy?|Bei welchem Beruf würdest du ein Date absagen?
 Welches Kostüm wäre dein Favorit für ein Rollenspiel?|Welches Kostüm trägst du an Karneval?
 Welche Uniform findest du am heißesten?|Welche Uniform würde dir am besten stehen?
-Welches Sternzeichen ist im Bett am besten?|Welches Sternzeichen würdest du nie daten?
-Was liegt in deiner Nachttischschublade?|Was sollte in keinem Nachttisch fehlen?
+Welches Sternzeichen findest du am heißesten?|Welches Sternzeichen würdest du nie daten?
+Was liegt in deiner Nachttischschublade?|Was versteckst du, wenn deine Eltern zu Besuch kommen?
 Welches Spielzeug würdest du gern mal ausprobieren?|Welches Spielzeug hättest du gern sofort geschenkt?
 Was ist deine geheime Fantasie?|Was ist dein geheimer Traum?
 Was wolltest du im Bett schon immer ausprobieren?|Was wolltest du im Urlaub schon immer ausprobieren?
@@ -259,19 +282,15 @@ Was würdest du im Bett niemals machen?|Was würdest du für die Liebe niemals m
 Was ist deine Lieblingsstellung?|Was ist deine liebste Einschlafposition?
 Was war dein schlimmstes Date?|Was war dein schlimmster Kuss?
 Wie hast du zuletzt jemanden abserviert?|Wie wurdest du zuletzt abserviert?
-Was ist die beste Ausrede, um morgens schnell zu verschwinden?|Was ist die beste Ausrede, um ein Date abzusagen?
+Mit welcher Ausrede verschwindest du morgens nach einer Nacht?|Mit welcher Ausrede sagst du ein Date ab?
 Was ist das Heißeste, was dir jemand geschrieben hat?|Was ist das Netteste, was dir jemand geschrieben hat?
 Was würdest du deinem Ex gern noch sagen?|Was würdest du deinem Schwarm gern sagen?
 Was steht in deinem Dating-Profil?|Was sollte ehrlicherweise in deinem Dating-Profil stehen?
-Was ist beim Dating ein Warnsignal?|Was ist in einer Beziehung ein Trennungsgrund?
-Ab wann ist es Fremdgehen?|Ab wann ist man offiziell zusammen?
-Um wie viel Uhr hast du am liebsten Sex?|Um wie viel Uhr ist ein Date perfekt?
-Beim Sex: Licht an oder aus?|Beim Einschlafen: Licht an oder aus?
-Beim Sex: oben oder unten?|Im Etagenbett: oben oder unten?
-Sex: morgens oder abends?|Duschen: morgens oder abends?
-Im Bett: romantisch oder wild?|Beim ersten Date: romantisch oder wild?
+Was ist für dich beim Dating ein Warnsignal?|Was wäre für dich ein Trennungsgrund?
+Ab wann ist es für dich Fremdgehen?|Ab wann bist du mit jemandem offiziell zusammen?
+Um wie viel Uhr hast du am liebsten Sex?|Um wie viel Uhr triffst du dich am liebsten zum Date?
 Wie nennst du jemanden im Bett?|Wie nennst du deinen Partner vor den Eltern?
-Welcher Film hat die heißeste Szene?|Welcher Film ist perfekt zum Kuscheln?
+Welchen Film findest du richtig heiß?|Welchen Film schaust du am liebsten beim Kuscheln?
 Bei welcher Filmszene mit deinen Eltern wärst du gestorben?|Bei welcher Filmszene hast du rot werden müssen?
 Worauf stehst du heimlich?|Worauf bist du heimlich stolz?
 Wovon hast du zuletzt Versautes geträumt?|Wovon hast du zuletzt geträumt?
@@ -281,12 +300,12 @@ Wo hast du schon mal jemanden kennengelernt?|Wo würdest du nie jemanden anflirt
 Was wäre dein Name als Pornostar?|Was wäre dein Name als Wrestler?
 Was wäre der Titel eines Films über dein Sexleben?|Was wäre der Titel eines Films über dein Leben?
 Was stört dich beim Kuscheln?|Was stört dich beim Sex?
-Welcher Geruch macht dich an?|Welcher Geruch macht jedes Date kaputt?
-Was ist der peinlichste Moment beim Sex?|Was ist der peinlichste Moment beim Date?
-Welche Lüge erzählt man beim Dating?|Welche Lüge erzählt man nach dem Sex?
+Welcher Geruch macht dich an?|Welcher Geruch ruiniert dir jedes Date?
+Was war dein peinlichster Moment beim Sex?|Was war dein peinlichster Moment beim Date?
+Wobei hast du beim Dating schon mal gelogen?|Wobei hast du nach dem Sex schon mal gelogen?
 Wie lange war deine längste Durststrecke?|Wie lange war deine längste Beziehung?
 Was darf in deinem Schlafzimmer nicht fehlen?|Was darf in deinem Badezimmer nicht fehlen?
-Welche Eigenschaft ist sexy?|Welche Eigenschaft ist in einer Beziehung wichtig?
+Welche Eigenschaft findest du sexy?|Welche Eigenschaft ist dir in einer Beziehung wichtig?
 Was denkst du beim ersten Kuss?|Was denkst du, wenn sich jemand auszieht?
 Womit kann man dich verführen?|Womit kann man dich bestechen?` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));

@@ -90,7 +90,8 @@ let S = {
   kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', benutzt: [], r: null,
 };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-wer', 'f-waswaere']; }
+if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-ich', 'f-waswaere']; }
+S.kats = S.kats.map(k => k === 'f-wer' ? 'f-ich' : k); // umbenannte Kategorie
 const freieFiguren = () => FIGUREN.map((_, i) => i).filter(i => !S.spieler.some(p => p.figur === i));
 S.spieler.forEach(p => { if (!FIGUREN[p.figur]) p.figur = freieFiguren()[0]; }); // ältere Spielstände
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -125,7 +126,7 @@ function neueRunde() {
   const ids = S.spieler.map(p => p.id);
   if (istFrage()) { // Zufall, welche der beiden Fragen die falsche ist. w.wort = Frage 1, w.hilfe = Frage 2
     const paar = mischen([w.wort, w.hilfe]), beide = re => paar.every(f => re.test(f));
-    Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', tippen: beide(/^Wer von euch/), zahl: beide(/^(Mit w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
+    Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', zahl: beide(/^(Mit w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
   }
   S.r = { ...w, ids, imp: mischen([...ids]).slice(0, S.imposter), start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
@@ -139,7 +140,6 @@ const A = {
   lose() { const f = mischen(FIGUREN.map((_, i) => i)); S.spieler.forEach((p, i) => p.figur = f[i]); },
   imp(d) { S.imposter = Math.max(1, Math.min(maxImp(), S.imposter + +d)); },
   modus(m) { S.modus = m; },
-  antwort(id) { S.r.entwurf = nameVon(nachId(+id)); },
   kat(id) { S.kats = S.kats.includes(id) ? S.kats.filter(k => k !== id) : [...S.kats, id]; },
   alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   null() { S.spieler.forEach(p => p.punkte = 0); },
@@ -243,8 +243,7 @@ const V = {
     const f = r.modus === 'frage';
     return `<div class="play">${nav(`Karte ${r.i + 1} von ${r.ids.length}`)}<div><p>Handy geht an</p><h1>${esc(nameVon(p))}</h1></div>
     <button type="button" class="secret ${f ? 'klein' : ''}" id="secret">${verdeckt()}</button>
-    ${f ? r.tippen ? `<div><p><b>Deine Antwort</b></p><div class="vote" style="margin-top:8px">${r.ids.map(id => btn('antwort', id, esc(nameVon(nachId(id))), '', `aria-pressed="${r.entwurf === nameVon(nachId(id))}"`)).join('')}</div></div>`
-      : `<label><b>Deine Antwort</b><input type="text" id="antwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="Kurz und ehrlich"></label>` : ''}
+    ${f ? `<label><b>Deine Antwort</b><input type="text" id="antwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="${r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
     ${btn('weiter', '', n ? `Weiter an ${esc(nameVon(nachId(n)))}` : f ? 'Alle Antworten zeigen' : 'Alle wissen Bescheid', 'go', darfWeiter() ? '' : 'disabled')}</div>`;
   },
   reden() {
