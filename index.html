@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .play .nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .nav .ghost{padding-inline:4px}
 .secret{flex:1;min-height:340px;max-height:520px;width:100%;border-radius:28px;background:var(--card);color:var(--ink);padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:700;white-space:normal}
-.pl .figb{height:56px;padding:3px}.fig{display:block;height:100%;width:100%;pointer-events:none}.mid>div>.fig{height:130px}.vote .fig{height:78px;margin-bottom:4px}.taeter{display:flex;justify-content:center;flex-wrap:wrap}.taeter .fig{width:110px;height:125px}.score .fig{width:38px;height:43px;flex:none}.score span{flex:1}.score li{align-items:center}.secret .fig{width:160px;height:165px;flex:none}.secret .big{font-size:clamp(32px,9vw,46px);max-width:100%;hyphens:auto}.secret .red{color:var(--red)}
+.pl .figb{height:56px;padding:3px}.fig{display:block;height:100%;width:100%;pointer-events:none}.mid>div>.fig{height:130px}.vote .fig{height:78px;margin-bottom:4px}.score .fig{width:38px;height:43px;flex:none}.score span{flex:1}.score li{align-items:center}.secret .fig{width:160px;height:165px;flex:none}.secret .big{font-size:clamp(32px,9vw,46px);max-width:100%;hyphens:auto}.secret .red{color:var(--red)}
 .pill{background:var(--field);border-radius:14px;padding:10px 16px}
 .pill b{display:block;font:400 26px/1.15 "Lilita One",sans-serif}
 .clock{font-size:clamp(84px,26vw,130px);font-variant-numeric:tabular-nums}
@@ -64,6 +64,23 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .vote button{background:var(--card);color:var(--ink);border:3px solid transparent;min-height:64px;overflow-wrap:anywhere}
 .score{list-style:none;margin:0;padding:0;text-align:left}.score li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.score li:first-child{border:0}
 .mid{margin-block:auto;display:grid;gap:16px}
+.erg{--gut:light-dark(#1d7a35,#7be08f);--boese:light-dark(#b3261e,#ff9d90)}
+.erg.richtig{--bg:light-dark(#7ed069,#14522a)}.erg.halb{--bg:light-dark(#ffb63d,#6a4300)}.erg.falsch{--bg:light-dark(#f2705a,#74201a)}
+.erg .mid{margin-block:0}.ico{width:1.3em;height:1.3em;flex:none}.ico circle{fill:currentColor}.ico path{stroke:var(--card);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.urteilgross{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(38px,11vw,54px);padding-top:10px}.urteilgross .ico{width:1em;height:1em}.urteilgross .ico path{stroke:var(--bg)}
+.tipps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tipps li{flex:1 1 145px;max-width:260px;background:var(--card);color:var(--ink);border-radius:22px;padding:14px 10px;border:5px solid var(--boese);overflow-wrap:anywhere}.tipps .treffer{border-color:var(--gut)}
+.wandel{position:relative;height:135px}.wandel .fig+.fig{position:absolute;inset:0;opacity:0}.urteil{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:15px;color:var(--boese);line-height:1.2;margin-top:4px}.treffer .urteil{color:var(--gut)}
+.raten{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border-radius:16px;padding:12px;font-weight:900;color:var(--boese)}.raten.ja{color:var(--gut)}.score em{font-style:normal;font-weight:900;font-size:15px;background:light-dark(#1d7a35,#7be08f);color:light-dark(#fff,#06240f);border-radius:20px;padding:2px 10px}
+.konfetti{display:none}
+@media(prefers-reduced-motion:no-preference){
+.frisch{animation:farbe .35s 1.5s both}.frisch .urteilgross{animation:stempel .45s 1.5s both cubic-bezier(.3,1.6,.6,1)}
+.frisch .spaet,.frisch .spaet~button,.frisch .urteil{animation:rein .35s 2s both}.frisch .entkommen{animation:rein .4s 1.9s both}
+.frisch .tipps li{transition:none}.frisch .treffer,.frisch .daneben{animation:rahmen .2s 1.5s both}
+.frisch .treffer .fig:first-child{animation:plopp .45s 1.5s both cubic-bezier(.3,1.6,.6,1)}.frisch .treffer .fig+.fig{animation:wackeln 1.5s both}.frisch .daneben .fig{animation:zittern 1.5s}
+.frisch .konfetti{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}.konfetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fallen 2.6s both linear}
+@keyframes farbe{from{background:light-dark(#00978d,#122c5c)}}@keyframes stempel{from{opacity:0;transform:scale(2.4) rotate(-10deg)}}@keyframes rein{from{opacity:0;visibility:hidden;transform:translateY(16px)}}@keyframes rahmen{from{border-color:transparent}}@keyframes plopp{from{opacity:0;transform:scale(.4)}}
+@keyframes wackeln{0%,30%,60%{opacity:1;transform:rotate(-5deg)}15%,45%,75%{opacity:1;transform:rotate(5deg)}95%{opacity:1;transform:scale(1.15)}to{opacity:0;transform:scale(1.3)}}@keyframes zittern{0%,30%,60%{transform:rotate(-5deg)}15%,45%,75%{transform:rotate(5deg)}}
+@keyframes fallen{to{transform:translate(20px,105vh) rotate(700deg)}}}
 .weg{background:#b3261e;color:#fff}.modi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.modi button{background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;padding:12px;border:3px solid transparent}.modi small{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-top:3px}.modi [aria-pressed=true]{background:var(--yel);color:#2b2000;border-color:var(--sienna)}.modi [aria-pressed=true] small{color:#5c4700}.modi :focus-visible{outline-color:#fff}
 .secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
@@ -133,7 +150,11 @@ function neueRunde() {
   S.r = { ...w, ids, imp: mischen([...ids]).slice(0, S.imposter), start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
 }
-function punkte(ids, n) { for (const id of ids) nachId(id).punkte += n; }
+function punkte(ids, n) {
+  const plus = S.r.plus ??= {}; // Punkte dieser Runde, für die Anzeige „+ 1“
+  for (const id of ids) { nachId(id).punkte += n; plus[id] = (plus[id] || 0) + n; }
+}
+const ergebnis = r => { const n = r.imp.filter(i => r.wahl.includes(i)).length; return n === r.imp.length ? 'richtig' : n ? 'halb' : 'falsch'; };
 
 const A = {
   plus() { if (S.spieler.length < 20) { S.spieler.push({ id: S.nextId++, name: '', punkte: 0, figur: freieFiguren()[0] }); fokus = 'n' + (S.nextId - 1); } },
@@ -174,10 +195,10 @@ const A = {
     if (erwischt.length === r.imp.length) punkte(r.ids.filter(i => !r.imp.includes(i)), 1);
     const raten = erwischt.length && r.modus !== 'frage'; // Nachraten gibt es nur beim geheimen Wort
     r.stufe = raten ? 'fuchs' : 'wort'; r.gewertet = !raten;
-    S.screen = 'ende'; hoch = true;
+    S.screen = 'ende'; hoch = true; frisch = true;
   },
   wort() { S.r.stufe = 'wort'; },
-  geraten(ja) { const r = S.r; if (r.gewertet) return; r.gewertet = true; if (+ja) punkte(r.imp.filter(i => r.wahl.includes(i)), 1); },
+  geraten(ja) { const r = S.r; if (r.gewertet) return; r.gewertet = true; r.erraten = !!+ja; if (+ja) punkte(r.imp.filter(i => r.wahl.includes(i)), 1); },
 };
 
 /* ---------- Bilder ---------- */
@@ -217,6 +238,13 @@ const offen = () => {
   return `${figur(nachId(r.ids[r.i]), true)}<span>Du bist der</span><span class="big red">Imposter</span>${S.zeigeArt && r.art ? `<span class="pill">Gesucht ist<b>${esc(r.art)}</b></span>` : ''}${S.hilfe && r.hilfe ? `<span class="pill">Dein Hilfswort<b>${esc(r.hilfe)}</b></span>` : ''}${(S.zeigeArt && r.art) || (S.hilfe && r.hilfe) ? '' : '<span>Bluff dich durch!</span>'}${S.zeigeKat ? `<span class="small">Kategorie: ${esc(r.kat)}</span>` : ''}`;
 };
 
+const haken = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.500 12.500l3.800 3.800 7.200-8"/></svg>';
+const kreuz = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7.500 7.500l9 9M16.500 7.500l-9 9"/></svg>';
+const kachel = (id, art) => { // art: treffer, daneben, entkommen
+  const p = nachId(id), fuchsig = art !== 'daneben';
+  return `<li class="${art}"><div class="wandel">${figur(p, fuchsig)}${art === 'treffer' ? figur(p) : ''}</div><b>${esc(nameVon(p))}</b><span class="urteil">${art === 'treffer' ? haken : kreuz}${{ treffer: 'Imposter erwischt', daneben: 'War unschuldig', entkommen: 'Imposter entkommen' }[art]}</span></li>`;
+};
+const konfetti = () => `<div class="konfetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffdd00', '#bb7125', '#1c4286', '#f9c1ce', '#fff'][i % 5]};animation-delay:${1.5 + (i * 7 % 12) / 10}s"></i>`).join('')}</div>`;
 const nullKnopf = an => btn('null', '', frage === 'null' ? 'Wirklich auf 0?' : 'Punkte auf 0', frage === 'null' ? 'weg' : '', an ? '' : 'disabled');
 const V = {
   setup() {
@@ -273,23 +301,28 @@ const V = {
     ${btn('aufloesen', '', 'Auflösen', 'go', r.wahl.length === m ? '' : 'disabled')}${btn('zurueck', '', 'Doch noch diskutieren', 'ghost')}</div>`;
   },
   ende() {
-    const r = S.r, er = r.imp.filter(i => r.wahl.includes(i)), alle = er.length === r.imp.length;
+    const r = S.r, er = r.imp.filter(i => r.wahl.includes(i));
     const rang = [...S.spieler].sort((a, b) => b.punkte - a.punkte);
-    return `<div class="play"><div class="mid"><div class="card"><div class="taeter">${r.imp.map(i => figur(nachId(i), true)).join('')}</div>
-    <h1>${alle ? 'Erwischt!' : er.length ? 'Halb erwischt!' : 'Reingelegt!'}</h1><p style="margin-top:8px">Imposter: <b>${liste(r.imp)}</b></p></div>
+    const e = ergebnis(r), weg = r.imp.filter(i => !r.wahl.includes(i));
+    return `<div class="play">${frischJetzt && e === 'richtig' ? konfetti() : ''}<div class="mid"><h1 class="urteilgross">${e === 'falsch' ? kreuz : haken}${{ richtig: 'Erwischt!', halb: 'Halb erwischt!', falsch: 'Reingelegt!' }[e]}</h1>
+    <ul class="tipps">${r.wahl.map(i => kachel(i, r.imp.includes(i) ? 'treffer' : 'daneben')).join('')}</ul>${weg.length ? `<ul class="tipps">${weg.map(i => kachel(i, 'entkommen')).join('')}</ul>` : ''}</div><div class="mid spaet">
     ${r.stufe === 'fuchs' ? `<p><b>Letzte Chance für ${liste(er)}:</b> Wie lautet das geheime Wort? Laut raten, dann aufdecken.</p>`
       : r.modus === 'frage' ? `<div class="card"><p>Die echte Frage</p><h2 style="margin:4px 0 16px">${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot" style="margin-top:4px">${esc(r.falsch)}</h2>${r.imp.map(i => `<p style="margin-top:10px">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i])}</b></p>`).join('')}</div>` : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>`}
-      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span><b>${p.punkte}</b></li>`).join('')}</ol><div style="margin-top:10px">${nullKnopf(S.spieler.some(p => p.punkte))}</div></div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p><div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}</div>
+      ${r.erraten === undefined ? '' : `<p class="raten ${r.erraten ? 'ja' : 'nein'}">${r.erraten ? haken : kreuz}${r.erraten ? 'Wort erraten: + 1 für den Imposter' : 'Wort nicht erraten'}</p>`}
+      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span>${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b></li>`).join('')}</ol><div style="margin-top:10px">${nullKnopf(S.spieler.some(p => p.punkte))}</div></div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p><div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}</div>
     ${r.stufe === 'fuchs' ? btn('wort', '', 'Wort aufdecken', 'go') : r.gewertet ? btn('start', '', 'Nächste Runde', 'go') + btn('setup', '', 'Spieler oder Kategorien ändern', 'ghost') : ''}</div>`;
   },
 };
 const startText = () => pool().length ? 'Runde starten' : 'Wähle mindestens eine Kategorie';
 const eigenKnopf = () => { const k = eigenKat(); return k.woerter.length ? katKnopf(k) : ''; };
 
+let frisch = false, frischJetzt = false; // Enthüllung nur einmal abspielen, nicht nach jedem Tippen
 let fokus = null, hoch = false, frage = null, neueFrage = null;
 function zeigen() {
   const f = fokus || document.activeElement?.id; fokus = null;
+  document.body.className = S.screen === 'ende' ? `erg ${ergebnis(S.r)} ${frisch ? 'frisch' : ''}` : ''; frischJetzt = frisch; frisch = false;
   app.innerHTML = V[S.screen]();
+  frischJetzt = false;
   if (f) document.getElementById(f)?.focus({ preventScroll: hoch });
   if (hoch) { scrollTo(0, 0); hoch = false; }
   save();
