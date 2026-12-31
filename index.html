@@ -40,6 +40,7 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--on);outline-offset:2px}.bar :focus-visible{outline-color:#fff}.card :focus-visible{outline-color:var(--ink)}
 .go{background:var(--yel);color:#2b2000;font-size:20px;min-height:58px;width:100%;box-shadow:0 5px 0 var(--sienna)}
 .go:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--sienna)}
+.go.test{line-height:1.15;background:light-dark(#fff,#c3d0ec);box-shadow:0 5px 0 light-dark(#9fb2d6,#7688ad)}.go small{display:block;font-size:13px;font-weight:700}.go.test.weg{background:#b3261e;color:#fff;box-shadow:0 5px 0 #6d140e}
 .ghost{background:none;color:var(--on);text-decoration:underline;text-underline-offset:4px}
 .small{font-size:14px;color:var(--soft)}
 input[type=text],select,textarea{width:100%;font-size:17px;background:var(--field);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px}
@@ -214,11 +215,11 @@ const ohne18 = () => listen().filter(k => !k.ab18).map(k => k.id);
 const pool = () => alleKats().filter(k => S.kats.includes(k.id)).flatMap(k => k.woerter.map(([wort, hilfe, art]) => ({ wort, hilfe, art, kat: k.name })));
 
 /* ---------- Spielablauf ---------- */
-function neueRunde() {
+function neueRunde(test = false) {
   const alle = pool();
   aufraeumen();
   const dabei = S.lobby ? S.spieler.filter(istDa) : S.spieler;
-  if (!alle.length || dabei.length < MIN) { S.screen = 'setup'; S.r = null; return; }
+  if (!alle.length || dabei.length < (test ? 1 : MIN)) { S.screen = 'setup'; S.r = null; return; }
   let frei = alle.filter(w => !S.benutzt.includes(w.wort));
   if (!frei.length) { // alles gespielt: diese Kategorien wieder freigeben
     const weg = new Set(alle.map(w => w.wort));
@@ -227,15 +228,16 @@ function neueRunde() {
   const w = frei[zufall(frei.length)];
   S.benutzt.push(w.wort);
   if (!S.lobby) S.imposter = Math.min(S.imposter, maxImp());
-  const ids = dabei.map(p => p.id), anzahl = Math.min(S.imposter, Math.floor((ids.length - 1) / 2));
+  const ids = dabei.map(p => p.id), anzahl = Math.max(1, Math.min(S.imposter, Math.floor((ids.length - 1) / 2)));
   if (istFrage()) { // Zufall, welche der beiden Fragen die falsche ist. w.wort = Frage 1, w.hilfe = Frage 2
     const paar = mischen([w.wort, w.hilfe]), beide = re => paar.every(f => re.test(f));
     Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', zahl: beide(/^(Mit w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
   }
-  S.r = { ...w, ids, imp: mischen([...ids]).slice(0, anzahl), nr: Date.now(), frist: S.lobby && istFrage() && S.antwortzeit ? Date.now() + S.antwortzeit * 1000 : null, fertig: [], stimmen: {}, start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
+  S.r = { ...w, ids, imp: mischen([...ids]).slice(0, anzahl), nr: Date.now(), test: ids.length < MIN, frist: S.lobby && istFrage() && S.antwortzeit ? Date.now() + S.antwortzeit * 1000 : null, fertig: [], stimmen: {}, start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
 }
 function punkte(ids, n) {
+  if (S.r.test) return; // Testrunden zählen nicht
   const plus = S.r.plus ??= {}; // Punkte dieser Runde, für die Anzeige „+ 1“
   for (const id of ids) { nachId(id).punkte += n; plus[id] = (plus[id] || 0) + n; }
 }
@@ -256,7 +258,10 @@ const A = {
   // Beide Resets fragen beim ersten Tippen nach und löschen erst beim zweiten.
   null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...(S.lobby ? [] : S.bank)].forEach(p => p.punkte = 0); },
   reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); fragenDazu(); hoch = true; },
-  start() { neueRunde(); hoch = true; },
+  start() { // Mit weniger als 3 in der Lobby erst warnen, dann als Testrunde starten
+    if (zuWenige() && S.screen === 'setup' && frage !== 'start') { neueFrage = 'start'; return; }
+    neueRunde(zuWenige() && (S.screen === 'setup' || !!S.r?.test)); hoch = true;
+  },
   thema() { thema.wechsle(); },
   setup() { S.screen = 'setup'; S.r = null; aufraeumen(); hoch = true; },
   weiter() {
@@ -425,7 +430,7 @@ const V = {
     <div class="under"><div class="wrap menue"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', `${bildWort}Geheimes Wort<small>Einer kennt es nicht</small>`, '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', `${bildFrage}Falsche Frage<small>Einer hat eine andere</small>`, '', `aria-pressed="${istFrage()}"`)}</div>
     ${S.lobby ? lobbyKarte() : netzWahl()}
     <nav class="card liste" data-teil="menue" aria-label="Einstellungen">${S.online && !S.lobby ? lobbyTuer() : zeile('spieler', S.lobby ? `${S.spieler.length} dabei` : `${S.spieler.length} Spieler`, S.spieler.map(nameVon).join(', '), `<span class="trio">${S.spieler.slice(-3).map(p => figur(p)).join('')}</span>`)}${zeile('kats', 'Kategorien', katText())}${zeile('regeln', 'Regeln', regelText())}</nav>${S.online && !S.lobby ? hinweisBox() : ''}
-    <div class="bar" data-teil="start">${S.online && !S.lobby ? btn('lobby', '', 'Lobby öffnen', 'go') : btn('start', '', startText(), 'go', fehlt || zuWenige() ? 'disabled' : '')}</div></div></div></div>`;
+    <div class="bar" data-teil="start">${S.online && !S.lobby ? btn('lobby', '', 'Lobby öffnen', 'go') : btn('start', '', startText(), zuWenige() && !fehlt ? `go test ${frage === 'start' ? 'weg' : ''}` : 'go', fehlt ? 'disabled' : '')}</div></div></div></div>`;
   },
   karte() {
     const r = S.r, p = nachId(r.ids[r.i]), n = r.ids[r.i + 1];
@@ -462,12 +467,17 @@ const V = {
     ${r.stufe === 'fuchs' ? `<p><b>Letzte Chance für ${liste(er)}:</b> Wie lautet das geheime Wort? Laut raten, dann aufdecken.</p>`
       : r.modus === 'frage' ? `<div class="card"><p>Die echte Frage</p><h2 style="margin:4px 0 16px">${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot" style="margin-top:4px">${esc(r.falsch)}</h2>${r.imp.map(i => `<p style="margin-top:10px">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i] ?? 'Keine Antwort')}</b></p>`).join('')}</div>` : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>`}
       ${r.erraten === undefined ? '' : `<p class="raten ${r.erraten ? 'ja' : 'nein'}">${r.erraten ? haken : kreuz}${r.erraten ? 'Wort erraten: + 1 für den Imposter' : 'Wort nicht erraten'}</p>`}
-      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2>${r.stopp ? '<p class="small">Diese Runde zählt nicht.</p>' : ''}<ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span>${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b></li>`).join('')}</ol>${G ? '' : `<div style="margin-top:10px">${nullKnopf(punkteDa())}</div>`}</div>${inLobby() && !r.stopp ? stimmzettel() : ''}` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p>${G ? warteHost('Der Host trägt es ein.') : `<div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
+      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2>${r.stopp || r.test ? `<p class="small">${r.test ? 'Testrunde, sie zählt nicht.' : 'Diese Runde zählt nicht.'}</p>` : ''}<ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span>${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b></li>`).join('')}</ol>${G ? '' : `<div style="margin-top:10px">${nullKnopf(punkteDa())}</div>`}</div>${inLobby() && !r.stopp ? stimmzettel() : ''}` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p>${G ? warteHost('Der Host trägt es ein.') : `<div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
     ${G ? netzInfo() + (r.stufe === 'fuchs' ? warteHost('Der Host deckt das Wort auf.') : r.gewertet ? warteHost('Gleich geht es weiter.') : '') + btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Lobby verlassen', 'ghost') : r.stufe === 'fuchs' ? btn('wort', '', 'Wort aufdecken', 'go') : r.gewertet ? btn('start', '', 'Nächste Runde', 'go') + btn('setup', '', 'Zurück ins Menü', 'ghost') : ''}${emojis()}</div>`;
   },
 };
 const zuWenige = () => !!S.lobby && S.spieler.filter(istDa).length < MIN;
-const startText = () => !pool().length ? 'Wähle mindestens eine Kategorie' : zuWenige() ? `Mindestens ${MIN} Spieler nötig` : 'Runde starten';
+const startText = () => {
+  if (!pool().length) return 'Wähle mindestens eine Kategorie';
+  if (!zuWenige()) return 'Runde starten';
+  const n = S.spieler.filter(istDa).length, wer = n === 1 ? 'Du bist allein' : `Ihr seid nur ${n}`;
+  return frage === 'start' ? `Trotzdem starten?<small>${wer}, das Spiel verrät sich sofort</small>` : `Testrunde starten<small>${wer}. Richtig spielen geht ab ${MIN}</small>`;
+};
 const eigenKnopf = () => { const k = eigenKat(); return k.woerter.length ? katKnopf(k) : ''; };
 
 let frisch = false, frischJetzt = false; // Enthüllung nur einmal abspielen, nicht nach jedem Tippen
@@ -503,7 +513,7 @@ app.addEventListener('input', e => {
     const vorher = eigenKat().woerter.length; S[t.id] = t.value; const { id, woerter } = eigenKat();
     if (!vorher && woerter.length && !S.kats.includes(id)) S.kats.push(id);
     document.getElementById('eigenKnopf').innerHTML = eigenKnopf();
-    const s = document.getElementById('b-start-'); if (s) s.disabled = !pool().length || zuWenige(), s.textContent = startText();
+    const s = document.getElementById('b-start-'); if (s) s.disabled = !pool().length, s.innerHTML = startText();
   }
   else if (t.dataset.s) S[t.dataset.s] = t.checked;
   else if (t.id === 'anzahl') { // nur die Teile neu zeichnen, damit Tastatur und Eingabe offen bleiben
@@ -599,7 +609,7 @@ function stand() {
   for (const k of abgewiesen) an[k] = { voll: 1 };
   const d = { t: 'stand', amt: S.lobby.amt, hk: S.lobby.k, screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, da: istDa(p), weg: !!p.weg })), r: null };
   if (r) {
-    d.r = { nr: r.nr, modus: r.modus, zahl: r.zahl, ids: r.ids, start: r.start, stopp: !!r.stopp, m: r.imp.length, laeuft: !!r.ende, fertig: s === 'wahl' ? Object.keys(r.stimmen).map(Number) : r.fertig };
+    d.r = { nr: r.nr, modus: r.modus, zahl: r.zahl, ids: r.ids, start: r.start, stopp: !!r.stopp, test: !!r.test, m: r.imp.length, laeuft: !!r.ende, fertig: s === 'wahl' ? Object.keys(r.stimmen).map(Number) : r.fertig };
     if (r.modus === 'frage' && s !== 'karte') Object.assign(d.r, { frage: r.frage, antworten: r.antworten });
     if (s === 'ende') Object.assign(d.r, { imp: r.imp, wahl: r.wahl, stufe: r.stufe, gewertet: r.gewertet, plus: r.plus, erraten: r.erraten, los: r.los, stimmen: r.stimmen }, r.stufe === 'fuchs' ? {} : { wort: r.wort, hilfe: r.hilfe, falsch: r.falsch });
   }
@@ -763,7 +773,7 @@ function uebernehmen(d, an) {
   if (!gibt([an.id]).length || (screen !== 'warten' && !d.r)) throw Error('Stand unvollständig');
   const r = d.r && {
     nr: z(d.r.nr), modus: d.r.modus === 'frage' ? 'frage' : undefined, zahl: !!d.r.zahl, ids: gibt(d.r.ids), start: gibt([d.r.start])[0], m: z(d.r.m), fertig: gibt(d.r.fertig),
-    rest: z(d.r.rest), frist: d.r.frist === undefined ? null : Date.now() + z(d.r.frist), stopp: !!d.r.stopp, ende: d.r.laeuft ? Date.now() + z(d.r.rest) : null, frage: t(d.r.frage), falsch: t(d.r.falsch), wort: t(d.r.wort), hilfe: t(d.r.hilfe),
+    rest: z(d.r.rest), frist: d.r.frist === undefined ? null : Date.now() + z(d.r.frist), stopp: !!d.r.stopp, test: !!d.r.test, ende: d.r.laeuft ? Date.now() + z(d.r.rest) : null, frage: t(d.r.frage), falsch: t(d.r.falsch), wort: t(d.r.wort), hilfe: t(d.r.hilfe),
     antworten: Object.fromEntries(Object.entries(d.r.antworten || {}).map(([k, x]) => [z(k), t(x)])), imp: gibt(d.r.imp), wahl: gibt(d.r.wahl), los: !!d.r.los,
     stufe: d.r.stufe === 'fuchs' ? 'fuchs' : 'wort', gewertet: !!d.r.gewertet, erraten: d.r.erraten === undefined ? undefined : !!d.r.erraten, plus: zahlen(d.r.plus),
     stimmen: Object.fromEntries(Object.entries(d.r.stimmen || {}).filter(([k]) => gibt([k]).length).map(([k, x]) => [z(k), gibt(x)])),
@@ -888,10 +898,10 @@ const LV = {
   wahl() {
     const r = S.r, n = zahlImp(), dabei = r.ids.includes(ichId()); if (!dabei) return zuschauen('Abstimmung');
     const m = ich();
-    return `<div class="play">${nav('Abstimmung')}${frist()}<div class="mid"><h1>Wer war’s?</h1><p>${m.gewaehlt ? 'Deine Stimme ist da.' : n > 1 ? `Tippe deine ${n} Verdächtigen an.` : 'Tippe deinen Verdacht an.'}</p>${r.modus === 'frage' ? `<p><b>${esc(r.frage)}</b></p>` : ''}
+    return `<div class="play">${nav('Abstimmung')}${frist()}<div class="mid"><h1>Wer war’s?</h1><p>${r.ids.length < 2 ? 'Du bist allein, also gibt es niemanden zu wählen. Tippe auf Auflösen.' : m.gewaehlt ? 'Deine Stimme ist da.' : n > 1 ? `Tippe deine ${n} Verdächtigen an.` : 'Tippe deinen Verdacht an.'}</p>${r.modus === 'frage' ? `<p><b>${esc(r.frage)}</b></p>` : ''}
     <div class="vote">${r.ids.filter(i => i !== ichId()).map(id => btn('ltipp', id, figur(nachId(id)) + `<span>${esc(nameVon(nachId(id)))}</span>${r.modus === 'frage' ? `<small>${esc(r.antworten[id] ?? 'Keine Antwort')}</small>` : ''}`, '', `aria-pressed="${m.stimme.includes(id)}" ${m.gewaehlt ? 'disabled' : ''}`)).join('')}</div></div>
-    ${m.gewaehlt ? btn('laendern', '', 'Stimme ändern') : btn('lwaehlen', '', 'Stimme abgeben', 'go', m.stimme.length === n ? '' : 'disabled')}
-    ${fortschritt()}${hostKnopf('aufloesen', 'Auflösen', !fertige().length)}</div>`;
+    ${r.ids.length < 2 ? '' : m.gewaehlt ? btn('laendern', '', 'Stimme ändern') : btn('lwaehlen', '', 'Stimme abgeben', 'go', m.stimme.length === n ? '' : 'disabled')}
+    ${fortschritt()}${hostKnopf('aufloesen', 'Auflösen', !fertige().length && r.ids.length > 1)}</div>`;
   },
 };
 function ansicht() { return (inLobby() && LV[S.screen] || V[S.screen])(); }
