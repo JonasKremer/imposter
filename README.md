@@ -18,7 +18,9 @@ Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder al
 
 ## Lobby (jeder am eigenen Handy)
 
-Einer tippt auf „Lobby öffnen“ und ist Host. Die anderen scannen den QR-Code, öffnen den Link oder geben den Code ein. Jeder sieht seine Karte oder Frage auf dem eigenen Handy, antwortet und stimmt dort ab. Der Host wählt Spiel und Kategorien und schaltet weiter; sein Handy muss dabei an und die Seite offen bleiben.
+Oben „Online“ wählen. Einer tippt auf „Lobby öffnen“ und ist Host. Die anderen scannen den QR-Code, öffnen den Link oder geben den Code ein. Jeder sieht seine Karte oder Frage auf dem eigenen Handy, antwortet und stimmt dort ab. Der Host wählt Spiel und Kategorien und schaltet weiter; sein Handy muss dabei an und die Seite offen bleiben. Der Host kann die Leitung abgeben; verschwindet er, kann jeder Gast übernehmen (Punkte bleiben, die laufende Runde verfällt).
+
+Einstellbar sind Antwort-, Diskussions- und Abstimmzeit. „Runde sofort auflösen“ beendet eine Runde ohne Punkte.
 
 Die Seite hat keinen eigenen Server. Die Handys tauschen sich über öffentliche MQTT-Vermittler aus (Liste oben in `netz.js`), die Nachrichten sind mit einem Schlüssel aus dem Lobby-Code verschlüsselt. Wer den Code hat, kann mitlesen, also nur an Mitspieler geben. Die Lobby braucht Internet, das Spiel mit einem Handy nicht. Der QR-Code entsteht mit `qrcode.js` (Kazuhiko Arase, MIT-Lizenz).
 
