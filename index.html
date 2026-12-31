@@ -22,15 +22,17 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--on);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--on);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;overflow-wrap:break-word;text-wrap:balance}
 h1{font-size:clamp(40px,8vw,52px)}h2{font-size:26px}p{margin:0}
-#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+/* Nur der Inhalt scrollt, und nur wenn er wirklich höher ist als der Bildschirm */
+#app{height:100%;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
 .mond{width:44px;height:44px;padding:9px;border-radius:50%;background:light-dark(#0002,#fff2);color:var(--on);flex:none}.mond svg{display:block;width:100%;height:100%;fill:currentColor}.navr{display:flex;align-items:center;gap:8px}.top .mond{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right))}
 .top{position:relative;text-align:center;padding-top:22px}.top h1{padding-inline:48px}.top p{max-width:36em;margin:8px auto 0;font-weight:700}
-.scene{display:block;width:100%;height:clamp(150px,22vh,280px);margin-top:4px;overflow:visible}
-.under{position:relative;background:var(--deep);flex:1;display:flex;padding:6px 0 0;margin-top:-1px}
+.scene{display:block;width:100%;height:100%;overflow:visible}
+.see{flex:999 1 0;min-height:64px;max-height:270px;margin-top:-8px}.top,.bar{flex:none}
+.under{position:relative;background:var(--deep);flex:1 0 auto;display:flex;padding:6px 0 0;margin-top:-1px}
 .stackd{display:grid;gap:16px}
 .card{background:var(--card);color:var(--ink);border-radius:22px;padding:18px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -62,7 +64,7 @@ input[type=text],select,textarea{width:100%;font-size:17px;background:var(--fiel
 h3{font-size:17px;margin:18px 0 8px}h3:first-of-type{margin-top:0}
 summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
 .bar{position:sticky;bottom:0;background:var(--deep);padding:12px 0 max(16px,env(safe-area-inset-bottom));margin-top:12px}
-.play{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));text-align:center}
+.play{flex:1 0 auto;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));text-align:center}
 .play .nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .nav .ghost{padding-inline:4px}
 .secret{flex:1;min-height:340px;max-height:520px;width:100%;border-radius:28px;background:var(--card);color:var(--ink);padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:700;white-space:normal}
@@ -76,12 +78,16 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .score{list-style:none;margin:0;padding:0;text-align:left}.score li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.score li:first-child{border:0}
 .mid{margin-block:auto;display:grid;gap:16px}
 .erg{--gut:light-dark(#1d7a35,#7be08f);--boese:light-dark(#b3261e,#ff9d90)}
-.erg.richtig{--bg:light-dark(#7ed069,#14522a)}.erg.halb{--bg:light-dark(#ffb63d,#6a4300)}.erg.falsch{--bg:light-dark(#f2705a,#74201a)}
+.erg{--on:#fff;--card:light-dark(#fff,#101d3a);--line:light-dark(#cfe3e1,#33466f);--gut:light-dark(#00796f,#5fd9c6);--boese:light-dark(#b02a4c,#ff9fb0)}
+.erg.richtig{--bg:light-dark(#00796f,#064a48)}.erg.halb{--bg:light-dark(#56367f,#33204f)}.erg.falsch{--bg:light-dark(#7d1f42,#4f1230)}
+/* Lichtstrahlen hinter der Figur, laufen nach unten aus */
+.erg::before{content:"";position:absolute;inset:0 0 auto;height:560px;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 215px,#ffffff17 0 10deg,#fff0 10deg 20deg);-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+.erg{isolation:isolate}.erg .urteilgross{color:var(--yel);text-shadow:0 3px 0 #0005}.erg .tipps li{box-shadow:0 7px 0 #0003}
 .erg .mid{margin-block:0}.ico{width:1.3em;height:1.3em;flex:none}.ico circle{fill:currentColor}.ico path{stroke:var(--card);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .urteilgross{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(38px,11vw,54px);padding-top:10px}.urteilgross .ico{width:1em;height:1em}.urteilgross .ico path{stroke:var(--bg)}
-.tipps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tipps li{flex:1 1 145px;max-width:260px;background:var(--card);color:var(--ink);border-radius:22px;padding:14px 10px;border:5px solid var(--boese);overflow-wrap:anywhere}.tipps .treffer{border-color:var(--gut)}
+.tipps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tipps li{flex:1 1 145px;max-width:260px;background:var(--card);color:var(--ink);border-radius:22px;padding:14px 10px;border:5px solid var(--boese);overflow-wrap:anywhere}.tipps .treffer{border-color:var(--yel)}.tipps .entkommen,.tipps .daneben{border-color:light-dark(#e9a7b8,#b8506e)}
 .wandel{position:relative;height:135px}.wandel .fig+.fig{position:absolute;inset:0;opacity:0}.urteil{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:15px;color:var(--boese);line-height:1.2;margin-top:4px}.treffer .urteil{color:var(--gut)}
-.raten{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border-radius:16px;padding:12px;font-weight:900;color:var(--boese)}.raten.ja{color:var(--gut)}.score em{font-style:normal;font-weight:900;font-size:15px;background:light-dark(#1d7a35,#7be08f);color:light-dark(#fff,#06240f);border-radius:20px;padding:2px 10px}
+.raten{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border-radius:16px;padding:12px;font-weight:900;color:var(--boese)}.raten.ja{color:var(--gut)}.score em{font-style:normal;font-weight:900;font-size:15px;background:light-dark(#00796f,#5fd9c6);color:light-dark(#fff,#06302c);border-radius:20px;padding:2px 10px}
 .konfetti{display:none}
 @media(prefers-reduced-motion:no-preference){
 .frisch{animation:farbe .35s 1.5s both}.frisch .urteilgross{animation:stempel .45s 1.5s both cubic-bezier(.3,1.6,.6,1)}
@@ -98,8 +104,8 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
 .lobby{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center}.lobby>[data-teil]{grid-column:1/-1}.lobby .netz{margin:0!important}
 .code{font:400 clamp(30px,10vw,42px)/1 "Lilita One",sans-serif;letter-spacing:.06em;margin:4px 0 12px}.qr{background:#fff;border-radius:14px;padding:4px}.qr svg{display:block;width:100%;height:auto}.paar{display:flex;flex-wrap:wrap;gap:8px}.paar button{flex:1 1 auto;padding-inline:10px;font-size:15px}
-.frist{align-self:center;font:400 26px/1 "Lilita One",sans-serif;padding:8px 18px;border-radius:99px;background:light-dark(#0002,#fff2)}.frist.knapp{background:var(--yel);color:#2a1a00}
-.emojis{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.emojis button{width:40px;height:44px;padding:0;font-size:22px;border-radius:50%}
+.fristzeile{display:flex;justify-content:center;align-items:center;gap:10px}.frist{align-self:center;font:400 26px/1 "Lilita One",sans-serif;padding:8px 18px;border-radius:99px;background:light-dark(#0002,#fff2)}.frist.knapp{background:var(--yel);color:#2a1a00}
+.emojis{display:grid;grid-template-columns:repeat(7,minmax(0,44px));justify-content:center;gap:5px}.emojis button{width:100%;height:44px;min-height:0;margin:0;padding:0;font-size:22px;line-height:1;border-radius:22px}
 .flieg{position:fixed;bottom:90px;z-index:9;font-size:44px;line-height:1;text-align:center;pointer-events:none;animation:flieg 2.5s ease-out forwards}.flieg small{display:block;font:700 13px/1.3 Nunito,sans-serif;background:#111c;color:#fff;border-radius:9px;padding:1px 8px;margin-top:3px}
 .flieg.eigen{translate:-50% 0;animation-name:start}@keyframes start{0%{transform:scale(.7)}12%{transform:translateY(-14px) scale(1.35)}25%{transform:translateY(-30px)}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
 @keyframes flieg{0%{transform:translateY(40px) scale(.4);opacity:0}8%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
@@ -118,10 +124,12 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .grund{position:fixed;inset:0;z-index:5;background:#04102299;display:flex;align-items:flex-end;justify-content:center}.blatt{width:100%;max-width:620px;max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:0 18px max(24px,env(safe-area-inset-bottom));text-align:left}.blatt :focus-visible{outline-color:var(--ink)}
 .kopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--card);padding:16px 0 12px}.kopf h2{flex:1}.kopf .fertig{background:var(--yel);color:#2b2000}.blatt h3:first-of-type{margin-top:4px}.blatt h3.trenn{margin-top:22px}.blatt .stackd button{width:100%;min-height:62px;font-size:18px;line-height:1.25}.blatt .stackd small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
 .schritte{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}.schritte li{counter-increment:s;padding-left:50px;position:relative}.schritte li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#2b2000;font:400 21px/36px "Lilita One",sans-serif;text-align:center}
-@media(max-height:740px){.logo{font-size:min(16vw,60px)}.scene{height:120px;margin-top:-6px}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{height:54px;min-height:0;padding-block:5px}.liste .tuer{height:54px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:260px}.secret .fig{width:120px;height:124px}}
+@media(max-height:740px){.logo{font-size:min(16vw,60px)}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{height:54px;min-height:0;padding-block:5px}.liste .tuer{height:54px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:210px}.secret.klein{min-height:210px}.play{gap:12px}.secret .fig{width:120px;height:124px}}
 .paar .haupt{flex-basis:100%;background:var(--yel);color:#2b2000;font-size:17px}.paar button{padding-inline:8px}
-@media(max-height:740px){.see.on .scene{height:92px}.see.on~.under .modi svg{display:none}.lobby{padding:10px 14px}.lobby .code{margin-bottom:8px}}
-@media(max-height:650px){.menue .modi svg{display:none}.scene{height:92px;margin-top:-10px}.netzwahl small{display:none}}
+@media(max-height:740px){.see.on{min-height:50px}.see.on~.under .modi svg{display:none}.lobby{padding:10px 14px}.lobby .code{margin-bottom:8px}}
+@media(max-height:740px){.beginnt{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}.beginnt .fig{width:66px;height:74px!important;flex:none}.beginnt h1{font-size:34px}.play{padding-bottom:max(14px,env(safe-area-inset-bottom))}.clock{font-size:clamp(64px,20vw,84px)}.play .mid{gap:10px}}
+@media(max-height:650px){.menue .modi svg,.netzwahl small{display:none}.liste button,.liste .tuer{height:52px}}
+@media(max-height:600px){.see.on{min-height:36px}.see.on~.under :is(.modi,.liste) small{display:none}.see.on~.under .modi button{min-height:46px;padding-block:4px}.see.on~.under .liste button{height:44px}.secret .fig,.secret.klein .fig{width:78px;height:80px}.secret,.secret.klein{min-height:150px;padding:14px}.play{gap:9px;padding-bottom:12px}.go{min-height:52px}.hinweis,[data-teil=host] .small{display:none}.paar button{min-height:38px}.lobby{padding-block:8px}.stand span{width:34px}}
 @media(max-width:389px){.lobby{grid-template-columns:108px minmax(0,1fr)}.paar{gap:6px}.paar button:not(.haupt){font-size:14px;padding-inline:4px}}
 @media(max-width:374px){.modi button{font-size:16px}.modi small{font-size:13px}}
 /* Wie eine App: kein blauer Tipp-Schimmer, kein Markieren von Knöpfen, kein Nachfedern */
@@ -130,6 +138,8 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overs
 /* Kartenrückseite */
 .pille{background:light-dark(#0002,#fff2);color:var(--on);border-radius:22px}
 .secret:not(.offen){background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12q12-12 24 0t24 0' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='4'/%3E%3C/svg%3E");color:#fff;box-shadow:inset 0 0 0 7px var(--blue),inset 0 0 0 10px var(--yel),0 8px 0 light-dark(#0004,#0006)}.secret:not(.offen) .big{color:var(--yel)}.secret.offen{box-shadow:0 8px 0 light-dark(#0004,#0006)}
+/* In der Diskussion ist die eigene Karte nur ein Streifen und öffnet sich beim Halten über den ganzen Bildschirm */
+.secret.streifen{flex:none;min-height:62px;padding:12px;border-radius:20px}.secret.streifen .big{font-size:20px}.secret.streifen:not(.offen){box-shadow:inset 0 0 0 4px var(--blue),inset 0 0 0 6px var(--yel)}.secret.streifen.offen{position:fixed;inset:14% 16px;width:auto;max-height:none;border-radius:28px;z-index:6;box-shadow:0 0 0 100vmax #041022b3}.secret.streifen.offen .big{font-size:clamp(32px,9vw,46px)}
 .netz{background:var(--yel);color:#2a1a00;border-radius:14px;padding:10px 14px;font-weight:700;text-align:center}[data-teil]:empty{display:none}
 .stand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.stand span{width:44px;opacity:.35;position:relative}.stand span.ok{opacity:1}.stand .fig{display:block;width:100%;height:auto}.stand .ico{position:absolute;right:-2px;bottom:0;width:18px;height:18px}
 </style>
@@ -170,14 +180,14 @@ const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = zufall
 const START = {
   screen: 'setup', nextId: 5, modus: 'wort',
   spieler: [1, 2, 3, 4].map(id => ({ id, name: '', punkte: 0, figur: id - 1 })),
-  imposter: 1, hilfe: true, zeigeArt: true, zeigeKat: false, minuten: 3, antwortzeit: 0, wahlzeit: 0, auto: true, online: false,
+  imposter: 1, hilfe: true, zeigeArt: true, zeigeKat: false, minuten: 3, antwortzeit: 0, wahlzeit: 60, auto: true, online: false,
   kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', bank: [], benutzt: [], r: null,
 };
 let S = structuredClone(START);
 let G = null; // gesetzt, wenn dieses Handy Gast in einer Lobby ist; S ist dann nur die Ansicht vom Host
 const GKEY = 'imposter-gast';
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-const fragenDazu = () => { if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-ich', 'f-waswaere']; } };
+const fragenDazu = () => { if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-ich', 'f-waswaere']; } if (!S.wahl60) { S.wahl60 = true; S.wahlzeit ||= 60; } }; // einmalig für ältere Spielstände
 fragenDazu();
 S.kats = S.kats.map(k => k === 'f-wer' ? 'f-ich' : k); // umbenannte Kategorie
 const freieFiguren = () => FIGUREN.map((_, i) => i).filter(i => !S.spieler.some(p => p.figur === i));
@@ -278,6 +288,7 @@ const A = {
   },
   pause() { const r = S.r; if (r.ende) { r.rest = Math.max(0, r.ende - Date.now()); r.ende = null; } else r.ende = Date.now() + r.rest; },
   minute() { const r = S.r; if (r.ende) r.ende = Math.max(r.ende, Date.now()) + 60000; else r.rest += 60000; },
+  laenger() { const r = S.r; if (r.frist) r.frist = Math.max(r.frist, Date.now()) + 30000; }, // Host gibt mehr Zeit
   abstimmen() { if (S.r.ende) A.pause(); S.screen = 'wahl'; S.r.frist = S.lobby && S.wahlzeit ? Date.now() + S.wahlzeit * 1000 : null; hoch = true; },
   zurueck() { S.screen = 'reden'; hoch = true; },
   tipp(id) {
@@ -347,7 +358,7 @@ const karteVon = id => {
   if (!imp) return { wort: r.wort, kat: r.kat };
   return { imp, art: S.zeigeArt && r.art || '', hilfe: S.hilfe && r.hilfe || '', kat: S.zeigeKat ? r.kat : '' };
 };
-const verdeckt = () => `${figur(nachId(kartenId()))}<span class="big">Gedrückt halten</span><span>${inLobby() ? 'Pass auf, dass keiner mitliest.' : `Nur ${esc(nameVon(nachId(kartenId())))} darf gucken.`} Loslassen verdeckt die Karte wieder.</span>`;
+const verdeckt = () => S.screen === 'reden' ? '<span class="big">Deine Karte: gedrückt halten</span>' : `${figur(nachId(kartenId()))}<span class="big">Gedrückt halten</span><span>${inLobby() ? 'Pass auf, dass keiner mitliest.' : `Nur ${esc(nameVon(nachId(kartenId())))} darf gucken.`} Loslassen verdeckt die Karte wieder.</span>`;
 const offen = () => {
   const p = nachId(kartenId()), k = G ? S.karte : karteVon(p.id);
   if (k.frage) return `${figur(p)}<span>Deine geheime Frage</span><span class="big frage">${esc(k.frage)}</span>`;
@@ -448,9 +459,9 @@ const V = {
     <p>Wessen Antwort passt nicht? Fragt nach und lasst euch alles erklären. Wer sich ertappt fühlt: bluffen!</p>
     ${S.minuten ? `<div class="big" style="font-size:56px" id="uhr" role="timer">${uhr()}</div>${G ? '' : `<div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>`}` : ''}
     ${G ? warteHost('Gleich startet der Host die Abstimmung.') : btn('abstimmen', '', 'Abstimmen', 'go')}${emojis()}</div>`;
-    return `<div class="play">${nav('Diskussion')}<div class="mid"><div>${figur(nachId(r.start))}<p>Es beginnt</p><h1>${esc(nameVon(nachId(r.start)))}</h1></div>
+    return `<div class="play">${nav('Diskussion')}<div class="mid"><div class="beginnt">${figur(nachId(r.start))}<div><p>Es beginnt</p><h1>${esc(nameVon(nachId(r.start)))}</h1></div></div>
     ${S.minuten ? `<div class="big clock" id="uhr" role="timer">${uhr()}</div>${G ? '' : `<div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>`}` : ''}
-    <p>Reihum sagt jeder ein Wort, das zum geheimen Wort passt. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>${inLobby() && r.ids.includes(ichId()) ? `<button type="button" class="secret klein" id="secret">${verdeckt()}</button>` : ''}
+    <p class="hinweis">Reihum sagt jeder ein passendes Wort. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>${inLobby() && r.ids.includes(ichId()) ? `<button type="button" class="secret streifen" id="secret">${verdeckt()}</button>` : ''}
     ${G ? warteHost('Gleich startet der Host die Abstimmung.') : btn('abstimmen', '', 'Abstimmen', 'go')}${emojis()}</div>`;
   },
   wahl() {
@@ -493,7 +504,7 @@ function zeigen() {
   const bl = document.getElementById('blatt'); if (bl) { bl.scrollTop = oben; for (const x of app.children) x.inert = !x.contains(bl); }
   frischJetzt = false;
   if (f) document.getElementById(f)?.focus({ preventScroll: hoch });
-  if (hoch) { scrollTo(0, 0); hoch = false; }
+  if (hoch) { app.scrollTop = 0; hoch = false; }
   save();
 }
 
@@ -608,7 +619,7 @@ function stand() {
   for (const p of S.spieler) if (p.gast && !p.weg) an[p.gast] = { id: p.id, karte: r && p.id !== S.lobby.ich && r.ids.includes(p.id) && s !== 'ende' ? karteVon(p.id) : null };
   for (const k of S.lobby.raus) an[k] = { raus: 1 };
   for (const k of abgewiesen) an[k] = { voll: 1 };
-  const d = { t: 'stand', amt: S.lobby.amt, hk: S.lobby.k, screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, da: istDa(p), weg: !!p.weg })), r: null };
+  const d = { t: 'stand', amt: S.lobby.amt, hk: S.lobby.k, screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, emo: frischeEmojis(), spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, da: istDa(p), weg: !!p.weg })), r: null };
   if (r) {
     d.r = { nr: r.nr, modus: r.modus, zahl: r.zahl, ids: r.ids, start: r.start, stopp: !!r.stopp, test: !!r.test, m: r.imp.length, laeuft: !!r.ende, fertig: s === 'wahl' ? Object.keys(r.stimmen).map(Number) : r.fertig };
     if (r.modus === 'frage' && s !== 'karte') Object.assign(d.r, { frage: r.frage, antworten: r.antworten });
@@ -640,7 +651,7 @@ function vomGast(d) {
   p.weg = false; gesehenUm[d.k] = Date.now();
   p.name = String(d.name ?? '').slice(0, 18);
   if (d.figur !== p.wunsch) { p.wunsch = d.figur; if (freieFiguren().includes(d.figur)) p.figur = d.figur; }
-  annehmen(p.id, d.m); save(); aktualisieren();
+  annehmen(p.id, d.m); emojisRein(d.emo, p.id); save(); aktualisieren();
 }
 // Zettel eines Spielers (auch der eigene vom Host) in die Runde übernehmen
 function annehmen(id, m) {
@@ -707,6 +718,8 @@ function ohneLobby(s) {
 
 /* Fristen und automatisches Weiterschalten */
 const frist = sek => (inLobby() ? S.r.frist : sek) ? `<p class="frist" id="frist" role="timer">${fristText()}</p>` : '';
+// In der Lobby kann der Host verlängern
+const fristZeile = () => S.r.frist ? `<div class="fristzeile">${frist()}${G ? '' : btn('laenger', '', '+ 30 Sek.', 'pille')}</div>` : '';
 function fristText() { const r = S.r, n = r.zeitum ? 0 : r.frist ? Math.max(0, Math.ceil((r.frist - Date.now()) / 1000)) : S.antwortzeit; return n || (!r.frist && !r.zeitum) ? `Noch ${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}` : 'Zeit!'; }
 let alleSeit = 0;
 setInterval(() => {
@@ -732,16 +745,23 @@ setInterval(() => {
 const EMOJIS = ['😂', '🤔', '😱', '🦊', '👀', '🔥', '🤥'];
 const emojis = () => inLobby() ? `<div class="emojis" role="group" aria-label="Reagieren">${EMOJIS.map((e, i) => `<button type="button" data-e="${i}" aria-label="Reaktion ${e}">${e}</button>`).join('')}</div>` : '';
 let emojiUm = 0;
+// Emojis reisen direkt und zusätzlich mit Zettel und Stand, die sich wiederholen. So geht keins verloren; die Kennung n verhindert Doppelte.
+let emojiPost = [];
+const emojiDa = new Set(), frischeEmojis = () => (emojiPost = emojiPost.filter(x => Date.now() - x.um < 9000)).slice(-12).map(({ n, id, e }) => ({ n, id, e }));
+const emojisRein = (liste, id) => { for (const x of Array.isArray(liste) ? liste.slice(0, 12) : []) zeigeEmoji({ n: x?.n, id: id ?? x?.id, e: x?.e }); };
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-e]'); if (!b) return;
   // Sofort sichtbar am Knopf: er hüpft und leuchtet kurz gelb
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   b.animate?.(ruhig ? [{ background: '#ffdd00' }, {}] : [{ background: '#ffdd00', transform: 'scale(.8)' }, { background: '#ffdd00', transform: 'scale(1.35)', offset: .4 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
   if (Date.now() - emojiUm < 150) return; emojiUm = Date.now(); navigator.vibrate?.(15);
-  const d = { t: 'emoji', id: ichId(), e: +b.dataset.e }; zeigeEmoji(d, b.getBoundingClientRect()); funk?.senden(d);
+  const d = { t: 'emoji', n: Funk.kennung(), id: ichId(), e: +b.dataset.e }; zeigeEmoji(d, b.getBoundingClientRect()); funk?.senden(d);
+  G ? melden(true) : rundruf(true);
 });
 function zeigeEmoji(d, von) { // von: Knopf, aus dem das eigene Emoji startet
-  const p = nachId(d.id); if (!EMOJIS[d.e] || !p || document.querySelectorAll('.flieg').length > 25) return;
+  const p = nachId(d.id); if (!EMOJIS[d.e] || !p || !/^[0-9a-f]{18}$/.test(d.n) || emojiDa.has(d.n)) return;
+  emojiDa.add(d.n); if (von || !G) emojiPost.push({ n: d.n, id: p.id, e: +d.e, um: Date.now() }); // der Host reicht alle weiter
+  if (document.querySelectorAll('.flieg').length > 25) return;
   const n = document.createElement('div'); n.className = 'flieg'; n.setAttribute('aria-hidden', 'true'); n.style.left = 8 + zufall(76) + '%';
   if (von) { n.classList.add('eigen'); n.style.left = von.left + von.width / 2 + 'px'; n.style.bottom = innerHeight - von.top + 'px'; }
   n.append(EMOJIS[d.e]); const k = document.createElement('small'); k.textContent = von ? 'Du' : nameVon(p); n.append(k); document.body.append(n); setTimeout(() => n.remove(), 2600);
@@ -752,7 +772,7 @@ function melden(sofort) {
   if (!funk || !G) return;
   if (!sofort) { clearTimeout(meldeUhr); meldeUhr = setTimeout(() => melden(true), 150); return; }
   const m = S.r ? ich() : null;
-  funk.senden({ t: 'hallo', v: neueVersion(), k: G.k, name: G.name, figur: G.figur, m: m && { nr: m.nr, fertig: m.fertig, antwort: m.fertig ? m.antwort : '', stimme: m.gewaehlt ? m.stimme : [], gewaehlt: m.gewaehlt } });
+  funk.senden({ t: 'hallo', v: neueVersion(), k: G.k, name: G.name, figur: G.figur, emo: frischeEmojis(), m: m && { nr: m.nr, fertig: m.fertig, antwort: m.fertig ? m.antwort : '', stimme: m.gewaehlt ? m.stimme : [], gewaehlt: m.gewaehlt } });
 }
 function vomHost(d) {
   if (!G) return;
@@ -768,7 +788,7 @@ function vomHost(d) {
   zuletzt = Date.now();
   if (!an) return melden(true); // Host kennt mich noch nicht
   try { uebernehmen(d, an); } catch (e) { console.warn('Unlesbarer Stand', e); return; }
-  save(); aktualisieren();
+  emojisRein(d.emo); save(); aktualisieren();
 }
 function uebernehmen(d, an) {
   const z = x => { if (!Number.isFinite(+x)) throw Error('Zahl erwartet'); return +x; }, t = x => String(x ?? '').slice(0, 400);
@@ -895,7 +915,7 @@ const LV = {
     const r = S.r, f = r.modus === 'frage', host = hostKnopf('lweiter', f ? 'Alle Antworten zeigen' : 'Diskussion starten');
     if (!r.ids.includes(ichId()) || (G && !S.karte)) return zuschauen('Runde');
     const m = ich(), k = G ? S.karte : karteVon(ichId());
-    return `<div class="play">${nav(f ? 'Deine Frage' : 'Deine Karte')}${frist()}
+    return `<div class="play">${nav(f ? 'Deine Frage' : 'Deine Karte')}${fristZeile()}
     ${f ? `<div class="card"><p>Antworte ehrlich, die anderen sehen es gleich</p><h2 style="margin-top:8px">${esc(k.frage)}</h2></div><label><b>Deine Antwort</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>`
       : `<button type="button" class="secret" id="secret">${verdeckt()}</button>`}
     ${m.fertig ? (f ? btn('laendern', '', 'Antwort ändern') : '') : btn('lfertig', '', f ? 'Abschicken' : 'Hab ich mir gemerkt', 'go', (f ? m.antwort.trim() : m.gesehen) ? '' : 'disabled')}
@@ -904,7 +924,7 @@ const LV = {
   wahl() {
     const r = S.r, n = zahlImp(), dabei = r.ids.includes(ichId()); if (!dabei) return zuschauen('Abstimmung');
     const m = ich();
-    return `<div class="play">${nav('Abstimmung')}${frist()}<div class="mid"><h1>Wer war’s?</h1><p>${r.ids.length < 2 ? 'Du bist allein, also gibt es niemanden zu wählen. Tippe auf Auflösen.' : m.gewaehlt ? 'Deine Stimme ist da.' : n > 1 ? `Tippe deine ${n} Verdächtigen an.` : 'Tippe deinen Verdacht an.'}</p>${r.modus === 'frage' ? `<p><b>${esc(r.frage)}</b></p>` : ''}
+    return `<div class="play">${nav('Abstimmung')}${fristZeile()}<div class="mid"><h1>Wer war’s?</h1><p>${r.ids.length < 2 ? 'Du bist allein, also gibt es niemanden zu wählen. Tippe auf Auflösen.' : m.gewaehlt ? 'Deine Stimme ist da.' : n > 1 ? `Tippe deine ${n} Verdächtigen an.` : 'Tippe deinen Verdacht an.'}</p>${r.modus === 'frage' ? `<p><b>${esc(r.frage)}</b></p>` : ''}
     <div class="vote">${r.ids.filter(i => i !== ichId()).map(id => btn('ltipp', id, figur(nachId(id)) + `<span>${esc(nameVon(nachId(id)))}</span>${r.modus === 'frage' ? `<small>${esc(r.antworten[id] ?? 'Keine Antwort')}</small>` : ''}`, '', `aria-pressed="${m.stimme.includes(id)}" ${m.gewaehlt ? 'disabled' : ''}`)).join('')}</div></div>
     ${r.ids.length < 2 ? '' : m.gewaehlt ? btn('laendern', '', 'Stimme ändern') : btn('lwaehlen', '', 'Stimme abgeben', 'go', m.stimme.length === n ? '' : 'disabled')}
     ${fortschritt()}${hostKnopf('aufloesen', 'Auflösen', !fertige().length && r.ids.length > 1)}</div>`;
