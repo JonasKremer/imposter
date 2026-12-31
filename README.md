@@ -5,7 +5,7 @@ Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder al
 - **Geheimes Wort:** Alle sehen dasselbe Wort, nur der Imposter nicht.
 - **Falsche Frage:** Alle beantworten geheim dieselbe Frage, nur der Imposter bekommt unbemerkt eine ähnliche andere. Danach erscheinen alle Antworten.
 
-**Starten:** `index.html` im Browser öffnen. Kein Build, keine Installation.
+**Starten:** `index.html` im Browser öffnen. Kein Build, keine Installation. Das Spiel ist fürs Handy gemacht; über „Zum Home-Bildschirm“ startet es wie eine App.
 
 ## Ablauf (Geheimes Wort)
 

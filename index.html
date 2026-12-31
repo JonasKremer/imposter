@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <title>Imposter Partyspiel</title>
 <meta name="claude:search" content="Deutsches Imposter-Partyspiel für 3 bis 30 Leute, offline mit einem herumgereichten Handy oder online in einer Lobby mit Code und QR-Code. Im Spiel „Geheimes Wort“ kennt der Imposter das Wort nicht, bei „Falsche Frage“ beantwortet er heimlich eine andere Frage. Danach wird diskutiert, abgestimmt und aufgelöst. Buntes Menü mit verkleideten Enten im Wasser und einem Fuchs, Einstellungen klappen von unten auf. Ähnlich wie Undercover oder Spyfall.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Imposter">
 <meta name="theme-color" content="#00978d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap">
 <style>
@@ -17,14 +21,12 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;overflow-wrap:break-word;text-wrap:balance}
 h1{font-size:clamp(40px,8vw,52px)}h2{font-size:26px}p{margin:0}
-#app{min-height:100%;display:flex;flex-direction:column}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
 .mond{width:44px;height:44px;padding:9px;border-radius:50%;background:light-dark(#0002,#fff2);color:var(--on);flex:none}.mond svg{display:block;width:100%;height:100%;fill:currentColor}.navr{display:flex;align-items:center;gap:8px}.top .mond{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right))}
 .top{position:relative;text-align:center;padding-top:22px}.top h1{padding-inline:48px}.top p{max-width:36em;margin:8px auto 0;font-weight:700}
 .scene{display:block;width:100%;height:clamp(150px,22vh,280px);margin-top:4px;overflow:visible}
 .under{position:relative;background:var(--deep);flex:1;display:flex;padding:6px 0 0;margin-top:-1px}
-.cols{display:grid;gap:16px;align-items:start}
-@media(min-width:820px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .stackd{display:grid;gap:16px}
 .card{background:var(--card);color:var(--ink);border-radius:22px;padding:18px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -55,7 +57,7 @@ input[type=text],select,textarea{width:100%;font-size:17px;background:var(--fiel
 h3{font-size:17px;margin:18px 0 8px}h3:first-of-type{margin-top:0}
 summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
 .bar{position:sticky;bottom:0;background:var(--deep);padding:12px 0 max(16px,env(safe-area-inset-bottom));margin-top:12px}
-.play{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto;padding:18px 16px max(20px,env(safe-area-inset-bottom));text-align:center}
+.play{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));text-align:center}
 .play .nav{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .nav .ghost{padding-inline:4px}
 .secret{flex:1;min-height:340px;max-height:520px;width:100%;border-radius:28px;background:var(--card);color:var(--ink);padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:700;white-space:normal}
@@ -89,14 +91,14 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
-.lobby{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}.lobby>[data-teil]{grid-column:1/-1}.lobby .netz{margin:0!important}
+.lobby{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center}.lobby>[data-teil]{grid-column:1/-1}.lobby .netz{margin:0!important}
 .code{font:400 clamp(30px,10vw,42px)/1 "Lilita One",sans-serif;letter-spacing:.06em;margin:4px 0 12px}.qr{background:#fff;border-radius:14px;padding:4px}.qr svg{display:block;width:100%;height:auto}.paar{display:flex;flex-wrap:wrap;gap:8px}.paar button{flex:1 1 auto;padding-inline:10px;font-size:15px}
 .frist{align-self:center;font:400 26px/1 "Lilita One",sans-serif;padding:8px 18px;border-radius:99px;background:light-dark(#0002,#fff2)}.frist.knapp{background:var(--yel);color:#2a1a00}
 .emojis{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.emojis button{width:40px;height:44px;padding:0;font-size:22px;border-radius:50%}
 .flieg{position:fixed;bottom:90px;z-index:9;font-size:44px;line-height:1;text-align:center;pointer-events:none;animation:flieg 2.5s ease-out forwards}.flieg small{display:block;font:700 13px/1.3 Nunito,sans-serif;background:#111c;color:#fff;border-radius:9px;padding:1px 8px;margin-top:3px}
 @keyframes flieg{0%{transform:translateY(40px) scale(.4);opacity:0}15%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.flieg{animation:none}}
-.tuer{display:flex;gap:8px;margin-top:10px}.tuer input{flex:1;text-transform:uppercase;letter-spacing:.12em}.lob li.fort{opacity:.5}.lob li small{display:block}.lob input{width:100%}
+.tuer{display:flex;gap:8px}.tuer input{flex:1;text-transform:uppercase;letter-spacing:.1em}.tuer input::placeholder{text-transform:none;letter-spacing:0}.lob li.fort{opacity:.5}.lob li small{display:block}.lob input{width:100%}
 .vote [aria-pressed=true]:disabled{opacity:1}
 /* Menü */
 .logo{font-size:clamp(58px,17vw,88px);color:var(--yel);letter-spacing:.01em;text-shadow:0 2px 0 #1c4286,2px 0 0 #1c4286,-2px 0 0 #1c4286,0 -2px 0 #1c4286,2px 2px 0 #1c4286,-2px 2px 0 #1c4286,2px -2px 0 #1c4286,-2px -2px 0 #1c4286,0 7px 0 #1c4286,2px 6px 0 #1c4286,-2px 6px 0 #1c4286;transform:rotate(-2deg)}
@@ -110,8 +112,12 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .grund{position:fixed;inset:0;z-index:5;background:#04102299;display:flex;align-items:flex-end;justify-content:center}.blatt{width:100%;max-width:620px;max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:0 18px max(24px,env(safe-area-inset-bottom));text-align:left}.blatt :focus-visible{outline-color:var(--ink)}
 .kopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--card);padding:16px 0 12px}.kopf h2{flex:1}.kopf .fertig{background:var(--yel);color:#2b2000}.blatt h3:first-of-type{margin-top:4px}.blatt h3.trenn{margin-top:22px}.blatt .stackd button{width:100%;min-height:62px;font-size:18px;line-height:1.25}.blatt .stackd small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
 .schritte{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}.schritte li{counter-increment:s;padding-left:50px;position:relative}.schritte li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#2b2000;font:400 21px/36px "Lilita One",sans-serif;text-align:center}
-@media(max-height:700px){.menue .modi svg{display:none}.scene{height:120px}.menue{gap:10px}}
-@media(min-width:700px){.grund{align-items:center}.blatt{border-radius:26px;max-height:84%}}
+@media(max-height:740px){.logo{font-size:min(16vw,60px)}.scene{height:120px;margin-top:-6px}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{min-height:54px;padding-block:5px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:260px}.secret .fig{width:120px;height:124px}}
+@media(max-height:740px){.see.on .scene{height:92px}.see.on~.under .modi svg{display:none}.lobby{padding:10px 14px}.lobby .code{margin-bottom:8px}}
+@media(max-height:650px){.menue .modi svg{display:none}.scene{height:92px;margin-top:-10px}.netzwahl small{display:none}}
+@media(max-width:374px){.modi button{font-size:16px}.modi small{font-size:13px}}
+/* Wie eine App: kein blauer Tipp-Schimmer, kein Markieren von Knöpfen, kein Nachfedern */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}button,.logo,.scene,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media(prefers-reduced-motion:no-preference){.neu{animation:dunkel .2s}.neu .blatt{animation:hoch .28s cubic-bezier(.2,.9,.3,1)}@keyframes dunkel{from{background:#0000}}@keyframes hoch{from{transform:translateY(100%)}}.offen{animation:dreh .22s ease-out}@keyframes dreh{from{transform:perspective(900px) rotateY(80deg)}}}
 /* Kartenrückseite */
 .pille{background:light-dark(#0002,#fff2);color:var(--on);border-radius:22px}
@@ -408,7 +414,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && blatt) { A.zu(); ze
 const V = {
   setup() {
     const fehlt = !pool().length;
-    return `<header class="top">${btn('blatt', 'hilfe', '?', 'rund links', 'aria-label="So geht’s"')}${mond()}<h1 class="logo">Imposter</h1></header><div class="see" data-teil="szene">${szene()}</div>
+    return `<header class="top">${btn('blatt', 'hilfe', '?', 'rund links', 'aria-label="So geht’s"')}${mond()}<h1 class="logo">Imposter</h1></header><div class="see ${S.online ? 'on' : ''}" data-teil="szene">${szene()}</div>
     <div class="under"><div class="wrap menue"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', `${bildWort}Geheimes Wort<small>Einer kennt es nicht</small>`, '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', `${bildFrage}Falsche Frage<small>Einer hat eine andere</small>`, '', `aria-pressed="${istFrage()}"`)}</div>
     ${S.lobby ? lobbyKarte() : netzWahl() + (S.online ? lobbyTuer() : '')}
     <nav class="card liste" data-teil="menue" aria-label="Einstellungen">${S.online && !S.lobby ? '' : zeile('spieler', S.lobby ? `${S.spieler.length} dabei` : `${S.spieler.length} Spieler`, S.spieler.map(nameVon).join(', '), `<span class="trio">${S.spieler.slice(-3).map(p => figur(p)).join('')}</span>`)}${zeile('kats', 'Kategorien', katText())}${zeile('regeln', 'Regeln', regelText())}</nav>
@@ -473,6 +479,7 @@ function zeigen() {
 }
 
 /* ---------- Eingaben ---------- */
+document.addEventListener('touchstart', () => {}, { passive: true }); // iPhone zeigt sonst keinen gedrückten Knopf
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (b?.classList.contains('grund') && e.target !== b) return; // Tippen ins Blatt schließt es nicht
@@ -820,15 +827,14 @@ function netzInfo() {
 }
 const hinweisBox = () => hinweis ? `<p class="netz" role="status" style="margin-top:10px">${esc(hinweis)}</p>` : '';
 const netzWahl = () => `<div class="netzwahl" role="group" aria-label="Wie spielt ihr?">${btn('netz', 0, 'Offline<small>Ein Handy für alle</small>', '', `aria-pressed="${!S.online}"`)}${btn('netz', 1, 'Online<small>Jeder mit seinem</small>', '', `aria-pressed="${S.online}"`)}</div>`;
-const lobbyTuer = () => `<section class="card"><label for="code"><b>Hast du einen Code?</b></label>
-  <div class="tuer"><input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code" aria-label="Lobby-Code">${btn('beitreten', '', 'Beitreten')}</div>${hinweisBox()}</section>`;
+const lobbyTuer = () => `<section class="card"><div class="tuer"><input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code vom Host" aria-label="Lobby-Code">${btn('beitreten', '', 'Beitreten')}</div>${hinweisBox()}</section>`;
 const mitspieler = () => S.spieler.filter(p => !p.weg).map(p => {
   const host = p.id === (G ? S.host : S.lobby.ich), selbst = p.id === ichId(), da = istDa(p);
   return `<li class="${da ? '' : 'fort'}">${figur(p)}<span>${esc(nameVon(p))}<small>${[host && 'Host', selbst && 'Du', !da && 'gerade nicht da'].filter(Boolean).join(', ')}</small></span>${p.punkte ? `<b>${p.punkte} P.</b>` : ''}${!G && !selbst ? (da ? btn('hostan', p.id, frage === 'hostan' + p.id ? 'Sicher?' : 'Host', frage === 'hostan' + p.id ? 'weg' : '', `aria-label="${esc(nameVon(p))} zum Host machen"`) : '') + btn('raus', p.id, '×', '', `aria-label="${esc(nameVon(p))} entfernen"`) : ''}</li>`;
 }).join('');
 const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); };
 const lobbyKarte = () => `<section class="card lobby"><div class="qr" role="img" aria-label="QR-Code zum Beitreten">${qr(adresse())}</div>
-  <div><p class="small">Scannen oder Code eingeben</p><p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="paar">${btn('teilen', '', 'Link teilen')}${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Sicher?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div></div>
+  <div><p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="paar">${btn('teilen', '', 'Teilen')}${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Sicher?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div></div>
   <div data-teil="hinweis">${hinweisBox()}</div>${netzInfo()}</section>`;
 const lobbyLeute = () => { const p = nachId(S.lobby.ich); return `<h3>Du</h3><div class="pl">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Figur wechseln"')}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div>
   <p class="small">Du bist Host: Lass dein Handy an und die Seite offen. Mit „Host“ gibst du die Leitung ab.</p>
