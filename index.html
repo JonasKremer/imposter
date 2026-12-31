@@ -19,7 +19,8 @@ h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-heigh
 h1{font-size:clamp(40px,8vw,52px)}h2{font-size:26px}p{margin:0}
 #app{min-height:100%;display:flex;flex-direction:column}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
-.top{text-align:center;padding-top:22px}.top p{max-width:36em;margin:8px auto 0;font-weight:700}
+.mond{width:44px;height:44px;padding:9px;border-radius:50%;background:light-dark(#0002,#fff2);color:var(--on);flex:none}.mond svg{display:block;width:100%;height:100%;fill:currentColor}.navr{display:flex;align-items:center;gap:8px}.top .mond{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right))}
+.top{position:relative;text-align:center;padding-top:22px}.top h1{padding-inline:48px}.top p{max-width:36em;margin:8px auto 0;font-weight:700}
 .scene{display:block;width:100%;height:clamp(170px,34vw,300px);margin-top:4px;overflow:visible}
 .under{position:relative;background:var(--deep);flex:1;padding:20px 0 0;margin-top:-1px}
 .cols{display:grid;gap:16px;align-items:start}
@@ -43,6 +44,7 @@ input[type=text],select,textarea{width:100%;font-size:17px;background:var(--fiel
 .step{display:flex;align-items:center;gap:6px}.step output{font:400 28px "Lilita One",sans-serif;width:1.4em;text-align:center}.step button{width:44px;padding:0;font-size:22px}
 .step input[type=text]{width:64px;text-align:center;font:400 26px "Lilita One",sans-serif;padding:4px}.row.zahl{padding-top:0;border:0}.zahl label{flex:1}
 #impzeile .row{border-top:0}#impzeile+.row{border-top:1px solid var(--line)}
+::placeholder{color:var(--soft);opacity:.85}
 .sw{appearance:none;width:58px;height:34px;border-radius:20px;background:var(--soft);position:relative;margin:0;flex:none;cursor:pointer}
 .sw::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw:checked{background:#007c73}.sw:checked::after{transform:translateX(24px)}
@@ -88,6 +90,24 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
 </style>
+<script>
+// Hell/Dunkel: ohne eigene Wahl gilt die Einstellung des Handys. Steht im Kopf, damit beim Laden nichts aufblitzt.
+const thema = {
+  html: document.documentElement, handy: matchMedia('(prefers-color-scheme: dark)'), start: document.documentElement.dataset.theme,
+  vorgabe() { return this.start ? this.start === 'dark' : this.handy.matches; },
+  dunkel() { const t = this.html.dataset.theme; return t ? t === 'dark' : this.handy.matches; },
+  setze(t) {
+    if (t) this.html.dataset.theme = t; else if (this.start) this.html.dataset.theme = this.start; else delete this.html.dataset.theme;
+    document.querySelector('meta[name=theme-color]').content = this.dunkel() ? '#122c5c' : '#00978d';
+  },
+  wechsle() { // Wahl gleich Handy-Einstellung: nichts merken, dann folgt die Seite wieder dem Handy
+    const neu = !this.dunkel(), t = neu === this.vorgabe() ? '' : neu ? 'dark' : 'light';
+    try { t ? localStorage.setItem('imposter-thema', t) : localStorage.removeItem('imposter-thema'); } catch {}
+    this.setze(t);
+  },
+};
+{ let t = ''; try { t = localStorage.getItem('imposter-thema') || ''; } catch {} thema.setze(/^(dark|light)$/.test(t) ? t : ''); }
+</script>
 </head>
 <body>
 <main id="app"><noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript></main>
@@ -185,6 +205,7 @@ const A = {
   null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...S.bank].forEach(p => p.punkte = 0); },
   reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); fragenDazu(); hoch = true; },
   start() { neueRunde(); hoch = true; },
+  thema() { thema.wechsle(); },
   setup() { S.screen = 'setup'; S.r = null; hoch = true; },
   weiter() {
     const r = S.r; if (!r.gesehen) return;
@@ -241,7 +262,10 @@ const szene = () => {
 
 /* ---------- Ansichten ---------- */
 const btn = (a, v, t, c = '', x = '') => `<button type="button" id="b-${a}-${v}" data-a="${a}" data-v="${v}" class="${c}" ${x}>${t}</button>`;
-const nav = t => `<div class="nav"><span>${t}</span>${btn('setup', '', 'Runde abbrechen', 'ghost')}</div>`;
+const mond = () => btn('thema', '', thema.dunkel()
+  ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'
+  : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z"/></svg>', 'mond', `aria-label="${thema.dunkel() ? 'Heller Modus' : 'Dunkler Modus'}"`);
+const nav = t => `<div class="nav"><span>${t}</span><span class="navr">${btn('setup', '', 'Runde abbrechen', 'ghost')}${mond()}</span></div>`;
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
 const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} ${istFrage() ? (k.woerter.length === 1 ? 'Runde' : 'Runden') : 'Wörter'}</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -268,7 +292,7 @@ const impZeile = () => `<div class="row"><span><strong>Imposter</strong><span cl
 const V = {
   setup() {
     const n = pool().length, punkte = punkteDa(), fehlt = !n;
-    return `<header class="wrap top"><h1>Wer ist der Imposter?</h1><p>${istFrage() ? 'Alle beantworten dieselbe Frage, nur einer hat heimlich eine andere bekommen. Wessen Antwort passt nicht?' : 'Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.'}</p></header>${szene()}
+    return `<header class="wrap top">${mond()}<h1>Wer ist der Imposter?</h1><p>${istFrage() ? 'Alle beantworten dieselbe Frage, nur einer hat heimlich eine andere bekommen. Wessen Antwort passt nicht?' : 'Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.'}</p></header>${szene()}
     <div class="under"><div class="wrap"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', 'Geheimes Wort<small>Einer kennt es nicht</small>', '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', 'Falsche Frage<small>Einer antwortet auf etwas anderes</small>', '', `aria-pressed="${istFrage()}"`)}</div><div class="cols"><div class="stackd">
     <section class="card"><div class="head"><h2>Wer spielt mit?</h2>${btn('lose', '', 'Figuren mischen')}</div>
     <div class="row zahl"><label for="anzahl"><strong>Anzahl Spieler</strong><span class="small">${MIN} bis ${MAX}</span></label><div class="step">${btn('zahl', -1, '−', '', `aria-label="Ein Spieler weniger" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}<input type="text" id="anzahl" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.spieler.length}">${btn('zahl', 1, '+', '', `aria-label="Ein Spieler mehr" ${S.spieler.length >= MAX ? 'disabled' : ''}`)}</div></div>
@@ -405,6 +429,10 @@ app.addEventListener('contextmenu', e => { if (e.target.closest('#secret')) e.pr
 app.addEventListener('keydown', e => { if (e.target.id === 'secret' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); auf(); } });
 addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') zu(); });
 
+thema.handy.addEventListener('change', () => { // Handy schaltet um, während das Spiel offen ist
+  let t = ''; try { t = localStorage.getItem('imposter-thema') || ''; } catch {}
+  thema.setze(t); document.querySelectorAll('.mond').forEach(b => b.outerHTML = mond());
+});
 setInterval(() => {
   const u = document.getElementById('uhr'); if (!u || !S.r.ende) return;
   if (S.r.ende <= Date.now()) { S.r.ende = null; S.r.rest = 0; navigator.vibrate?.([200, 100, 200]); }
