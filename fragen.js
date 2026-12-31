@@ -38,7 +38,13 @@ Welches Gerät könntest du nicht entbehren?|Welches Gerät hast du gekauft und 
 Womit belohnst du dich nach einem harten Tag?|Womit startest du in einen guten Tag?
 Was steht ganz oben auf deiner To-do-Liste?|Was steht ganz oben auf deiner Wunschliste?
 Was ist auf deinem Handy-Hintergrund zu sehen?|Was hast du zuletzt fotografiert?
-Was machst du allein im Aufzug?|Was machst du auf einer Familienfeier?` },
+Was machst du allein im Aufzug?|Was machst du auf einer Familienfeier?
+Wie wirst du eine Spinne im Zimmer los?|Wie wirst du Gäste los, die nicht gehen wollen?
+Was sagst du zu einem fremden Hund auf der Straße?|Was sagst du zu einem Baby im Kinderwagen?
+Was machst du, wenn es unerwartet an deiner Tür klingelt?|Was machst du, wenn dich eine unbekannte Nummer anruft?
+Was hilft dir gegen Schluckauf?|Was hilft dir gegen Langeweile?
+Was sagst du, wenn der Friseur deine Haare ruiniert hat?|Was sagst du, wenn dir das Essen im Restaurant nicht schmeckt?
+Worüber redest du beim Friseur?|Worüber redest du mit deiner Oma?` },
   { id: 'f-ich', name: 'Ganz persönlich', woerter: `
 Wovor hast du am meisten Angst?|Was nervt dich an anderen Menschen am meisten?
 Worauf bist du richtig stolz?|Was hast du dir ganz allein beigebracht?
@@ -81,7 +87,9 @@ Was gibt dir Energie?|Was raubt dir Energie?
 Mit welchem Wort würdest du dich beschreiben?|Mit welchem Wort würde dich dein Ex beschreiben?
 Was wolltest du schon immer lernen?|Was hast du gelernt und nie wieder gebraucht?
 Welche Regel brichst du regelmäßig?|Welche Regel ist dir heilig?
-Wofür würdest du nachts um vier aufstehen?|Wofür würdest du nie eine Party verlassen?` },
+Wofür würdest du nachts um vier aufstehen?|Wofür würdest du nie eine Party verlassen?
+Wie würde dein Haustier dich beschreiben?|Wie würde dein Nachbar dich beschreiben?
+Wofür bräuchtest du dringend eine Bedienungsanleitung?|Wofür bräuchtest du dringend einen Assistenten?` },
   { id: 'f-zahlen', name: 'Zahlen & Schätzen', woerter: `
 Wie viele Paar Schuhe hast du?|Wie viele Pflanzen hast du?
 Wie alt möchtest du werden?|Ab welchem Alter findest du jemanden alt?
@@ -114,7 +122,11 @@ Wie viele Bücher hast du dieses Jahr gelesen?|Wie viele Serien hast du dieses J
 Wie viele Sprachen möchtest du sprechen können?|Wie viele Instrumente hast du schon ausprobiert?
 Auf einer Skala von 1 bis 10: Wie gern gehst du auf Partys?|Auf einer Skala von 1 bis 10: Wie gern stehst du früh auf?
 Auf einer Skala von 1 bis 10: Wie geduldig bist du?|Auf einer Skala von 1 bis 10: Wie abergläubisch bist du?
-Auf einer Skala von 1 bis 10: Wie gern magst du Kinder?|Auf einer Skala von 1 bis 10: Wie gern magst du Katzen?` },
+Auf einer Skala von 1 bis 10: Wie gern magst du Kinder?|Auf einer Skala von 1 bis 10: Wie gern magst du Katzen?
+Wie viele Enten könntest du gleichzeitig tragen?|Wie viele Einkaufstüten könntest du gleichzeitig tragen?
+Gegen wie viele Fünftklässler würdest du im Kampf gewinnen?|Gegen wie viele Gänse würdest du im Kampf gewinnen?
+Wie viele Minuten könntest du über Käse reden?|Wie viele Minuten könntest du über Fußball reden?
+Wie viele Tage würdest du im Dschungelcamp durchhalten?|Wie viele Tage würdest du im Kloster durchhalten?` },
   { id: 'f-essen', name: 'Essen & Trinken', woerter: `
 Was ist dein Lieblingsessen?|Welches Essen konntest du als Kind nicht ausstehen?
 Was willst du auf keinen Fall auf deiner Pizza?|Was muss unbedingt auf deine Pizza?
@@ -143,7 +155,9 @@ Welches Gewürz benutzt du ständig?|Welches Gewürz schmeckt für dich nach Sei
 Was klaust du anderen vom Teller?|Was lässt du auf dem Teller liegen?
 Was kommt bei dir aufs Brot?|Was kommt bei dir in den Salat?
 Welches Gericht kocht deine Mutter am besten?|Welches Gericht aus der Kantine fandest du furchtbar?
-Welchen Kuchen wünschst du dir zum Geburtstag?|Welchen Kuchen rührst du nicht an?` },
+Welchen Kuchen wünschst du dir zum Geburtstag?|Welchen Kuchen rührst du nicht an?
+Was isst du direkt aus der Packung?|Was isst du nur mit Messer und Gabel?
+Was kaufst du im Supermarkt, obwohl du nur Milch wolltest?|Was kaufst du nachts an der Tankstelle?` },
   { id: 'f-frueher', name: 'Kindheit & Schule', woerter: `
 Was wolltest du als Kind werden?|Welchen Beruf hättest du heute gern?
 Welches Schulfach war dein liebstes?|In welchem Schulfach warst du am schlechtesten?
@@ -172,7 +186,9 @@ Als was hast du dich an Karneval verkleidet?|Als was würdest du dich heute verk
 Was hast du als Kind heimlich gemacht?|Was hast du als Kind zusammen mit Oma oder Opa gemacht?
 Was war dein größter Unfall als Kind?|Was war dein größter Erfolg als Kind?
 Welches Haustier hattest du als Kind?|Welches Tier hat dich schon mal gebissen?
-Welches Essen musstest du als Kind aufessen?|Welches Essen hast du dir als Kind immer gewünscht?` },
+Welches Essen musstest du als Kind aufessen?|Welches Essen hast du dir als Kind immer gewünscht?
+Was hast du dir als Kind in den Mund gesteckt?|Was hast du als Kind im Garten vergraben?
+Womit hast du als Kind andere geärgert?|Womit hast du als Kind deine Eltern glücklich gemacht?` },
   { id: 'f-reisen', name: 'Reisen & Freizeit', woerter: `
 In welches Land würdest du auswandern?|In welches Land würdest du nie reisen?
 Was vergisst du immer beim Kofferpacken?|Was packst du für den Urlaub ein und benutzt es nie?
@@ -255,7 +271,15 @@ Was würdest du fragen, wenn du einem Außerirdischen begegnest?|Was würdest du
 Was würdest du als König als Erstes verbieten?|Was würdest du als König als Erstes verschenken?
 Was würdest du machen, wenn du nie wieder arbeiten müsstest?|Was würdest du machen, wenn dich einen Tag lang niemand erkennt?
 Welche Olympiadisziplin würdest du gewinnen?|Welche Quizkategorie würdest du verlieren?
-Womit würdest du bei „Das Supertalent“ auftreten?|Womit würdest du bei „Wetten, dass ..?“ scheitern?` },
+Womit würdest du bei „Das Supertalent“ auftreten?|Womit würdest du bei „Wetten, dass ..?“ scheitern?
+Was würdest du tun, wenn eine Ente in deiner Badewanne sitzt?|Was würdest du tun, wenn ein Fremder auf deinem Sofa sitzt?
+Was würdest du tun, wenn du morgen als Katze aufwachst?|Was würdest du tun, wenn du morgen als dein Chef oder Lehrer aufwachst?
+Was würdest du tun, wenn du einen Tag lang unsichtbar wärst?|Was würdest du tun, wenn du einen Tag lang Bürgermeister wärst?
+Wie würdest du dein Boot nennen?|Wie würdest du deinen Hamster nennen?
+Wofür würde man dir ein Denkmal bauen?|Wofür würde man dir Hausverbot geben?
+Was wäre dein Kampfname als Wrestler?|Was wäre dein Name als Zauberer?
+Was gibt es auf deiner Beerdigung zu essen?|Was gibt es auf deiner Hochzeit zu essen?
+Welchen Satz würdest du einem Papagei beibringen?|Welchen Satz würdest du auf deine Fußmatte drucken?` },
   { id: 'f-peinlich', name: 'Peinliche Wahrheiten', woerter: `
 Was ist dir zuletzt peinlich gewesen?|Was ist dir zuletzt richtig gut gelungen?
 Wobei wurdest du schon mal erwischt?|Wobei hast du dich schon mal verletzt?
@@ -282,7 +306,16 @@ Was sollte niemand auf deinem Handy finden?|Was sollte niemand unter deinem Bett
 Was hast du schon mal betrunken gekauft oder bestellt?|Was hast du schon mal vor Wut weggeworfen?
 Welche Nachricht hast du zu spät beantwortet?|Welche Nachricht hättest du lieber nie geschickt?
 Welches Geschenk hast du heimlich weiterverschenkt?|Welches Geschenk hast du in letzter Minute gekauft?
-Wovor drückst du dich immer?|Worin übertreibst du immer?` },
+Wovor drückst du dich immer?|Worin übertreibst du immer?
+Was machst du, wenn du im vollen Aufzug pupsen musst?|Was machst du, wenn im vollen Aufzug dein Magen knurrt?
+Wem gibst du die Schuld, wenn du gepupst hast?|Wem gibst du die Schuld, wenn du zu spät kommst?
+Was machst du auf dem Klo?|Was machst du im Wartezimmer?
+Was rufst du, wenn du auf einen Legostein trittst?|Was rufst du, wenn dein Team ein Tor schießt?
+Was sagst du, wenn du ein Baby hässlich findest?|Was sagst du, wenn du ein Geschenk hässlich findest?
+Was machst du, wenn du jemandem winkst, der dich gar nicht meint?|Was machst du, wenn du den Namen von jemandem vergessen hast?
+Was hast du schon mal mit Klebeband repariert?|Was hast du schon mal mit Spucke sauber gemacht?
+Wie viele Tage trägst du im Notfall dieselbe Unterhose?|Wie viele Tage hältst du es im Notfall ohne Zähneputzen aus?
+Wie viele Sekunden darf Essen am Boden liegen, bis du es nicht mehr isst?|Wie viele Sekunden hältst du es unter der kalten Dusche aus?` },
   { id: 'f-spicy', name: 'Spicy', ab18: true, woerter: `
 Wen hier findest du am attraktivsten?|Wen hier würdest du beim ersten Date sitzen lassen?
 Wen hier würdest du küssen?|Mit wem hier hältst du es keine Woche in einer WG aus?
@@ -413,5 +446,32 @@ Auf einer Skala von 1 bis 10: Wie abenteuerlustig bist du im Bett?|Auf einer Ska
 Welches Wort beschreibt deinen letzten Kuss?|Welches Wort beschreibt deinen letzten Urlaub?
 Was rufst du, wenn es im Bett richtig gut ist?|Was rufst du, wenn du in der Achterbahn sitzt?
 Wie viele Leute hast du schon nackt gesehen?|Wie viele Leute hast du schon weinen gesehen?
-Was liebst du an einer heißen Nacht?|Was liebst du an einem Sommerabend?` },
+Was liebst du an einer heißen Nacht?|Was liebst du an einem Sommerabend?
+Was denkst du, wenn du jemanden zum ersten Mal nackt siehst?|Was denkst du, wenn du ein Baby zum ersten Mal siehst?
+Was sagst du, wenn du zum ersten Mal nackt vor jemandem stehst?|Was sagst du, wenn du in die falsche Umkleide läufst?
+Was macht für dich einen guten Liebhaber aus?|Was macht für dich einen guten Kellner aus?
+Worauf achtest du beim Sex am meisten?|Worauf achtest du beim Tanzen am meisten?
+Was ist für dich das Beste am Sex?|Was ist für dich das Beste am Sport?
+Was brauchst du nach einer wilden Nacht?|Was brauchst du nach einem Umzug?
+Was machst du, wenn es im Bett nicht klappt?|Was machst du, wenn die Technik nicht klappt?
+Was flüsterst du beim Sex?|Was flüsterst du im Kino?
+Was ist dein Markenzeichen im Bett?|Was ist dein Markenzeichen beim Karaoke?
+Was sagst du, wenn es im Bett zu schnell vorbei war?|Was sagst du, wenn der Urlaub zu schnell vorbei war?
+Welche Schulnote gibst du deinem letzten Mal und warum?|Welche Schulnote gibst du deinem letzten Friseurbesuch und warum?
+Was war dein teuerster Fehler beim Dating?|Was war dein teuerster Fehler beim Online-Shopping?
+Womit würdest du auf einer Dating-App für dich werben?|Womit würdest du im Vorstellungsgespräch für dich werben?
+Was hat dich mal mitten beim Sex abgelenkt?|Was hat dich mal mitten in einer Prüfung abgelenkt?
+Was sagst du, wenn du beim Sex den falschen Namen rufst?|Was sagst du, wenn du den Geburtstag deiner Mutter vergisst?
+Was würde dein Bett über dich erzählen?|Was würde dein Kühlschrank über dich erzählen?
+Welche Online-Bewertung würde dein Ex über dich schreiben?|Welche Online-Bewertung würde dein Vermieter über dich schreiben?
+Was war das Absurdeste, was du beim Sex gehört hast?|Was war das Absurdeste, was du im Zug gehört hast?
+Was muss dein Traumpartner unbedingt können?|Was muss dein Trauzeuge unbedingt können?
+Wobei tust du im Bett nur so, als ob?|Wobei tust du bei der Arbeit oder in der Schule nur so, als ob?
+Was machst du, wenn beim Sex plötzlich deine Eltern anrufen?|Was machst du, wenn im Kino plötzlich dein Handy klingelt?
+Wie viele Minuten dauert bei dir ein gutes Vorspiel?|Wie viele Minuten dauert bei dir ein gutes Frühstück?
+Wie viele Minuten brauchst du, um jemanden rumzukriegen?|Wie viele Minuten brauchst du, um ein Regal aufzubauen?
+Wie viele Leute haben deinen nackten Hintern schon gesehen?|Wie viele Leute haben deine Wohnung schon gesehen?
+Auf einer Skala von 1 bis 10: Wie gut siehst du von hinten aus?|Auf einer Skala von 1 bis 10: Wie gut siehst du morgens um sechs aus?
+Auf einer Skala von 1 bis 10: Wie gut öffnest du einen BH?|Auf einer Skala von 1 bis 10: Wie gut öffnest du ein Gurkenglas?
+Auf einer Skala von 1 bis 10: Wie gern hast du beim Sex das Licht an?|Auf einer Skala von 1 bis 10: Wie gern hast du nachts Socken an?` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));

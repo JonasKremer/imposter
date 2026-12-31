@@ -1173,4 +1173,69 @@ Umtausch|Quittung|Aktivität
 Online-Shopping|Paket|Aktivität
 Ladendieb|Jacke|Person
 Drogerie|Shampoo|Ort` },
+  { id: 'spicy', name: 'Spicy', ab18: true, art: 'Gegenstand', woerter: `
+Kondom|Gummi
+Dessous|Spitze
+String-Tanga|Faden
+Push-up-BH|Mehr
+Strapse|Strümpfe
+Plüschhandschellen|Schlüssel
+Peitsche|Knall
+Augenbinde|Dunkel
+Vibrator|Batterie
+Gleitgel|Rutschig
+Massageöl|Warm
+Kamasutra|Verrenkung
+Sexshop|Unauffällig|Ort
+Stripclub|Stange|Ort
+Bordell|Rot|Ort
+FKK-Strand|Sonnencreme|Ort
+Swingerclub|Tauschen|Ort
+Stundenhotel|Kurz|Ort
+Darkroom|Tasten|Ort
+Whirlpool|Blubbern
+Wasserbett|Wellen
+Spiegel an der Decke|Aussicht
+Seidenbettwäsche|Luxus
+Rosenblätter|Spur
+Schlagsahne|Sprühen|Essen
+Erdbeeren mit Schokolade|Füttern|Essen
+Lederoutfit|Quietschen
+One-Night-Stand|Morgens|Ereignis
+Hochzeitsnacht|Müde|Ereignis
+Stöhnen|Nachbarn|Aktivität
+Höhepunkt|Gipfel|Ereignis
+Das erste Mal|Aufregung|Ereignis
+Vorspiel|Anfang|Aktivität
+Quickie|Eile|Aktivität
+Dreier|Zahl|Aktivität
+Striptease|Musik|Aktivität
+Lapdance|Stuhl|Aktivität
+Strip-Poker|Karten|Aktivität
+Tantra|Atmen|Aktivität
+Rollenspiel|Kostüm|Aktivität
+Dirty Talk|Worte|Aktivität
+Sexting|Handy|Aktivität
+Fesselspiele|Seil|Aktivität
+Fummeln|Hände|Aktivität
+Fremdgehen|Lüge|Aktivität
+Walk of Shame|Heimweg|Aktivität
+Telefonsex|Stimme|Aktivität
+Nacktfoto|Senden
+Pornofilm|Handlung
+Stripper|Feuerwehr|Person
+Domina|Leder|Person
+Callboy|Stunde|Person
+Pornostar|Künstlername|Person
+Sugar Daddy|Reich|Person
+Freundschaft Plus|Bonus|Begriff
+Jungfrau|Sternzeichen|Person
+Orgasmus|Laut|Begriff
+Libido|Lust|Begriff
+Potenzpille|Blau
+Schwangerschaftstest|Warten
+Popo|Sitzen|Körper
+Brüste|Zwei|Körper
+Brustwarze|Kalt|Körper
+Intimrasur|Vorsicht|Aktivität` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')).map(([w, h, a]) => [w, h, a || k.art]) }));

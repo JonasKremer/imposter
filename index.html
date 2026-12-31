@@ -402,8 +402,9 @@ const B = {
     ${istFrage() ? `<div class="cats">${FRAGEN.filter(k => !k.ab18).map(katKnopf).join('')}</div>
     <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Flirten, Sex und Geständnisse. Nur, wenn alle Lust darauf haben.</p><div class="cats">${FRAGEN.filter(k => k.ab18).map(katKnopf).join('')}</div>
     <h3>Eigene Fragen</h3><p class="small">Eine Runde pro Zeile, die zwei Fragen mit | trennen.</p>
-    <textarea id="eigeneF" rows="4" aria-label="Eigene Fragen" placeholder="Was nervt an Tim? | Was ist toll an Tim?">${esc(S.eigeneF)}</textarea>` : `<h3>Klassisch</h3><div class="cats">${KATEGORIEN.filter(k => !k.witzig).map(katKnopf).join('')}</div>
+    <textarea id="eigeneF" rows="4" aria-label="Eigene Fragen" placeholder="Was nervt an Tim? | Was ist toll an Tim?">${esc(S.eigeneF)}</textarea>` : `<h3>Klassisch</h3><div class="cats">${KATEGORIEN.filter(k => !k.witzig && !k.ab18).map(katKnopf).join('')}</div>
     <h3>Alltag &amp; Spaß</h3><div class="cats">${KATEGORIEN.filter(k => k.witzig).map(katKnopf).join('')}</div>
+    <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Rund um Flirten und Sex. Nur, wenn alle Lust darauf haben.</p><div class="cats">${KATEGORIEN.filter(k => k.ab18).map(katKnopf).join('')}</div>
     <h3>Eigene Wörter</h3><p class="small">Eins pro Zeile: Wort, Hilfswort, Art. Hilfswort und Art kannst du weglassen.</p>
     <textarea id="eigene" rows="4" aria-label="Eigene Wörter" placeholder="Tante Erikas Kartoffelsalat, Mayo, Essen">${esc(S.eigene)}</textarea>`}
     <div class="cats" id="eigenKnopf" style="margin-top:8px">${eigenKnopf()}</div>`, btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle')],
