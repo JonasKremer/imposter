@@ -5,6 +5,10 @@
 <title>Imposter Partyspiel</title>
 <meta name="claude:search" content="Deutsches Imposter-Partyspiel für 3 bis 30 Leute, offline mit einem herumgereichten Handy oder online in einer Lobby mit Code und QR-Code. Im Spiel „Geheimes Wort“ kennt der Imposter das Wort nicht, bei „Falsche Frage“ beantwortet er heimlich eine andere Frage. Danach wird diskutiert, abgestimmt und aufgelöst. Buntes Menü mit verkleideten Enten im Wasser und einem Fuchs, Einstellungen klappen von unten auf. Ähnlich wie Undercover oder Spyfall.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta property="og:title" content="Imposter">
+<meta property="og:description" content="Wer blufft? Das Partyspiel für alle Handys am Tisch. Tippe auf den Link und spiel mit.">
+<meta property="og:image" content="https://jonaskremer.github.io/imposter/icon-512.png">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -113,8 +117,10 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .kopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--card);padding:16px 0 12px}.kopf h2{flex:1}.kopf .fertig{background:var(--yel);color:#2b2000}.blatt h3:first-of-type{margin-top:4px}.blatt h3.trenn{margin-top:22px}.blatt .stackd button{width:100%;min-height:62px;font-size:18px;line-height:1.25}.blatt .stackd small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
 .schritte{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}.schritte li{counter-increment:s;padding-left:50px;position:relative}.schritte li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#2b2000;font:400 21px/36px "Lilita One",sans-serif;text-align:center}
 @media(max-height:740px){.logo{font-size:min(16vw,60px)}.scene{height:120px;margin-top:-6px}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{min-height:54px;padding-block:5px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:260px}.secret .fig{width:120px;height:124px}}
+.paar .haupt{flex-basis:100%;background:var(--yel);color:#2b2000;font-size:17px}.paar button{padding-inline:8px}
 @media(max-height:740px){.see.on .scene{height:92px}.see.on~.under .modi svg{display:none}.lobby{padding:10px 14px}.lobby .code{margin-bottom:8px}}
 @media(max-height:650px){.menue .modi svg{display:none}.scene{height:92px;margin-top:-10px}.netzwahl small{display:none}}
+@media(max-width:389px){.lobby{grid-template-columns:108px minmax(0,1fr)}.paar{gap:6px}.paar button:not(.haupt){font-size:14px;padding-inline:4px}}
 @media(max-width:374px){.modi button{font-size:16px}.modi small{font-size:13px}}
 /* Wie eine App: kein blauer Tipp-Schimmer, kein Markieren von Knöpfen, kein Nachfedern */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}button,.logo,.scene,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -571,6 +577,7 @@ function ich() {
   return o.m;
 }
 function aufraeumen() { if (S.lobby) S.spieler = S.spieler.filter(p => !p.weg); }
+const einladung = () => `Spiel mit uns Imposter! Tippe auf den Link, dann bist du in der Lobby (Code ${S.lobby.code}):`;
 const adresse = () => (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin + location.pathname : 'https://jonaskremer.github.io/imposter/') + '#' + S.lobby.code;
 
 function verbinden(code) {
@@ -802,10 +809,19 @@ Object.assign(A, {
   },
   raus(id) { const p = nachId(+id); S.lobby.raus.push(p.gast); entfernen(p); },
   lfigur() { const frei = freieFiguren(); G.figur = frei.find(i => i > nachId(G.id).figur) ?? frei[0]; melden(); },
-  teilen() {
-    const url = adresse(), text = `Spiel mit bei Imposter! Code: ${S.lobby.code}`;
-    if (navigator.share) navigator.share({ title: 'Imposter', text, url }).catch(() => {});
-    else navigator.clipboard?.writeText(url).then(() => { const b = document.getElementById('b-teilen-'); if (b) b.textContent = 'Link kopiert'; }, () => prompt('Link zum Kopieren:', url));
+  teilen() { // Teilen-Menü vom Handy; ohne eins wird kopiert
+    if (!navigator.share) return A.kopieren();
+    navigator.share({ title: 'Imposter', text: einladung(), url: adresse() }).catch(e => { if (e.name !== 'AbortError') A.kopieren(); });
+  },
+  async kopieren() {
+    const text = `${einladung()} ${adresse()}`; let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch {} t.remove();
+    }
+    if (!ok) return void prompt('Link zum Kopieren:', text);
+    const zeige = w => { const b = document.getElementById('b-kopieren-'); if (b) b.textContent = w; };
+    await null; zeige('Kopiert!'); setTimeout(() => zeige('Kopieren'), 2000);
   },
   lfertig() { const m = ich(); if (S.r.modus === 'frage' ? !m.antwort.trim() : !m.gesehen) return; m.fertig = true; abgeben(); },
   laendern() { const m = ich(); m.fertig = false; m.gewaehlt = false; abgeben(); },
@@ -834,7 +850,7 @@ const mitspieler = () => S.spieler.filter(p => !p.weg).map(p => {
 }).join('');
 const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); };
 const lobbyKarte = () => `<section class="card lobby"><div class="qr" role="img" aria-label="QR-Code zum Beitreten">${qr(adresse())}</div>
-  <div><p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="paar">${btn('teilen', '', 'Teilen')}${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Sicher?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div></div>
+  <div><p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="paar">${btn('teilen', '', 'Lobby teilen', 'haupt')}${btn('kopieren', '', 'Kopieren')}${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Sicher?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div></div>
   <div data-teil="hinweis">${hinweisBox()}</div>${netzInfo()}</section>`;
 const lobbyLeute = () => { const p = nachId(S.lobby.ich); return `<h3>Du</h3><div class="pl">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Figur wechseln"')}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div>
   <p class="small">Du bist Host: Lass dein Handy an und die Seite offen. Mit „Host“ gibst du die Leitung ab.</p>
