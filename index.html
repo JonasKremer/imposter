@@ -89,6 +89,11 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+.code{font:400 44px/1 "Lilita One",sans-serif;letter-spacing:.12em;text-align:center;margin:10px 0 2px;padding-left:.12em}.qr{display:block;width:min(200px,60%);margin:12px auto;background:#fff;border-radius:16px;padding:6px}.qr svg{display:block;width:100%;height:auto}
+.tuer{display:flex;gap:8px;margin-top:10px}.tuer input{flex:1;text-transform:uppercase;letter-spacing:.12em}.lob li.fort{opacity:.5}.lob li small{display:block}.lob input{width:100%}
+.vote [aria-pressed=true]:disabled{opacity:1}
+.netz{background:var(--yel);color:#2a1a00;border-radius:14px;padding:10px 14px;font-weight:700;text-align:center}[data-teil]:empty{display:none}
+.stand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.stand span{width:44px;opacity:.35;position:relative}.stand span.ok{opacity:1}.stand .fig{display:block;width:100%;height:auto}.stand .ico{position:absolute;right:-2px;bottom:0;width:18px;height:18px}
 </style>
 <script>
 // Hell/Dunkel: ohne eigene Wahl gilt die Einstellung des Handys. Steht im Kopf, damit beim Laden nichts aufblitzt.
@@ -114,6 +119,8 @@ const thema = {
 <script src="woerter.js"></script>
 <script src="fragen.js"></script>
 <script src="figuren.js"></script>
+<script src="qrcode.js"></script>
+<script src="netz.js"></script>
 <script>
 {
 const app = document.getElementById('app'), KEY = 'imposter-v1';
@@ -129,6 +136,8 @@ const START = {
   kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', bank: [], benutzt: [], r: null,
 };
 let S = structuredClone(START);
+let G = null; // gesetzt, wenn dieses Handy Gast in einer Lobby ist; S ist dann nur die Ansicht vom Host
+const GKEY = 'imposter-gast';
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const fragenDazu = () => { if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.kats, 'f-alltag', 'f-ich', 'f-waswaere']; } };
 fragenDazu();
@@ -148,7 +157,10 @@ function setzeAnzahl(n) {
   }
   S.imposter = Math.min(S.imposter, maxImp());
 }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const save = () => {
+  try { G ? localStorage.setItem(GKEY, JSON.stringify(G)) : localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+  if (S.lobby && !G) rundruf();
+};
 
 const nameVon = p => p.name.trim() || FIGUREN[p.figur][0];
 const nachId = id => S.spieler.find(p => p.id === id);
@@ -168,7 +180,9 @@ const pool = () => alleKats().filter(k => S.kats.includes(k.id)).flatMap(k => k.
 /* ---------- Spielablauf ---------- */
 function neueRunde() {
   const alle = pool();
-  if (!alle.length || S.spieler.length < 3) { S.screen = 'setup'; return; }
+  aufraeumen();
+  const dabei = S.lobby ? S.spieler.filter(istDa) : S.spieler;
+  if (!alle.length || dabei.length < MIN) { S.screen = 'setup'; S.r = null; return; }
   let frei = alle.filter(w => !S.benutzt.includes(w.wort));
   if (!frei.length) { // alles gespielt: diese Kategorien wieder freigeben
     const weg = new Set(alle.map(w => w.wort));
@@ -176,13 +190,13 @@ function neueRunde() {
   }
   const w = frei[zufall(frei.length)];
   S.benutzt.push(w.wort);
-  S.imposter = Math.min(S.imposter, maxImp());
-  const ids = S.spieler.map(p => p.id);
+  if (!S.lobby) S.imposter = Math.min(S.imposter, maxImp());
+  const ids = dabei.map(p => p.id), anzahl = Math.min(S.imposter, Math.floor((ids.length - 1) / 2));
   if (istFrage()) { // Zufall, welche der beiden Fragen die falsche ist. w.wort = Frage 1, w.hilfe = Frage 2
     const paar = mischen([w.wort, w.hilfe]), beide = re => paar.every(f => re.test(f));
     Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', zahl: beide(/^(Mit w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
   }
-  S.r = { ...w, ids, imp: mischen([...ids]).slice(0, S.imposter), start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
+  S.r = { ...w, ids, imp: mischen([...ids]).slice(0, anzahl), nr: Date.now(), fertig: [], stimmen: {}, start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
 }
 function punkte(ids, n) {
@@ -202,11 +216,11 @@ const A = {
   kat(id) { S.kats = S.kats.includes(id) ? S.kats.filter(k => k !== id) : [...S.kats, id]; },
   alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   // Beide Resets fragen beim ersten Tippen nach und löschen erst beim zweiten.
-  null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...S.bank].forEach(p => p.punkte = 0); },
+  null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...(S.lobby ? [] : S.bank)].forEach(p => p.punkte = 0); },
   reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); fragenDazu(); hoch = true; },
   start() { neueRunde(); hoch = true; },
   thema() { thema.wechsle(); },
-  setup() { S.screen = 'setup'; S.r = null; hoch = true; },
+  setup() { S.screen = 'setup'; S.r = null; aufraeumen(); hoch = true; },
   weiter() {
     const r = S.r; if (!r.gesehen) return;
     if (r.modus === 'frage') {
@@ -227,6 +241,7 @@ const A = {
     else { if (r.wahl.length >= r.imp.length) r.wahl.shift(); r.wahl.push(id); }
   },
   aufloesen() {
+    if (S.lobby) auszaehlen();
     const r = S.r, erwischt = r.imp.filter(i => r.wahl.includes(i));
     punkte(r.imp.filter(i => !erwischt.includes(i)), 2);
     if (erwischt.length === r.imp.length) punkte(r.ids.filter(i => !r.imp.includes(i)), 1);
@@ -265,17 +280,25 @@ const btn = (a, v, t, c = '', x = '') => `<button type="button" id="b-${a}-${v}"
 const mond = () => btn('thema', '', thema.dunkel()
   ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'
   : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z"/></svg>', 'mond', `aria-label="${thema.dunkel() ? 'Heller Modus' : 'Dunkler Modus'}"`);
-const nav = t => `<div class="nav"><span>${t}</span><span class="navr">${btn('setup', '', 'Runde abbrechen', 'ghost')}${mond()}</span></div>`;
+const nav = t => `<div class="nav"><span>${t}</span><span class="navr">${G ? btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Verlassen', 'ghost') : btn('setup', '', 'Runde abbrechen', 'ghost')}${mond()}</span></div>${netzInfo()}`;
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
 const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} ${istFrage() ? (k.woerter.length === 1 ? 'Runde' : 'Runden') : 'Wörter'}</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const darfWeiter = () => S.r.gesehen && (S.r.modus !== 'frage' || !!S.r.entwurf.trim());
-const verdeckt = () => `${figur(nachId(S.r.ids[S.r.i]))}<span class="big">Gedrückt halten</span><span>Nur ${esc(nameVon(nachId(S.r.ids[S.r.i])))} darf gucken. Loslassen verdeckt die Karte wieder.</span>`;
+const kartenId = () => inLobby() ? ichId() : S.r.ids[S.r.i];
+// Was auf der Karte eines Spielers steht. Nur das geht in der Lobby an sein Handy.
+const karteVon = id => {
+  const r = S.r, imp = r.imp.includes(id);
+  if (r.modus === 'frage') return { frage: imp ? r.falsch : r.frage }; // Der Imposter erfährt absichtlich nichts
+  if (!imp) return { wort: r.wort, kat: r.kat };
+  return { imp, art: S.zeigeArt && r.art || '', hilfe: S.hilfe && r.hilfe || '', kat: S.zeigeKat ? r.kat : '' };
+};
+const verdeckt = () => `${figur(nachId(kartenId()))}<span class="big">Gedrückt halten</span><span>${inLobby() ? 'Pass auf, dass keiner mitliest.' : `Nur ${esc(nameVon(nachId(kartenId())))} darf gucken.`} Loslassen verdeckt die Karte wieder.</span>`;
 const offen = () => {
-  const r = S.r;
-  if (r.modus === 'frage') return `${figur(nachId(r.ids[r.i]))}<span>Deine geheime Frage</span><span class="big frage">${esc(r.imp.includes(r.ids[r.i]) ? r.falsch : r.frage)}</span>`; // Der Imposter erfährt absichtlich nichts
-  if (!r.imp.includes(r.ids[r.i])) return `${figur(nachId(r.ids[r.i]))}<span>Das geheime Wort</span><span class="big">${esc(r.wort)}</span><span class="small">${esc(r.kat)}</span>`;
-  return `${figur(nachId(r.ids[r.i]), true)}<span>Du bist der</span><span class="big red">Imposter</span>${S.zeigeArt && r.art ? `<span class="pill">Gesucht ist<b>${esc(r.art)}</b></span>` : ''}${S.hilfe && r.hilfe ? `<span class="pill">Dein Hilfswort<b>${esc(r.hilfe)}</b></span>` : ''}${(S.zeigeArt && r.art) || (S.hilfe && r.hilfe) ? '' : '<span>Bluff dich durch!</span>'}${S.zeigeKat ? `<span class="small">Kategorie: ${esc(r.kat)}</span>` : ''}`;
+  const p = nachId(kartenId()), k = G ? S.karte : karteVon(p.id);
+  if (k.frage) return `${figur(p)}<span>Deine geheime Frage</span><span class="big frage">${esc(k.frage)}</span>`;
+  if (!k.imp) return `${figur(p)}<span>Das geheime Wort</span><span class="big">${esc(k.wort)}</span><span class="small">${esc(k.kat)}</span>`;
+  return `${figur(p, true)}<span>Du bist der</span><span class="big red">Imposter</span>${k.art ? `<span class="pill">Gesucht ist<b>${esc(k.art)}</b></span>` : ''}${k.hilfe ? `<span class="pill">Dein Hilfswort<b>${esc(k.hilfe)}</b></span>` : ''}${k.art || k.hilfe ? '' : '<span>Bluff dich durch!</span>'}${k.kat ? `<span class="small">Kategorie: ${esc(k.kat)}</span>` : ''}`;
 };
 
 const haken = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.500 12.500l3.800 3.800 7.200-8"/></svg>';
@@ -294,20 +317,21 @@ const V = {
     const n = pool().length, punkte = punkteDa(), fehlt = !n;
     return `<header class="wrap top">${mond()}<h1>Wer ist der Imposter?</h1><p>${istFrage() ? 'Alle beantworten dieselbe Frage, nur einer hat heimlich eine andere bekommen. Wessen Antwort passt nicht?' : 'Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.'}</p></header>${szene()}
     <div class="under"><div class="wrap"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', 'Geheimes Wort<small>Einer kennt es nicht</small>', '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', 'Falsche Frage<small>Einer antwortet auf etwas anderes</small>', '', `aria-pressed="${istFrage()}"`)}</div><div class="cols"><div class="stackd">
+    ${S.lobby ? lobbyKarte() : `${lobbyTuer()}
     <section class="card"><div class="head"><h2>Wer spielt mit?</h2>${btn('lose', '', 'Figuren mischen')}</div>
     <div class="row zahl"><label for="anzahl"><strong>Anzahl Spieler</strong><span class="small">${MIN} bis ${MAX}</span></label><div class="step">${btn('zahl', -1, '−', '', `aria-label="Ein Spieler weniger" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}<input type="text" id="anzahl" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.spieler.length}">${btn('zahl', 1, '+', '', `aria-label="Ein Spieler mehr" ${S.spieler.length >= MAX ? 'disabled' : ''}`)}</div></div>
     <p class="small" style="margin-bottom:10px">Tippe auf eine Figur, um sie zu wechseln.</p>
     <div id="liste">${spielerListe()}</div>
-    <div class="head" style="margin:12px 0 0">${S.spieler.length < MAX ? btn('plus', '', '+ Spieler hinzufügen') : ''}</div></section>
+    <div class="head" style="margin:12px 0 0">${S.spieler.length < MAX ? btn('plus', '', '+ Spieler hinzufügen') : ''}</div></section>`}
     <section class="card"><h2>Regeln</h2>
-    <div id="impzeile">${impZeile()}</div>
+    <div id="impzeile" data-teil="imp">${impZeile()}</div>
     ${istFrage() ? '<p class="small" style="padding:4px 0 12px">Der Imposter weiß selbst nicht, dass er es ist. Er merkt es erst, wenn alle Antworten erscheinen.</p>' : `${schalter('hilfe', 'Hilfswort für den Imposter', 'Ein vager Tipp, z. B. „Frack“ bei Pinguin')}
     ${schalter('zeigeArt', 'Imposter erfährt die Art', 'Ob Person, Gegenstand, Ort, Tier …')}
     ${schalter('zeigeKat', 'Imposter sieht die Kategorie', 'Macht es ihm leichter')}`}
     <label class="row"><span><strong>Diskussionszeit</strong></span><select id="minuten" style="width:auto">${[0, 1, 2, 3, 5, 8, 10].map(m => `<option value="${m}" ${m === S.minuten ? 'selected' : ''}>${m ? m + ' Min.' : 'Ohne Timer'}</option>`).join('')}</select></label></section>
     <section class="card"><h2>Zurücksetzen</h2>
     <div class="row"><span><strong>Punkte</strong><span class="small">${punkte ? 'Alle wieder auf 0, Namen bleiben' : 'Noch keine Punkte vergeben'}</span></span>${nullKnopf(punkte)}</div>
-    <div class="row"><span><strong>Alles</strong><span class="small">Auch Namen, Regeln und eigene Einträge</span></span>${btn('reset', '', frage === 'reset' ? 'Wirklich alles?' : 'Alles löschen', frage === 'reset' ? 'weg' : '')}</div></section></div>
+    ${S.lobby ? '' : `<div class="row"><span><strong>Alles</strong><span class="small">Auch Namen, Regeln und eigene Einträge</span></span>${btn('reset', '', frage === 'reset' ? 'Wirklich alles?' : 'Alles löschen', frage === 'reset' ? 'weg' : '')}</div>`}</section></div>
     <section class="card"><div class="head"><h2>Kategorien</h2>${btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle')}</div>
     ${istFrage() ? `<div class="cats">${FRAGEN.filter(k => !k.ab18).map(katKnopf).join('')}</div>
     <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Flirten, Sex und Geständnisse. Nur, wenn alle Lust darauf haben.</p><div class="cats">${FRAGEN.filter(k => k.ab18).map(katKnopf).join('')}</div>
@@ -317,7 +341,7 @@ const V = {
     <h3>Eigene Wörter</h3><p class="small">Eins pro Zeile: Wort, Hilfswort, Art. Hilfswort und Art kannst du weglassen.</p>
     <textarea id="eigene" rows="4" aria-label="Eigene Wörter" placeholder="Tante Erikas Kartoffelsalat, Mayo, Essen">${esc(S.eigene)}</textarea>`}
     <div class="cats" id="eigenKnopf" style="margin-top:8px">${eigenKnopf()}</div></section></div>
-    <div class="bar">${btn('start', '', startText(), 'go', fehlt ? 'disabled' : '')}</div></div></div>`;
+    <div class="bar" data-teil="start">${btn('start', '', startText(), 'go', fehlt || zuWenige() ? 'disabled' : '')}</div></div></div>`;
   },
   karte() {
     const r = S.r, p = nachId(r.ids[r.i]), n = r.ids[r.i + 1];
@@ -330,14 +354,14 @@ const V = {
   reden() {
     const r = S.r;
     if (r.modus === 'frage') return `<div class="play">${nav('Alle Antworten')}<div class="card"><p>Die echte Frage war</p><h2 style="margin-top:6px">${esc(r.frage)}</h2></div>
-    <ul class="score card antw">${r.ids.map(id => `<li>${figur(nachId(id))}<span><small>${esc(nameVon(nachId(id)))}</small><b>${esc(r.antworten[id])}</b></span></li>`).join('')}</ul>
+    <ul class="score card antw">${r.ids.map(id => `<li>${figur(nachId(id))}<span><small>${esc(nameVon(nachId(id)))}</small><b>${esc(r.antworten[id] ?? 'Keine Antwort')}</b></span></li>`).join('')}</ul>
     <p>Wessen Antwort passt nicht? Fragt nach und lasst euch alles erklären. Wer sich ertappt fühlt: bluffen!</p>
-    ${S.minuten ? `<div class="big" style="font-size:56px" id="uhr" role="timer">${uhr()}</div><div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>` : ''}
-    ${btn('abstimmen', '', 'Abstimmen', 'go')}</div>`;
+    ${S.minuten ? `<div class="big" style="font-size:56px" id="uhr" role="timer">${uhr()}</div>${G ? '' : `<div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>`}` : ''}
+    ${G ? warteHost('Gleich startet der Host die Abstimmung.') : btn('abstimmen', '', 'Abstimmen', 'go')}</div>`;
     return `<div class="play">${nav('Diskussion')}<div class="mid"><div>${figur(nachId(r.start))}<p>Es beginnt</p><h1>${esc(nameVon(nachId(r.start)))}</h1></div>
-    ${S.minuten ? `<div class="big clock" id="uhr" role="timer">${uhr()}</div><div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>` : ''}
-    <p>Reihum sagt jeder ein Wort, das zum geheimen Wort passt. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>
-    ${btn('abstimmen', '', 'Abstimmen', 'go')}</div>`;
+    ${S.minuten ? `<div class="big clock" id="uhr" role="timer">${uhr()}</div>${G ? '' : `<div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter')}${btn('minute', '', '+ 1 Minute')}</div>`}` : ''}
+    <p>Reihum sagt jeder ein Wort, das zum geheimen Wort passt. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>${inLobby() && r.ids.includes(ichId()) ? `<button type="button" class="secret klein" id="secret">${verdeckt()}</button>` : ''}
+    ${G ? warteHost('Gleich startet der Host die Abstimmung.') : btn('abstimmen', '', 'Abstimmen', 'go')}</div>`;
   },
   wahl() {
     const r = S.r, m = r.imp.length;
@@ -352,13 +376,14 @@ const V = {
     return `<div class="play">${frischJetzt && e === 'richtig' ? konfetti() : ''}<div class="mid"><h1 class="urteilgross">${e === 'falsch' ? kreuz : haken}${{ richtig: 'Erwischt!', halb: 'Halb erwischt!', falsch: 'Reingelegt!' }[e]}</h1>
     <ul class="tipps">${r.wahl.map(i => kachel(i, r.imp.includes(i) ? 'treffer' : 'daneben')).join('')}</ul>${weg.length ? `<ul class="tipps">${weg.map(i => kachel(i, 'entkommen')).join('')}</ul>` : ''}</div><div class="mid spaet">
     ${r.stufe === 'fuchs' ? `<p><b>Letzte Chance für ${liste(er)}:</b> Wie lautet das geheime Wort? Laut raten, dann aufdecken.</p>`
-      : r.modus === 'frage' ? `<div class="card"><p>Die echte Frage</p><h2 style="margin:4px 0 16px">${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot" style="margin-top:4px">${esc(r.falsch)}</h2>${r.imp.map(i => `<p style="margin-top:10px">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i])}</b></p>`).join('')}</div>` : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>`}
+      : r.modus === 'frage' ? `<div class="card"><p>Die echte Frage</p><h2 style="margin:4px 0 16px">${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot" style="margin-top:4px">${esc(r.falsch)}</h2>${r.imp.map(i => `<p style="margin-top:10px">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i] ?? 'Keine Antwort')}</b></p>`).join('')}</div>` : `<div class="card"><p>Das geheime Wort war</p><p class="big" style="font-size:36px;margin-top:4px">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}</div>`}
       ${r.erraten === undefined ? '' : `<p class="raten ${r.erraten ? 'ja' : 'nein'}">${r.erraten ? haken : kreuz}${r.erraten ? 'Wort erraten: + 1 für den Imposter' : 'Wort nicht erraten'}</p>`}
-      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span>${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b></li>`).join('')}</ol><div style="margin-top:10px">${nullKnopf(S.spieler.some(p => p.punkte))}</div></div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p><div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}</div>
-    ${r.stufe === 'fuchs' ? btn('wort', '', 'Wort aufdecken', 'go') : r.gewertet ? btn('start', '', 'Nächste Runde', 'go') + btn('setup', '', 'Spieler oder Kategorien ändern', 'ghost') : ''}</div>`;
+      ${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card"><h2 style="margin-bottom:8px">Punkte</h2><ol class="score">${rang.map(p => `<li>${figur(p)}<span>${esc(nameVon(p))}</span>${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b></li>`).join('')}</ol>${G ? '' : `<div style="margin-top:10px">${nullKnopf(punkteDa())}</div>`}</div>${inLobby() ? stimmzettel() : ''}` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p>${G ? warteHost('Der Host trägt es ein.') : `<div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
+    ${G ? netzInfo() + (r.stufe === 'fuchs' ? warteHost('Der Host deckt das Wort auf.') : r.gewertet ? warteHost('Gleich geht es weiter.') : '') + btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Lobby verlassen', 'ghost') : r.stufe === 'fuchs' ? btn('wort', '', 'Wort aufdecken', 'go') : r.gewertet ? btn('start', '', 'Nächste Runde', 'go') + btn('setup', '', 'Spieler oder Kategorien ändern', 'ghost') : ''}</div>`;
   },
 };
-const startText = () => pool().length ? 'Runde starten' : 'Wähle mindestens eine Kategorie';
+const zuWenige = () => !!S.lobby && S.spieler.filter(istDa).length < MIN;
+const startText = () => !pool().length ? 'Wähle mindestens eine Kategorie' : zuWenige() ? `Mindestens ${MIN} Spieler nötig` : 'Runde starten';
 const eigenKnopf = () => { const k = eigenKat(); return k.woerter.length ? katKnopf(k) : ''; };
 
 let frisch = false, frischJetzt = false; // Enthüllung nur einmal abspielen, nicht nach jedem Tippen
@@ -366,7 +391,7 @@ let fokus = null, hoch = false, frage = null, neueFrage = null;
 function zeigen() {
   const f = fokus || document.activeElement?.id; fokus = null;
   document.body.className = S.screen === 'ende' ? `erg ${ergebnis(S.r)} ${frisch ? 'frisch' : ''}` : ''; frischJetzt = frisch; frisch = false;
-  app.innerHTML = V[S.screen]();
+  app.innerHTML = ansicht(); seite = schluessel();
   frischJetzt = false;
   if (f) document.getElementById(f)?.focus({ preventScroll: hoch });
   if (hoch) { scrollTo(0, 0); hoch = false; }
@@ -381,12 +406,14 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.n) nachId(+t.dataset.n).name = t.value;
+  else if (t.id === 'lname') { G.name = t.value; melden(); }
+  else if (t.id === 'lantwort') { ich().antwort = t.value; document.getElementById('b-lfertig-').disabled = !t.value.trim(); }
   else if (t.id === 'antwort') { S.r.entwurf = t.value; document.getElementById('b-weiter-').disabled = !darfWeiter(); }
   else if (t.id === 'eigene' || t.id === 'eigeneF') {
     const vorher = eigenKat().woerter.length; S[t.id] = t.value; const { id, woerter } = eigenKat();
     if (!vorher && woerter.length && !S.kats.includes(id)) S.kats.push(id);
     document.getElementById('eigenKnopf').innerHTML = eigenKnopf();
-    const s = document.getElementById('b-start-'); s.disabled = !pool().length; s.textContent = startText();
+    const s = document.getElementById('b-start-'); s.disabled = !pool().length || zuWenige(); s.textContent = startText();
   }
   else if (t.dataset.s) S[t.dataset.s] = t.checked;
   else if (t.id === 'anzahl') { // nur die Teile neu zeichnen, damit Tastatur und Eingabe offen bleiben
@@ -403,8 +430,10 @@ app.addEventListener('input', e => {
 app.addEventListener('focusin', e => { if (e.target.id === 'anzahl') e.target.select(); });
 app.addEventListener('focusout', e => { if (e.target.id === 'anzahl') e.target.value = S.spieler.length; }); // Ungültiges zurücksetzen
 app.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && ['antwort', 'anzahl'].includes(e.target.id)) return e.target.blur(); // Tastatur zu, damit niemand aus Versehen weitergibt
+  if (e.key === 'Enter' && ['antwort', 'anzahl', 'lantwort', 'lname'].includes(e.target.id)) return e.target.blur(); // Tastatur zu, damit niemand aus Versehen weitergibt
+  if (e.key === 'Enter' && e.target.id === 'code') return document.getElementById('b-beitreten-').click();
   if (e.key !== 'Enter' || !e.target.dataset.n || e.isComposing) return;
+  if (S.lobby) return e.target.blur();
   const i = S.spieler.findIndex(p => p.id === +e.target.dataset.n);
   if (S.spieler[i + 1]) document.getElementById('n' + S.spieler[i + 1].id).focus();
   else { A.plus(); zeigen(); }
@@ -415,12 +444,15 @@ let haelt = false;
 const auf = () => {
   if (haelt) return; haelt = true;
   document.getElementById('secret').innerHTML = offen();
-  S.r.gesehen = true; save();
+  if (inLobby()) ich().gesehen = true; else S.r.gesehen = true;
+  save();
 };
 const zu = () => {
   if (!haelt) return; haelt = false;
   const s = document.getElementById('secret'); if (!s) return;
-  s.innerHTML = verdeckt(); document.getElementById('b-weiter-').disabled = !darfWeiter();
+  s.innerHTML = verdeckt();
+  const w = document.getElementById('b-weiter-'), l = document.getElementById('b-lfertig-');
+  if (w) w.disabled = !darfWeiter(); if (l) l.disabled = false;
 };
 app.addEventListener('pointerdown', e => { if (e.target.closest('#secret') && e.button === 0) auf(); });
 for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, zu);
@@ -438,6 +470,257 @@ setInterval(() => {
   if (S.r.ende <= Date.now()) { S.r.ende = null; S.r.rest = 0; navigator.vibrate?.([200, 100, 200]); }
   u.textContent = S.r.rest === 0 && !S.r.ende ? 'Zeit!' : uhr();
 }, 250);
+
+/* ---------- Lobby: jeder am eigenen Handy ----------
+   Der Host rechnet alles und schickt laufend den ganzen Stand, Gäste schicken laufend ihren ganzen Zettel
+   (Name, Antwort, Stimme). Geht eine Nachricht verloren, gleicht die nächste es aus. */
+const TAKT = 4000, WEG_NACH = 15000;
+let funk = null, zuletzt = 0, hinweis = '', seite = '', eigenS = null, version = 0, letzterStand = '', rufUhr = 0, meldeUhr = 0, seit = 0;
+const gesehenUm = {}, versionVon = {}, abgewiesen = new Set();
+function inLobby() { return !!(G || S.lobby); }
+function ichId() { return G ? G.id : S.lobby.ich; }
+function istDa(p) { return !p.weg && (G ? p.da : !p.gast || Date.now() - (gesehenUm[p.gast] || 0) < WEG_NACH); }
+const neueVersion = () => version = Math.max(version + 1, Date.now());
+// Mein Zettel für diese Runde
+function ich() {
+  const o = G || S.lobby;
+  if (!o.m || o.m.nr !== S.r?.nr) o.m = { nr: S.r?.nr, antwort: '', gesehen: false, fertig: false, stimme: [], gewaehlt: false };
+  return o.m;
+}
+function aufraeumen() { if (S.lobby) S.spieler = S.spieler.filter(p => !p.weg); }
+const adresse = () => (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin + location.pathname : 'https://jonaskremer.github.io/imposter/') + '#' + S.lobby.code;
+
+function verbinden(code, host) {
+  funk?.schliessen(); seit = Date.now(); zuletzt = 0; version = 0; letzterStand = '';
+  funk = new Funk(code, host, host ? vomGast : vomHost, an => { if (an) host ? rundruf(true) : melden(true); aktualisieren(); });
+}
+function trennen(nachricht) {
+  const f = funk; funk = null; clearTimeout(rufUhr); clearTimeout(meldeUhr);
+  f?.senden(nachricht).finally(() => setTimeout(() => f.schliessen(), 600));
+}
+
+/* Host */
+function stand() {
+  const r = S.r, s = S.screen, an = {};
+  for (const p of S.spieler) if (p.gast && !p.weg) an[p.gast] = { id: p.id, karte: r && r.ids.includes(p.id) && s !== 'ende' ? karteVon(p.id) : null };
+  for (const k of S.lobby.raus) an[k] = { raus: 1 };
+  for (const k of abgewiesen) an[k] = { voll: 1 };
+  const d = { t: 'stand', screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, da: istDa(p), weg: !!p.weg })), r: null };
+  if (r) {
+    d.r = { nr: r.nr, modus: r.modus, zahl: r.zahl, ids: r.ids, start: r.start, m: r.imp.length, laeuft: !!r.ende, fertig: s === 'wahl' ? Object.keys(r.stimmen).map(Number) : r.fertig };
+    if (r.modus === 'frage' && s !== 'karte') Object.assign(d.r, { frage: r.frage, antworten: r.antworten });
+    if (s === 'ende') Object.assign(d.r, { imp: r.imp, wahl: r.wahl, stufe: r.stufe, gewertet: r.gewertet, plus: r.plus, erraten: r.erraten, los: r.los, stimmen: r.stimmen }, r.stufe === 'fuchs' ? {} : { wort: r.wort, hilfe: r.hilfe, falsch: r.falsch });
+  }
+  return d;
+}
+function rundruf(sofort) {
+  if (!funk || G) return;
+  if (!sofort) { rufUhr ||= setTimeout(() => { rufUhr = 0; if (S.lobby && JSON.stringify([stand(), S.r?.ende]) !== letzterStand) rundruf(true); }, 120); return; }
+  const d = stand(), r = S.r; letzterStand = JSON.stringify([d, r?.ende]);
+  if (r) d.r.rest = r.ende ? Math.max(0, r.ende - Date.now()) : r.rest;
+  d.v = neueVersion(); funk.senden(d);
+}
+function vomGast(d) {
+  if (!S.lobby || G || !/^[0-9a-f]{18}$/.test(d?.k) || !(d.v > (versionVon[d.k] || 0))) return;
+  versionVon[d.k] = d.v;
+  if (S.lobby.raus.includes(d.k)) return;
+  let p = S.spieler.find(x => x.gast === d.k);
+  if (d.t === 'tschuess') { if (p) entfernen(p); save(); aktualisieren(); return; }
+  if (d.t !== 'hallo') return;
+  if (!p) {
+    if (S.spieler.length >= MAX) { abgewiesen.add(d.k); rundruf(true); return; }
+    abgewiesen.delete(d.k);
+    const frei = freieFiguren();
+    p = { id: S.nextId++, name: '', punkte: 0, figur: frei.includes(d.figur) ? d.figur : frei[zufall(frei.length)], gast: d.k, wunsch: d.figur };
+    S.spieler.push(p);
+  }
+  p.weg = false; gesehenUm[d.k] = Date.now();
+  p.name = String(d.name ?? '').slice(0, 18);
+  if (d.figur !== p.wunsch) { p.wunsch = d.figur; if (freieFiguren().includes(d.figur)) p.figur = d.figur; }
+  annehmen(p.id, d.m); save(); aktualisieren();
+}
+// Zettel eines Spielers (auch der eigene vom Host) in die Runde übernehmen
+function annehmen(id, m) {
+  const r = S.r; if (!r || m?.nr !== r.nr || !r.ids.includes(id)) return;
+  if (S.screen === 'karte') {
+    const text = String(m.antwort ?? '').trim().slice(0, 80), ok = !!m.fertig && (r.modus !== 'frage' || !!text);
+    r.fertig = r.fertig.filter(x => x !== id); delete r.antworten?.[id];
+    if (ok) { r.fertig.push(id); if (r.modus === 'frage') r.antworten[id] = text; }
+  } else if (S.screen === 'wahl') {
+    const w = Array.isArray(m.stimme) ? [...new Set(m.stimme)].filter(x => x !== id && r.ids.includes(x)).slice(0, r.imp.length) : [];
+    if (m.gewaehlt && w.length) r.stimmen[id] = w; else delete r.stimmen[id];
+  }
+}
+// Die meisten Stimmen entscheiden, bei Gleichstand das Los
+function auszaehlen() {
+  const r = S.r, z = {}; Object.values(r.stimmen).flat().forEach(i => z[i] = (z[i] || 0) + 1);
+  const rang = mischen(Object.keys(z).map(Number)).sort((a, b) => z[b] - z[a]), n = r.imp.length;
+  r.wahl = rang.slice(0, n); r.los = rang.length > n && z[rang[n - 1]] === z[rang[n]];
+}
+function entfernen(p) { if (S.r) p.weg = true; else S.spieler = S.spieler.filter(x => x !== p); }
+
+/* Gast */
+function melden(sofort) {
+  if (!funk || !G) return;
+  if (!sofort) { clearTimeout(meldeUhr); meldeUhr = setTimeout(() => melden(true), 150); return; }
+  const m = S.r ? ich() : null;
+  funk.senden({ t: 'hallo', v: neueVersion(), k: G.k, name: G.name, figur: G.figur, m: m && { nr: m.nr, fertig: m.fertig, antwort: m.fertig ? m.antwort : '', stimme: m.gewaehlt ? m.stimme : [], gewaehlt: m.gewaehlt } });
+}
+function vomHost(d) {
+  if (!G) return;
+  if (d?.t === 'zu') return gastEnde('Der Host hat die Lobby geschlossen.');
+  if (d?.t !== 'stand' || !(d.v > (versionVon.host || 0))) return;
+  versionVon.host = d.v;
+  const an = d.an?.[G.k];
+  if (an?.raus) return gastEnde('Der Host hat dich aus der Lobby genommen.');
+  if (an?.voll) return gastEnde('Diese Lobby ist voll.');
+  zuletzt = Date.now();
+  if (!an) return melden(true); // Host kennt mich noch nicht
+  try { uebernehmen(d, an); } catch (e) { console.warn('Unlesbarer Stand', e); return; }
+  save(); aktualisieren();
+}
+function uebernehmen(d, an) {
+  const z = x => { if (!Number.isFinite(+x)) throw Error('Zahl erwartet'); return +x; }, t = x => String(x ?? '').slice(0, 400);
+  const zahlen = o => Object.fromEntries(Object.entries(o || {}).map(([k, x]) => [z(k), z(x)]));
+  const spieler = d.spieler.map(p => ({ id: z(p.id), name: t(p.name), punkte: z(p.punkte), figur: FIGUREN[p.figur] ? z(p.figur) : 0, da: !!p.da, weg: !!p.weg }));
+  const gibt = ids => (ids || []).map(z).filter(i => spieler.some(p => p.id === i));
+  const screen = ['warten', 'karte', 'reden', 'wahl', 'ende'].includes(d.screen) ? d.screen : 'warten';
+  if (!gibt([an.id]).length || (screen !== 'warten' && !d.r)) throw Error('Stand unvollständig');
+  const r = d.r && {
+    nr: z(d.r.nr), modus: d.r.modus === 'frage' ? 'frage' : undefined, zahl: !!d.r.zahl, ids: gibt(d.r.ids), start: gibt([d.r.start])[0], m: z(d.r.m), fertig: gibt(d.r.fertig),
+    rest: z(d.r.rest), ende: d.r.laeuft ? Date.now() + z(d.r.rest) : null, frage: t(d.r.frage), falsch: t(d.r.falsch), wort: t(d.r.wort), hilfe: t(d.r.hilfe),
+    antworten: Object.fromEntries(Object.entries(d.r.antworten || {}).map(([k, x]) => [z(k), t(x)])), imp: gibt(d.r.imp), wahl: gibt(d.r.wahl), los: !!d.r.los,
+    stufe: d.r.stufe === 'fuchs' ? 'fuchs' : 'wort', gewertet: !!d.r.gewertet, erraten: d.r.erraten === undefined ? undefined : !!d.r.erraten, plus: zahlen(d.r.plus),
+    stimmen: Object.fromEntries(Object.entries(d.r.stimmen || {}).filter(([k]) => gibt([k]).length).map(([k, x]) => [z(k), gibt(x)])),
+  };
+  if (screen === 'ende' && S.screen !== 'ende' && S.screen !== 'laden') frisch = true;
+  G.id = z(an.id);
+  S = { ...structuredClone(START), screen, modus: d.modus === 'frage' ? 'frage' : 'wort', minuten: z(d.minuten), host: z(d.host), spieler, r, karte: an.karte && Object.fromEntries(Object.entries(an.karte).map(([k, x]) => [k, typeof x === 'boolean' ? x : t(x)])) };
+}
+function gastStart(g) {
+  G = g; eigenS ??= S; S = { ...structuredClone(START), screen: 'laden', spieler: [] }; hinweis = ''; delete versionVon.host;
+  verbinden(G.code, false);
+}
+function gastEnde(text) {
+  funk?.schliessen(); funk = null; localStorage.removeItem(GKEY); localStorage.setItem('imposter-name', G.name);
+  G = null; S = eigenS; eigenS = null; hinweis = text; hoch = true; zeigen();
+}
+function beitreten(code) {
+  code = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (S.lobby) { hinweis = 'Schließe erst deine eigene Lobby.'; return; }
+  if (code.length !== 6) { hinweis = 'Der Code hat 6 Zeichen.'; return; }
+  if (!crypto.subtle) { hinweis = 'Dieser Browser kann keine Lobby. Öffne die Seite über https.'; return; }
+  if (G) { funk?.schliessen(); }
+  gastStart({ code, k: Funk.kennung(), name: G?.name ?? localStorage.getItem('imposter-name') ?? '', figur: zufall(FIGUREN.length), t: Date.now() }); hoch = true;
+}
+
+Object.assign(A, {
+  lobby() {
+    if (!crypto.subtle) { hinweis = 'Dieser Browser kann keine Lobby. Öffne die Seite über https.'; return; }
+    const p = { ...S.spieler[0], id: S.nextId++, punkte: 0 };
+    S.lobby = { code: Funk.neuerCode(), ich: p.id, raus: [], vorher: S.spieler, t: Date.now() };
+    S.spieler = [p]; hinweis = ''; hoch = true; verbinden(S.lobby.code, true);
+  },
+  lobbyzu() { if (frage !== 'lobbyzu') { neueFrage = 'lobbyzu'; return; } trennen({ t: 'zu' }); S.spieler = S.lobby.vorher; S.lobby = null; S.r = null; S.imposter = Math.min(S.imposter, maxImp()); hoch = true; },
+  beitreten() { beitreten(document.getElementById('code').value); },
+  gehen() { if (S.screen !== 'laden' && frage !== 'gehen') { neueFrage = 'gehen'; return; } const f = funk; funk = null; f?.senden({ t: 'tschuess', v: neueVersion(), k: G.k }).finally(() => setTimeout(() => f.schliessen(), 600)); gastEnde(''); },
+  raus(id) { const p = nachId(+id); S.lobby.raus.push(p.gast); entfernen(p); },
+  lfigur() { const frei = freieFiguren(); G.figur = frei.find(i => i > nachId(G.id).figur) ?? frei[0]; melden(); },
+  teilen() {
+    const url = adresse(), text = `Spiel mit bei Imposter! Code: ${S.lobby.code}`;
+    if (navigator.share) navigator.share({ title: 'Imposter', text, url }).catch(() => {});
+    else navigator.clipboard?.writeText(url).then(() => { const b = document.getElementById('b-teilen-'); if (b) b.textContent = 'Link kopiert'; }, () => prompt('Link zum Kopieren:', url));
+  },
+  lfertig() { const m = ich(); if (S.r.modus === 'frage' ? !m.antwort.trim() : !m.gesehen) return; m.fertig = true; abgeben(); },
+  laendern() { const m = ich(); m.fertig = false; m.gewaehlt = false; abgeben(); },
+  ltipp(id) { const m = ich(); id = +id; if (m.stimme.includes(id)) m.stimme = m.stimme.filter(x => x !== id); else { if (m.stimme.length >= zahlImp()) m.stimme.shift(); m.stimme.push(id); } },
+  lwaehlen() { const m = ich(); if (m.stimme.length !== zahlImp()) return; m.gewaehlt = true; abgeben(); },
+  lweiter() { S.screen = 'reden'; if (S.minuten) S.r.ende = Date.now() + S.r.rest; hoch = true; },
+});
+function abgeben() { G ? melden(true) : annehmen(S.lobby.ich, ich()); }
+const zahlImp = () => S.r.m ?? S.r.imp.length;
+
+/* Ansichten der Lobby */
+const warteHost = t => `<p class="small" style="text-align:center;color:inherit">${t}</p>`;
+function netzInfo() {
+  const jetzt = Date.now(); let t = '';
+  if (inLobby() && jetzt - seit > 6000 && !funk?.verbunden) t = 'Keine Verbindung. Ist das Internet an? Ich versuche es weiter.';
+  else if (G && zuletzt && jetzt - zuletzt > 13000) t = 'Der Host ist gerade nicht erreichbar. Sein Handy muss an und die Seite offen sein.';
+  return `<div data-teil="netz" role="status">${t ? `<p class="netz">${t}</p>` : ''}</div>`;
+}
+const lobbyTuer = () => `<section class="card"><h2>Jeder am eigenen Handy?</h2><p class="small" style="margin:6px 0 10px">Einer öffnet eine Lobby, die anderen treten bei. Jeder sieht seine Karte und antwortet am eigenen Handy.</p>
+  ${btn('lobby', '', 'Lobby öffnen')}<div class="tuer"><input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code" aria-label="Lobby-Code">${btn('beitreten', '', 'Beitreten')}</div>${hinweis ? `<p class="netz" role="status" style="margin-top:10px">${esc(hinweis)}</p>` : ''}</section>`;
+const mitspieler = () => S.spieler.filter(p => !p.weg).map(p => {
+  const host = p.id === (G ? S.host : S.lobby.ich), selbst = p.id === ichId(), da = istDa(p);
+  return `<li class="${da ? '' : 'fort'}">${figur(p)}<span>${esc(nameVon(p))}<small>${[host && 'Host', selbst && 'Du', !da && 'gerade nicht da'].filter(Boolean).join(', ')}</small></span>${p.punkte ? `<b>${p.punkte} P.</b>` : ''}${!G && !selbst ? btn('raus', p.id, '×', '', `aria-label="${esc(nameVon(p))} entfernen"`) : ''}</li>`;
+}).join('');
+const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); };
+const lobbyKarte = () => { const p = nachId(S.lobby.ich); return `<section class="card"><div class="head"><h2>Deine Lobby</h2>${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Wirklich schließen?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div>${netzInfo()}
+  <p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="qr" role="img" aria-label="QR-Code zum Beitreten">${qr(adresse())}</div>
+  <p class="small" style="text-align:center;margin-bottom:10px">Scannen, Link öffnen oder Code eingeben. Du bist Host: Lass dein Handy an und die Seite offen.</p>${btn('teilen', '', 'Link teilen')}
+  <h3 style="margin-top:16px">Dein Name</h3><div class="pl">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Figur wechseln"')}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div>
+  <div data-teil="leute"><h3>Dabei: ${S.spieler.length}</h3><ul class="score lob">${mitspieler()}</ul></div></section>`; };
+const fortschritt = (n = S.r.ids.length) => `<div data-teil="fertig"><p style="text-align:center">${fertige().length} von ${n} fertig</p><div class="stand">${S.r.ids.map(i => { const ok = fertige().includes(i); return `<span class="${ok ? 'ok' : ''}" title="${esc(nameVon(nachId(i)))}">${figur(nachId(i))}${ok ? haken : ''}</span>`; }).join('')}</div></div>`;
+const fertige = () => !G && S.screen === 'wahl' ? Object.keys(S.r.stimmen).map(Number) : S.r.fertig;
+const offene = () => S.r.ids.filter(i => istDa(nachId(i)) && !fertige().includes(i)).length;
+const hostKnopf = (a, t, aus) => G ? '' : `<div data-teil="host">${offene() ? `<p class="small" style="text-align:center;margin-bottom:6px;color:inherit">${offene() === 1 ? 'Einer fehlt' : offene() + ' fehlen'} noch.</p>` : ''}${btn(a, '', offene() ? t + ', ohne zu warten' : t, offene() ? '' : 'go', aus ? 'disabled' : '')}</div>`;
+const stimmzettel = () => `<div class="card"><h2 style="margin-bottom:8px">Wer hat wen gewählt?</h2>${S.r.los ? '<p class="small">Gleichstand, das Los hat entschieden.</p>' : ''}<ul class="score">${S.r.ids.map(i => `<li>${figur(nachId(i))}<span>${esc(nameVon(nachId(i)))}</span><b>${S.r.stimmen[i]?.length ? liste(S.r.stimmen[i]) : 'keine Stimme'}</b></li>`).join('')}</ul></div>`;
+const zuschauen = t => `<div class="play">${nav(t)}<div class="mid"><h1>Die Runde läuft schon</h1><p>In der nächsten bist du dabei.</p></div></div>`;
+const LV = {
+  laden() {
+    const lange = Date.now() - seit > 12000 && funk?.verbunden && !zuletzt;
+    return `<div class="play"><div class="nav"><span>Lobby ${esc(G.code)}</span><span class="navr">${btn('gehen', '', 'Zurück', 'ghost')}${mond()}</span></div>${netzInfo()}<div class="mid" data-teil="laden"><h1>${lange ? 'Keine Lobby gefunden' : 'Ich verbinde dich …'}</h1><p>${lange ? 'Stimmt der Code, und hat der Host die Seite offen? Ich suche weiter.' : 'Das dauert nur ein paar Sekunden.'}</p></div></div>`;
+  },
+  warten() {
+    const p = nachId(G.id);
+    return `<div class="play">${nav(`Lobby ${esc(G.code)}`)}<div><h1>Du bist drin!</h1><p>Der Host startet gleich ${S.modus === 'frage' ? '„Falsche Frage“' : '„Geheimes Wort“'}.</p></div>
+    <div class="card"><h2 style="margin-bottom:8px">Wie heißt du?</h2><div class="pl"><span data-teil="figur">${btn('lfigur', '', figur(p), 'figb', 'aria-label="Figur wechseln"')}</span><input type="text" id="lname" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(G.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div><p class="small" style="margin-top:8px">Tippe auf die Figur, um sie zu wechseln.</p></div>
+    <div class="card" data-teil="leute"><h2>Dabei: ${S.spieler.length}</h2><ul class="score lob">${mitspieler()}</ul></div></div>`;
+  },
+  karte() {
+    const r = S.r, f = r.modus === 'frage', host = hostKnopf('lweiter', f ? 'Alle Antworten zeigen' : 'Diskussion starten');
+    if (!r.ids.includes(ichId()) || (G && !S.karte)) return zuschauen('Runde');
+    const m = ich(), k = G ? S.karte : karteVon(ichId());
+    return `<div class="play">${nav(f ? 'Deine Frage' : 'Deine Karte')}
+    ${f ? `<div class="card"><p>Antworte ehrlich, die anderen sehen es gleich</p><h2 style="margin-top:8px">${esc(k.frage)}</h2></div><label><b>Deine Antwort</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>`
+      : `<button type="button" class="secret" id="secret">${verdeckt()}</button>`}
+    ${m.fertig ? (f ? btn('laendern', '', 'Antwort ändern') : '') : btn('lfertig', '', f ? 'Abschicken' : 'Hab ich mir gemerkt', 'go', (f ? m.antwort.trim() : m.gesehen) ? '' : 'disabled')}
+    ${fortschritt()}${host}</div>`;
+  },
+  wahl() {
+    const r = S.r, n = zahlImp(), dabei = r.ids.includes(ichId()); if (!dabei) return zuschauen('Abstimmung');
+    const m = ich();
+    return `<div class="play">${nav('Abstimmung')}<div class="mid"><h1>Wer war’s?</h1><p>${m.gewaehlt ? 'Deine Stimme ist da.' : n > 1 ? `Tippe deine ${n} Verdächtigen an.` : 'Tippe deinen Verdacht an.'}</p>${r.modus === 'frage' ? `<p><b>${esc(r.frage)}</b></p>` : ''}
+    <div class="vote">${r.ids.filter(i => i !== ichId()).map(id => btn('ltipp', id, figur(nachId(id)) + `<span>${esc(nameVon(nachId(id)))}</span>${r.modus === 'frage' ? `<small>${esc(r.antworten[id] ?? 'Keine Antwort')}</small>` : ''}`, '', `aria-pressed="${m.stimme.includes(id)}" ${m.gewaehlt ? 'disabled' : ''}`)).join('')}</div></div>
+    ${m.gewaehlt ? btn('laendern', '', 'Stimme ändern') : btn('lwaehlen', '', 'Stimme abgeben', 'go', m.stimme.length === n ? '' : 'disabled')}
+    ${fortschritt()}${hostKnopf('aufloesen', 'Auflösen', !fertige().length)}</div>`;
+  },
+};
+function ansicht() { return (inLobby() && LV[S.screen] || V[S.screen])(); }
+function schluessel() { const r = S.r; return [!!G, !!S.lobby, S.screen, r?.nr, r?.stufe, r?.gewertet, !!S.karte, S.screen === 'reden' && !!r?.ende, G && S.modus, S.host].join(); }
+// Neues aus dem Netz: Auf derselben Seite nur die beweglichen Teile tauschen, damit Tastatur, Eingabe und Karte offen bleiben.
+function aktualisieren() {
+  if (!inLobby()) return;
+  if (schluessel() !== seite) { hoch = true; zu(); zeigen(); return; }
+  const neu = document.createElement('template'), f = document.activeElement?.id; neu.innerHTML = ansicht();
+  for (const t of neu.content.querySelectorAll('[data-teil]')) { const alt = app.querySelector(`[data-teil="${t.dataset.teil}"]`); if (alt && alt.innerHTML !== t.innerHTML) alt.innerHTML = t.innerHTML; }
+  if (f && document.activeElement?.id !== f) document.getElementById(f)?.focus({ preventScroll: true });
+}
+setInterval(() => { if (!inLobby()) return; G ? melden(true) : rundruf(true); aktualisieren(); }, TAKT);
+// Bildschirm anlassen, sonst schläft vor allem das Handy vom Host ein
+let wachhalter = null;
+const wachbleiben = async () => { if (inLobby() && !document.hidden && (!wachhalter || wachhalter.released)) try { wachhalter = await navigator.wakeLock?.request('screen'); } catch {} };
+document.addEventListener('visibilitychange', wachbleiben); app.addEventListener('click', wachbleiben);
+
+// Start: Einladungslink, laufender Besuch oder eigene Lobby nach einem Neuladen
+const ausLink = () => { const c = location.hash.slice(1); if (!/^[A-Za-z0-9]{6}$/.test(c)) return false; history.replaceState(null, '', location.pathname + location.search); if (c.toUpperCase() !== S.lobby?.code) beitreten(c); return true; };
+addEventListener('hashchange', () => { if (ausLink()) zeigen(); });
+if (S.lobby && Date.now() - S.lobby.t > 12 * 3600000) { S.spieler = S.lobby.vorher; S.lobby = null; S.r = null; S.screen = 'setup'; }
+if (!ausLink() || !G) {
+  let g = null; try { g = JSON.parse(localStorage.getItem(GKEY)); } catch {}
+  if (S.lobby) verbinden(S.lobby.code, true);
+  else if (g?.k && Date.now() - g.t < 6 * 3600000) gastStart(g);
+}
 
 zeigen();
 }

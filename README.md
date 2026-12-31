@@ -1,6 +1,6 @@
 # Imposter
 
-Deutsches Partyspiel für 3 bis 30 Leute und ein Handy, das herumgereicht wird. Es gibt zwei Spiele:
+Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder alle spielen in einer Lobby am eigenen Handy. Es gibt zwei Spiele:
 
 - **Geheimes Wort:** Alle sehen dasselbe Wort, nur der Imposter nicht.
 - **Falsche Frage:** Alle beantworten geheim dieselbe Frage, nur der Imposter bekommt unbemerkt eine ähnliche andere. Danach erscheinen alle Antworten.
@@ -15,6 +15,12 @@ Deutsches Partyspiel für 3 bis 30 Leute und ein Handy, das herumgereicht wird. 
 4. Auflösung. Ein erwischter Imposter darf das Wort noch raten.
 
 **Punkte:** Alle Imposter erwischt: +1 für alle anderen. Unentdeckter Imposter: +2. Erwischt, aber Wort erraten: +1.
+
+## Lobby (jeder am eigenen Handy)
+
+Einer tippt auf „Lobby öffnen“ und ist Host. Die anderen scannen den QR-Code, öffnen den Link oder geben den Code ein. Jeder sieht seine Karte oder Frage auf dem eigenen Handy, antwortet und stimmt dort ab. Der Host wählt Spiel und Kategorien und schaltet weiter; sein Handy muss dabei an und die Seite offen bleiben.
+
+Die Seite hat keinen eigenen Server. Die Handys tauschen sich über öffentliche MQTT-Vermittler aus (Liste oben in `netz.js`), die Nachrichten sind mit einem Schlüssel aus dem Lobby-Code verschlüsselt. Wer den Code hat, kann mitlesen, also nur an Mitspieler geben. Die Lobby braucht Internet, das Spiel mit einem Handy nicht. Der QR-Code entsteht mit `qrcode.js` (Kazuhiko Arase, MIT-Lizenz).
 
 ## Wörter ändern
 
