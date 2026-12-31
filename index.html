@@ -93,7 +93,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 @keyframes fallen{to{transform:translate(20px,105vh) rotate(700deg)}}}
 .weg{background:#b3261e;color:#fff}.modi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.modi button{background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;padding:12px;border:3px solid transparent}.modi small{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-top:3px}.modi [aria-pressed=true]{background:var(--yel);color:#2b2000;border-color:var(--sienna)}.modi [aria-pressed=true] small{color:#5c4700}.modi :focus-visible{outline-color:#fff}
 .secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
-@media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate;animation-delay:calc(var(--d) + var(--takt,0ms))}@keyframes bob{to{transform:translateY(7px)}}}
 @media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
 .lobby{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center}.lobby>[data-teil]{grid-column:1/-1}.lobby .netz{margin:0!important}
 .code{font:400 clamp(30px,10vw,42px)/1 "Lilita One",sans-serif;letter-spacing:.06em;margin:4px 0 12px}.qr{background:#fff;border-radius:14px;padding:4px}.qr svg{display:block;width:100%;height:auto}.paar{display:flex;flex-wrap:wrap;gap:8px}.paar button{flex:1 1 auto;padding-inline:10px;font-size:15px}
@@ -102,7 +102,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .flieg{position:fixed;bottom:90px;z-index:9;font-size:44px;line-height:1;text-align:center;pointer-events:none;animation:flieg 2.5s ease-out forwards}.flieg small{display:block;font:700 13px/1.3 Nunito,sans-serif;background:#111c;color:#fff;border-radius:9px;padding:1px 8px;margin-top:3px}
 @keyframes flieg{0%{transform:translateY(40px) scale(.4);opacity:0}15%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.flieg{animation:none}}
-.tuer{display:flex;gap:8px}.tuer input{flex:1;text-transform:uppercase;letter-spacing:.1em}.tuer input::placeholder{text-transform:none;letter-spacing:0}.lob li.fort{opacity:.5}.lob li small{display:block}.lob input{width:100%}
+.liste .tuer{display:flex;align-items:center;gap:8px;height:66px;padding:0 14px 0 18px}.liste .tuer+button{border-top:1px solid var(--line)}.liste .tuer button{width:auto;height:44px;min-height:0;background:var(--field);border-radius:14px;padding:8px 14px}.liste .tuer input{min-height:44px;padding-block:6px}.tuer input{flex:1;text-transform:uppercase;letter-spacing:.1em}.tuer input::placeholder{text-transform:none;letter-spacing:0}.lob li.fort{opacity:.5}.lob li small{display:block}.lob input{width:100%}
 .vote [aria-pressed=true]:disabled{opacity:1}
 /* Menü */
 .logo{font-size:clamp(58px,17vw,88px);color:var(--yel);letter-spacing:.01em;text-shadow:0 2px 0 #1c4286,2px 0 0 #1c4286,-2px 0 0 #1c4286,0 -2px 0 #1c4286,2px 2px 0 #1c4286,-2px 2px 0 #1c4286,2px -2px 0 #1c4286,-2px -2px 0 #1c4286,0 7px 0 #1c4286,2px 6px 0 #1c4286,-2px 6px 0 #1c4286;transform:rotate(-2deg)}
@@ -110,13 +110,13 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .menue{max-width:560px;display:flex;flex-direction:column;gap:12px}.menue .modi{margin:0}.menue .bar{margin-top:auto;padding-top:6px}
 .modi button{border-radius:20px;transition:transform .12s}.modi button:active,.liste button:active{transform:scale(.98)}.modi svg{display:block;height:44px;margin:0 auto 6px}
 .netzwahl{display:grid;grid-template-columns:1fr 1fr;background:light-dark(#0003,#0005);border-radius:16px;padding:4px}.netzwahl button{background:none;color:#fff;border-radius:12px;line-height:1.15}.netzwahl small{display:block;font-weight:700;font-size:13px;opacity:.9}.netzwahl [aria-pressed=true]{background:var(--card);color:var(--ink)}.netzwahl :focus-visible,.modi :focus-visible{outline-color:#fff}
-.liste{padding:4px 0;overflow:hidden}.liste button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;background:none;border-radius:0;text-align:left;padding:8px 18px}.liste button+button{border-top:1px solid var(--line)}.liste button>span:first-child{flex:1}.liste b{display:block;font-size:18px;line-height:1.25}.liste small{display:block;font-weight:600;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.liste :focus-visible{outline-offset:-4px}
+.liste{padding:4px 0;overflow:hidden}.liste button{display:flex;align-items:center;gap:12px;width:100%;height:66px;background:none;border-radius:0;text-align:left;padding:8px 18px}.liste button+button{border-top:1px solid var(--line)}.liste button>span:first-child{flex:1}.liste b{display:block;font-size:18px;line-height:1.25}.liste small{display:block;font-weight:600;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.liste :focus-visible{outline-offset:-4px}
 .pfeil{width:10px;height:17px;flex:none}.pfeil path{fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.trio{display:flex;flex:none}.trio .fig{width:36px;height:41px;margin-left:-10px}
 /* Blatt */
 .grund{position:fixed;inset:0;z-index:5;background:#04102299;display:flex;align-items:flex-end;justify-content:center}.blatt{width:100%;max-width:620px;max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:0 18px max(24px,env(safe-area-inset-bottom));text-align:left}.blatt :focus-visible{outline-color:var(--ink)}
 .kopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--card);padding:16px 0 12px}.kopf h2{flex:1}.kopf .fertig{background:var(--yel);color:#2b2000}.blatt h3:first-of-type{margin-top:4px}.blatt h3.trenn{margin-top:22px}.blatt .stackd button{width:100%;min-height:62px;font-size:18px;line-height:1.25}.blatt .stackd small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
 .schritte{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}.schritte li{counter-increment:s;padding-left:50px;position:relative}.schritte li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#2b2000;font:400 21px/36px "Lilita One",sans-serif;text-align:center}
-@media(max-height:740px){.logo{font-size:min(16vw,60px)}.scene{height:120px;margin-top:-6px}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{min-height:54px;padding-block:5px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:260px}.secret .fig{width:120px;height:124px}}
+@media(max-height:740px){.logo{font-size:min(16vw,60px)}.scene{height:120px;margin-top:-6px}.menue{gap:10px}.menue .modi button{padding:9px 6px}.menue .modi svg{height:32px;margin-bottom:3px}.liste button{height:54px;min-height:0;padding-block:5px}.liste .tuer{height:54px}.menue .bar{padding-bottom:max(12px,env(safe-area-inset-bottom))}.secret{min-height:260px}.secret .fig{width:120px;height:124px}}
 .paar .haupt{flex-basis:100%;background:var(--yel);color:#2b2000;font-size:17px}.paar button{padding-inline:8px}
 @media(max-height:740px){.see.on .scene{height:92px}.see.on~.under .modi svg{display:none}.lobby{padding:10px 14px}.lobby .code{margin-bottom:8px}}
 @media(max-height:650px){.menue .modi svg{display:none}.scene{height:92px;margin-top:-10px}.netzwahl small{display:none}}
@@ -314,7 +314,7 @@ const szene = () => {
   const e = i => S.spieler[i] ? figurInhalt(S.spieler[i]) : ''; // die eigenen Mitspieler schwimmen mit
   const platz = [5, 1, 3, 2, 6, 7, 0, 4]; let nr = 0;
   const w = (y, f, o) => `<path d="M-1500 ${y}${'q25-14 50 0t50 0'.repeat(36)}V320H-1500Z" fill="${f}" opacity="${o}"/>`;
-  const t = (x, y, s, f, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="animation-delay:-${d}s">${f}</g></g>`;
+  const t = (x, y, s, f, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="--d:-${d}s">${f}</g></g>`;
   return `<svg class="scene" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Deine Mitspieler schwimmen im Wasser, dazwischen ein Fuchs mit umgebundenem Entenschnabel">
   <g fill="#fff" opacity=".35"><ellipse cx="70" cy="40" rx="55" ry="13"/><ellipse cx="105" cy="29" rx="32" ry="15"/><ellipse cx="545" cy="52" rx="60" ry="13"/><ellipse cx="520" cy="41" rx="30" ry="14"/><ellipse cx="-180" cy="60" rx="60" ry="14"/><ellipse cx="780" cy="34" rx="60" ry="14"/></g>
   ${w(150, 'var(--w1)', 1)}${t(-140, 130, .7, e(platz[nr++]), 1)}${t(130, 118, .75, e(platz[nr++]), 2)}${t(300, 106, .75, e(platz[nr++]), .4)}${t(475, 118, .75, e(platz[nr++]), 1.4)}${t(740, 130, .7, e(platz[nr++]), .7)}
@@ -420,10 +420,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && blatt) { A.zu(); ze
 const V = {
   setup() {
     const fehlt = !pool().length;
-    return `<header class="top">${btn('blatt', 'hilfe', '?', 'rund links', 'aria-label="So geht’s"')}${mond()}<h1 class="logo">Imposter</h1></header><div class="see ${S.online ? 'on' : ''}" data-teil="szene">${szene()}</div>
+    return `<header class="top">${btn('blatt', 'hilfe', '?', 'rund links', 'aria-label="So geht’s"')}${mond()}<h1 class="logo">Imposter</h1></header><div class="see ${S.lobby ? 'on' : ''}" data-teil="szene">${szene()}</div>
     <div class="under"><div class="wrap menue"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', `${bildWort}Geheimes Wort<small>Einer kennt es nicht</small>`, '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', `${bildFrage}Falsche Frage<small>Einer hat eine andere</small>`, '', `aria-pressed="${istFrage()}"`)}</div>
-    ${S.lobby ? lobbyKarte() : netzWahl() + (S.online ? lobbyTuer() : '')}
-    <nav class="card liste" data-teil="menue" aria-label="Einstellungen">${S.online && !S.lobby ? '' : zeile('spieler', S.lobby ? `${S.spieler.length} dabei` : `${S.spieler.length} Spieler`, S.spieler.map(nameVon).join(', '), `<span class="trio">${S.spieler.slice(-3).map(p => figur(p)).join('')}</span>`)}${zeile('kats', 'Kategorien', katText())}${zeile('regeln', 'Regeln', regelText())}</nav>
+    ${S.lobby ? lobbyKarte() : netzWahl()}
+    <nav class="card liste" data-teil="menue" aria-label="Einstellungen">${S.online && !S.lobby ? lobbyTuer() : zeile('spieler', S.lobby ? `${S.spieler.length} dabei` : `${S.spieler.length} Spieler`, S.spieler.map(nameVon).join(', '), `<span class="trio">${S.spieler.slice(-3).map(p => figur(p)).join('')}</span>`)}${zeile('kats', 'Kategorien', katText())}${zeile('regeln', 'Regeln', regelText())}</nav>${S.online && !S.lobby ? hinweisBox() : ''}
     <div class="bar" data-teil="start">${S.online && !S.lobby ? btn('lobby', '', 'Lobby öffnen', 'go') : btn('start', '', startText(), 'go', fehlt || zuWenige() ? 'disabled' : '')}</div></div></div></div>`;
   },
   karte() {
@@ -476,6 +476,7 @@ function zeigen() {
   document.body.className = S.screen === 'ende' && !S.r.stopp ? `erg ${ergebnis(S.r)} ${frisch ? 'frisch' : ''}` : ''; frischJetzt = frisch; frisch = false;
   if (blatt && blattVon !== S.screen) blatt = null;
   const oben = document.getElementById('blatt')?.scrollTop || 0;
+  app.style.setProperty('--takt', -(Date.now() % 6000) + 'ms'); // Enten schaukeln beim Neuzeichnen nahtlos weiter
   app.innerHTML = ganz(); seite = schluessel(); blattNeu = false;
   const bl = document.getElementById('blatt'); if (bl) { bl.scrollTop = oben; for (const x of app.children) x.inert = !x.contains(bl); }
   frischJetzt = false;
@@ -843,7 +844,8 @@ function netzInfo() {
 }
 const hinweisBox = () => hinweis ? `<p class="netz" role="status" style="margin-top:10px">${esc(hinweis)}</p>` : '';
 const netzWahl = () => `<div class="netzwahl" role="group" aria-label="Wie spielt ihr?">${btn('netz', 0, 'Offline<small>Ein Handy für alle</small>', '', `aria-pressed="${!S.online}"`)}${btn('netz', 1, 'Online<small>Jeder mit seinem</small>', '', `aria-pressed="${S.online}"`)}</div>`;
-const lobbyTuer = () => `<section class="card"><div class="tuer"><input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code vom Host" aria-label="Lobby-Code">${btn('beitreten', '', 'Beitreten')}</div>${hinweisBox()}</section>`;
+// Steht an der Stelle der Spieler-Zeile und ist gleich hoch, damit beim Umschalten nichts springt
+const lobbyTuer = () => `<div class="tuer"><input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code vom Host" aria-label="Lobby-Code">${btn('beitreten', '', 'Beitreten')}</div>`;
 const mitspieler = () => S.spieler.filter(p => !p.weg).map(p => {
   const host = p.id === (G ? S.host : S.lobby.ich), selbst = p.id === ichId(), da = istDa(p);
   return `<li class="${da ? '' : 'fort'}">${figur(p)}<span>${esc(nameVon(p))}<small>${[host && 'Host', selbst && 'Du', !da && 'gerade nicht da'].filter(Boolean).join(', ')}</small></span>${p.punkte ? `<b>${p.punkte} P.</b>` : ''}${!G && !selbst ? (da ? btn('hostan', p.id, frage === 'hostan' + p.id ? 'Sicher?' : 'Host', frage === 'hostan' + p.id ? 'weg' : '', `aria-label="${esc(nameVon(p))} zum Host machen"`) : '') + btn('raus', p.id, '×', '', `aria-label="${esc(nameVon(p))} entfernen"`) : ''}</li>`;
