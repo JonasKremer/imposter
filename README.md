@@ -1,6 +1,6 @@
 # Imposter
 
-Deutsches Partyspiel für 3 bis 20 Leute und ein Handy, das herumgereicht wird. Es gibt zwei Spiele:
+Deutsches Partyspiel für 3 bis 30 Leute und ein Handy, das herumgereicht wird. Es gibt zwei Spiele:
 
 - **Geheimes Wort:** Alle sehen dasselbe Wort, nur der Imposter nicht.
 - **Falsche Frage:** Alle beantworten geheim dieselbe Frage, nur der Imposter bekommt unbemerkt eine ähnliche andere. Danach erscheinen alle Antworten.
@@ -26,4 +26,4 @@ Alle Fragenpaare stehen in `fragen.js`, eine Zeile pro Runde: `Frage|Ähnliche F
 
 ## Figuren ändern
 
-Die 20 Spielfiguren (Name, Farbe, Verkleidung) stehen in `figuren.js`.
+Die 40 Spielfiguren (Name, Farbe, Verkleidung) stehen in `figuren.js`.

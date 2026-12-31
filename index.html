@@ -41,6 +41,8 @@ input[type=text],select,textarea{width:100%;font-size:17px;background:var(--fiel
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}.row>span:first-child{flex:1}.row strong{display:block;line-height:1.3}
 .step{display:flex;align-items:center;gap:6px}.step output{font:400 28px "Lilita One",sans-serif;width:1.4em;text-align:center}.step button{width:44px;padding:0;font-size:22px}
+.step input[type=text]{width:64px;text-align:center;font:400 26px "Lilita One",sans-serif;padding:4px}.row.zahl{padding-top:0;border:0}.zahl label{flex:1}
+#impzeile .row{border-top:0}#impzeile+.row{border-top:1px solid var(--line)}
 .sw{appearance:none;width:58px;height:34px;border-radius:20px;background:var(--soft);position:relative;margin:0;flex:none;cursor:pointer}
 .sw::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw:checked{background:#007c73}.sw:checked::after{transform:translateX(24px)}
@@ -104,7 +106,7 @@ const START = {
   screen: 'setup', nextId: 5, modus: 'wort',
   spieler: [1, 2, 3, 4].map(id => ({ id, name: '', punkte: 0, figur: id - 1 })),
   imposter: 1, hilfe: true, zeigeArt: true, zeigeKat: false, minuten: 3,
-  kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', benutzt: [], r: null,
+  kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', bank: [], benutzt: [], r: null,
 };
 let S = structuredClone(START);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -113,6 +115,19 @@ fragenDazu();
 S.kats = S.kats.map(k => k === 'f-wer' ? 'f-ich' : k); // umbenannte Kategorie
 const freieFiguren = () => FIGUREN.map((_, i) => i).filter(i => !S.spieler.some(p => p.figur === i));
 S.spieler.forEach(p => { if (!FIGUREN[p.figur]) p.figur = freieFiguren()[0]; }); // ältere Spielstände
+const MIN = 3, MAX = 30;
+// Spielerzahl setzen. Wer wegfällt, wartet auf der Bank und kommt mit Name und Punkten zurück.
+function setzeAnzahl(n) {
+  n = Math.max(MIN, Math.min(MAX, n));
+  while (S.spieler.length > n) S.bank.push(S.spieler.pop());
+  while (S.spieler.length < n) {
+    const p = S.bank.pop() || { id: S.nextId++, name: '', punkte: 0, figur: -1 };
+    const frei = freieFiguren();
+    if (!frei.includes(p.figur)) p.figur = frei[zufall(frei.length)];
+    S.spieler.push(p);
+  }
+  S.imposter = Math.min(S.imposter, maxImp());
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const nameVon = p => p.name.trim() || FIGUREN[p.figur][0];
@@ -157,8 +172,9 @@ function punkte(ids, n) {
 const ergebnis = r => { const n = r.imp.filter(i => r.wahl.includes(i)).length; return n === r.imp.length ? 'richtig' : n ? 'halb' : 'falsch'; };
 
 const A = {
-  plus() { if (S.spieler.length < 20) { S.spieler.push({ id: S.nextId++, name: '', punkte: 0, figur: freieFiguren()[0] }); fokus = 'n' + (S.nextId - 1); } },
-  weg(id) { if (S.spieler.length > 3) S.spieler = S.spieler.filter(p => p.id !== +id); S.imposter = Math.min(S.imposter, maxImp()); },
+  plus() { if (S.spieler.length < MAX) { setzeAnzahl(S.spieler.length + 1); fokus = 'n' + S.spieler.at(-1).id; } },
+  zahl(d) { setzeAnzahl(S.spieler.length + +d); },
+  weg(id) { if (S.spieler.length > MIN) S.spieler = S.spieler.filter(p => p.id !== +id); S.imposter = Math.min(S.imposter, maxImp()); },
   figur(id) { const p = nachId(+id), frei = freieFiguren(); if (frei.length) p.figur = frei.find(i => i > p.figur) ?? frei[0]; },
   lose() { const f = mischen(FIGUREN.map((_, i) => i)); S.spieler.forEach((p, i) => p.figur = f[i]); },
   imp(d) { S.imposter = Math.max(1, Math.min(maxImp(), S.imposter + +d)); },
@@ -166,7 +182,7 @@ const A = {
   kat(id) { S.kats = S.kats.includes(id) ? S.kats.filter(k => k !== id) : [...S.kats, id]; },
   alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   // Beide Resets fragen beim ersten Tippen nach und löschen erst beim zweiten.
-  null() { if (frage !== 'null') { neueFrage = 'null'; return; } S.spieler.forEach(p => p.punkte = 0); },
+  null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...S.bank].forEach(p => p.punkte = 0); },
   reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); fragenDazu(); hoch = true; },
   start() { neueRunde(); hoch = true; },
   setup() { S.screen = 'setup'; S.r = null; hoch = true; },
@@ -246,16 +262,21 @@ const kachel = (id, art) => { // art: treffer, daneben, entkommen
 };
 const konfetti = () => `<div class="konfetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffdd00', '#bb7125', '#1c4286', '#f9c1ce', '#fff'][i % 5]};animation-delay:${1.5 + (i * 7 % 12) / 10}s"></i>`).join('')}</div>`;
 const nullKnopf = an => btn('null', '', frage === 'null' ? 'Wirklich auf 0?' : 'Punkte auf 0', frage === 'null' ? 'weg' : '', an ? '' : 'disabled');
+const punkteDa = () => S.spieler.some(p => p.punkte);
+const spielerListe = () => `${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Figur wechseln"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkteDa() ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}</div>`).join('')}`;
+const impZeile = () => `<div class="row"><span><strong>Imposter</strong><span class="small">Bei ${S.spieler.length} Spielern höchstens ${maxImp()}</span></span><div class="step">${btn('imp', -1, '−', '', `aria-label="Weniger Imposter" ${S.imposter < 2 ? 'disabled' : ''}`)}<output>${S.imposter}</output>${btn('imp', 1, '+', '', `aria-label="Mehr Imposter" ${S.imposter >= maxImp() ? 'disabled' : ''}`)}</div></div>`;
 const V = {
   setup() {
-    const n = pool().length, punkte = S.spieler.some(p => p.punkte), fehlt = !n;
+    const n = pool().length, punkte = punkteDa(), fehlt = !n;
     return `<header class="wrap top"><h1>Wer ist der Imposter?</h1><p>${istFrage() ? 'Alle beantworten dieselbe Frage, nur einer hat heimlich eine andere bekommen. Wessen Antwort passt nicht?' : 'Alle kennen das geheime Wort, nur einer nicht. Reihum ein Wort dazu sagen, dann den Hochstapler enttarnen.'}</p></header>${szene()}
     <div class="under"><div class="wrap"><div class="modi" role="group" aria-label="Spiel wählen">${btn('modus', 'wort', 'Geheimes Wort<small>Einer kennt es nicht</small>', '', `aria-pressed="${!istFrage()}"`)}${btn('modus', 'frage', 'Falsche Frage<small>Einer antwortet auf etwas anderes</small>', '', `aria-pressed="${istFrage()}"`)}</div><div class="cols"><div class="stackd">
-    <section class="card"><div class="head"><h2>Wer spielt mit?</h2>${btn('lose', '', 'Figuren mischen')}</div><p class="small" style="margin-bottom:10px">Tippe auf eine Figur, um sie zu wechseln.</p>
-    ${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Figur wechseln"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkte ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length < 4 ? 'disabled' : ''}`)}</div>`).join('')}
-    <div class="head" style="margin:12px 0 0">${S.spieler.length < 20 ? btn('plus', '', '+ Spieler hinzufügen') : ''}</div></section>
+    <section class="card"><div class="head"><h2>Wer spielt mit?</h2>${btn('lose', '', 'Figuren mischen')}</div>
+    <div class="row zahl"><label for="anzahl"><strong>Anzahl Spieler</strong><span class="small">${MIN} bis ${MAX}</span></label><div class="step">${btn('zahl', -1, '−', '', `aria-label="Ein Spieler weniger" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}<input type="text" id="anzahl" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.spieler.length}">${btn('zahl', 1, '+', '', `aria-label="Ein Spieler mehr" ${S.spieler.length >= MAX ? 'disabled' : ''}`)}</div></div>
+    <p class="small" style="margin-bottom:10px">Tippe auf eine Figur, um sie zu wechseln.</p>
+    <div id="liste">${spielerListe()}</div>
+    <div class="head" style="margin:12px 0 0">${S.spieler.length < MAX ? btn('plus', '', '+ Spieler hinzufügen') : ''}</div></section>
     <section class="card"><h2>Regeln</h2>
-    <div class="row"><span><strong>Imposter</strong><span class="small">Bei ${S.spieler.length} Spielern höchstens ${maxImp()}</span></span><div class="step">${btn('imp', -1, '−', '', `aria-label="Weniger Imposter" ${S.imposter < 2 ? 'disabled' : ''}`)}<output>${S.imposter}</output>${btn('imp', 1, '+', '', `aria-label="Mehr Imposter" ${S.imposter >= maxImp() ? 'disabled' : ''}`)}</div></div>
+    <div id="impzeile">${impZeile()}</div>
     ${istFrage() ? '<p class="small" style="padding:4px 0 12px">Der Imposter weiß selbst nicht, dass er es ist. Er merkt es erst, wenn alle Antworten erscheinen.</p>' : `${schalter('hilfe', 'Hilfswort für den Imposter', 'Ein vager Tipp, z. B. „Frack“ bei Pinguin')}
     ${schalter('zeigeArt', 'Imposter erfährt die Art', 'Ob Person, Gegenstand, Ort, Tier …')}
     ${schalter('zeigeKat', 'Imposter sieht die Kategorie', 'Macht es ihm leichter')}`}
@@ -344,11 +365,21 @@ app.addEventListener('input', e => {
     const s = document.getElementById('b-start-'); s.disabled = !pool().length; s.textContent = startText();
   }
   else if (t.dataset.s) S[t.dataset.s] = t.checked;
+  else if (t.id === 'anzahl') { // nur die Teile neu zeichnen, damit Tastatur und Eingabe offen bleiben
+    const n = /^\d+$/.test(t.value) ? +t.value : 0;
+    if (n >= MIN && n <= MAX) {
+      setzeAnzahl(n);
+      document.getElementById('liste').innerHTML = spielerListe(); document.getElementById('impzeile').innerHTML = impZeile();
+      document.getElementById('b-zahl--1').disabled = n <= MIN; document.getElementById('b-zahl-1').disabled = n >= MAX;
+    }
+  }
   else if (t.id === 'minuten') S.minuten = +t.value;
   save();
 });
+app.addEventListener('focusin', e => { if (e.target.id === 'anzahl') e.target.select(); });
+app.addEventListener('focusout', e => { if (e.target.id === 'anzahl') e.target.value = S.spieler.length; }); // Ungültiges zurücksetzen
 app.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.id === 'antwort') return e.target.blur(); // Tastatur zu, damit niemand aus Versehen weitergibt
+  if (e.key === 'Enter' && ['antwort', 'anzahl'].includes(e.target.id)) return e.target.blur(); // Tastatur zu, damit niemand aus Versehen weitergibt
   if (e.key !== 'Enter' || !e.target.dataset.n || e.isComposing) return;
   const i = S.spieler.findIndex(p => p.id === +e.target.dataset.n);
   if (S.spieler[i + 1]) document.getElementById('n' + S.spieler[i + 1].id).focus();
