@@ -5,7 +5,7 @@ const SKALEN = [
 Ausreden fürs Zuspätkommen|glaubt jeder|glaubt kein Mensch
 Sätze im vollen Aufzug|ganz normal|alle steigen aus
 Geräusche nachts in der Wohnung|völlig harmlos|du ziehst aus
-Hausarbeiten|macht fast Spaß|lieber umziehen
+Suchanfragen im Internet|völlig normal|die Polizei kommt
 Funde in der Sofaritze|ganz normal|ruf die Polizei
 Gründe, nicht ans Telefon zu gehen|sehr verständlich|total frech
 Dinge, die du verlieren kannst|völlig egal|Weltuntergang
@@ -18,7 +18,7 @@ Dinge, die im Koffer fehlen können|völlig egal|Urlaub gelaufen
 Gründe, die Polizei zu rufen|völlig lächerlich|sofort anrufen
 Funde im Badschrank von Freunden|langweilig|du rennst weg
 Nachrichten nachts um drei|schlaf weiter|sofort hellwach
-Schlechte Angewohnheiten|fast süß|kaum auszuhalten
+Hobbys|völlig normal|ruf die Polizei
 Käufe nachts im Internet|sehr vernünftig|totaler Unsinn` },
   { id: 'z-leute', name: 'Liebe & Leute', woerter: `
 Pannen beim ersten Date|halb so wild|du wanderst aus
@@ -54,7 +54,7 @@ Sätze vom Kellner|ganz normal|du gehst sofort
 Zutaten für eine Suppe|sehr lecker|lebensgefährlich
 Gründe, eine Party zu verlassen|bleib hier|nichts wie weg
 Scharfes Essen|spürst du kaum|du spuckst Feuer
-Essen in der Kantine|Festmahl|Strafe
+Trinksprüche|alle gähnen|alle jubeln
 Tanzmoves auf einer Hochzeit|sehr elegant|Krankenwagen
 Dinge, die du für Geld essen würdest|sogar umsonst|nur für eine Million
 Pannen beim Kochen|merkt keiner|Feuerwehr` },
@@ -66,9 +66,9 @@ Durchsagen vom Piloten|ganz entspannt|alle schreien
 Haustiere|sehr pflegeleicht|Lebensgefahr
 Waffen gegen Zombies aus dem Haushalt|völlig nutzlos|rettet die Welt
 Dinge für eine einsame Insel|völlig nutzlos|rettet dein Leben
-Strafen fürs Schwarzfahren|viel zu mild|viel zu hart
+Nachrichten von Außerirdischen|sehr freundlich|Weltuntergang
 Neue Gesetze, wenn du König bist|sehr vernünftig|Volksaufstand
-Weltrekorde|schafft jeder|schafft keiner
+Tattoos|echt schick|sofort weglasern
 Erfindungen|braucht kein Mensch|verändert die Welt
 Verstecke für eine Leiche|findet jeder|findet keiner
 Sätze vom Arzt nach der Operation|alles bestens|blanke Panik

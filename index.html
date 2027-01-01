@@ -90,16 +90,6 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .tipps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tipps li{flex:1 1 145px;max-width:260px;background:var(--card);color:var(--ink);border-radius:22px;padding:14px 10px;border:5px solid var(--boese);overflow-wrap:anywhere}.tipps .treffer{border-color:var(--yel)}.tipps .entkommen,.tipps .daneben{border-color:light-dark(#e9a7b8,#b8506e)}
 .wandel{position:relative;height:135px}.wandel .fig+.fig{position:absolute;inset:0;opacity:0}.urteil{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:15px;color:var(--boese);line-height:1.2;margin-top:4px}.treffer .urteil{color:var(--gut)}
 .raten{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border-radius:16px;padding:12px;font-weight:900;color:var(--boese)}.raten.ja{color:var(--gut)}.score em{font-style:normal;font-weight:900;font-size:15px;background:light-dark(#00796f,#5fd9c6);color:light-dark(#fff,#06302c);border-radius:20px;padding:2px 10px}
-.konfetti{display:none}
-@media(prefers-reduced-motion:no-preference){
-.frisch{animation:farbe .35s 1.5s both}.frisch .urteilgross{animation:stempel .45s 1.5s both cubic-bezier(.3,1.6,.6,1)}
-.frisch .spaet,.frisch .spaet~button,.frisch .unten,.frisch .gastfuss,.frisch .urteil{animation:rein .35s 2s both}.frisch .entkommen{animation:rein .4s 1.9s both}
-.frisch .tipps li{transition:none}.frisch .treffer,.frisch .daneben{animation:rahmen .2s 1.5s both}
-.frisch .treffer .fig:first-child{animation:plopp .45s 1.5s both cubic-bezier(.3,1.6,.6,1)}.frisch .treffer .fig+.fig{animation:wackeln 1.5s both}.frisch .daneben .fig{animation:zittern 1.5s}
-.frisch .konfetti{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}.konfetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fallen 2.6s both linear}
-@keyframes farbe{from{background:light-dark(#00837a,#122c5c)}}@keyframes stempel{from{opacity:0;transform:scale(2.4) rotate(-10deg)}}@keyframes rein{from{opacity:0;visibility:hidden;transform:translateY(10px)}}@keyframes rahmen{from{border-color:transparent}}@keyframes plopp{from{opacity:0;transform:scale(.4)}}
-@keyframes wackeln{0%,30%,60%{opacity:1;transform:rotate(-5deg)}15%,45%,75%{opacity:1;transform:rotate(5deg)}95%{opacity:1;transform:scale(1.15)}to{opacity:0;transform:scale(1.3)}}@keyframes zittern{0%,30%,60%{transform:rotate(-5deg)}15%,45%,75%{transform:rotate(5deg)}}
-@keyframes fallen{to{transform:translate(20px,105vh) rotate(700deg)}}}
 .weg{background:#b3261e;color:#fff}.modi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.modi button{background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;padding:12px;border:3px solid transparent}.modi small{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-top:3px}.modi [aria-pressed=true]{background:var(--yel);color:#2b2000;border-color:var(--sienna)}.modi [aria-pressed=true] small{color:#5c4700}.modi :focus-visible{outline-color:#fff}
 .secret .frage{font-size:clamp(26px,7vw,34px)}.secret.klein{flex:none;min-height:300px}.secret.klein .fig{width:110px;height:115px}.rot{color:var(--red)}.play label input{margin-top:8px;text-align:center;background:var(--card);color:var(--ink);min-height:54px;font-size:19px}.vote small{display:block;font-weight:700;font-size:15px;opacity:.8}.score.antw{padding:8px 16px}.antw small{display:block;font-size:14px;color:var(--soft)}.antw b{font-size:19px;line-height:1.25}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite alternate;animation-delay:calc(var(--d) + var(--takt,0ms))}@keyframes bob{to{transform:translateY(7px)}}}
@@ -200,7 +190,6 @@ body.erg:has(.play)::before{inset:0 0 auto;height:560px;background:repeating-con
 .schar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px}.schar li{position:relative;width:58px;text-align:center;line-height:1.2}.schar .fig{height:56px}.schar span{display:block;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stand2 .schar b{display:block;width:fit-content;min-width:34px;margin:-6px auto 2px;position:relative;padding:1px 8px;border-radius:99px;background:var(--field);font:400 19px/1.25 "Lilita One",sans-serif}.stand2 .vorn b{background:var(--yel);color:#2b2000}.schar em{position:absolute;z-index:1;right:-8px;top:-5px;font-style:normal;font-weight:900;font-size:13px;padding:1px 7px;border-radius:99px;background:light-dark(#00796f,#5fd9c6);color:light-dark(#fff,#06302c)}
 .naechste{display:grid;grid-template-columns:auto 1fr;gap:10px}.naechste button:first-child{background:#fff3;color:#fff}
-@media(prefers-reduced-motion:no-preference){.frisch .tipps .entkommen{animation:dazu .45s 1.9s both;overflow:hidden}@keyframes dazu{from{flex:0 1 0;max-width:0;max-height:0;padding:0;border-width:0;margin-left:-10px;opacity:0;visibility:hidden}}}
 .wechsel{display:flex;background:var(--field);border-radius:14px;padding:3px}.stand2 .wechsel button{min-height:38px;font-size:15px;padding:0 14px;border-radius:11px;background:none}.stand2 .wechsel [aria-pressed=true]{background:var(--yel);color:#2b2000}.wahlzettel li{width:70px}.wahlzettel .fig{height:50px}.wahlzettel small{display:block;font-size:13px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wahlzettel .gut{color:var(--gut)}.wahlzettel .boese{color:var(--boese)}
 .play>[data-a=laendern],[data-teil=host] button:not(.go){background:var(--card);color:var(--ink)}
 .gastfuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;margin-top:auto}
@@ -212,7 +201,7 @@ body.erg:has(.play)::before{inset:0 0 auto;height:560px;background:repeating-con
 .leiste{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:20px}.leiste i{width:10px;height:10px;border-radius:50%;background:var(--line)}.leiste .an{width:20px;height:20px;background:var(--yel);box-shadow:0 0 0 2px var(--sienna)}.secret .frage.zahl{font-size:76px;line-height:1}.secret.flach .frage.zahl{font-size:56px}
 .bojen{display:block;width:100%;max-width:340px;margin:2px auto 0}.bojen text{text-anchor:middle;font-family:"Lilita One",sans-serif;fill:#10264f}.bojen .wer{font-size:16px;fill:var(--ink)}.boje circle{fill:#fff;stroke:#1c4286;stroke-width:2}.bojen .echt circle{fill:#ffdd00;stroke:#bb7125}.bojen .falsch circle{fill:#9d2449}.bojen .falsch text{fill:#fff}.bojen .falsch path{stroke:var(--boese);stroke-width:4;stroke-linecap:round}.bojen .see3{fill:light-dark(#5fb4c4,#14658a)}.erg .paarfrage .enden{font-size:13px;margin:4px 0}
 .vorn2{display:block}.modustext{color:#fff;text-align:center;font-size:14px;font-weight:700;line-height:20px;height:20px;margin:-4px 0 -2px;white-space:nowrap;overflow:hidden}.menue .modi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menue .modi button{font-size:16px;line-height:1.15;padding-inline:4px}
-@media(max-height:740px){.dicht .bojen{width:74%!important}.dicht .tipps .wandel{height:52px!important}.zahlkarte.secret{height:200px;flex:none;min-height:0;padding:10px 16px;gap:5px}.zahlkarte .fig{height:64px!important}.zahlkarte .big{font-size:28px}.secret.zahlkarte .frage.zahl{font-size:60px}.erg .bojen{width:84%;margin:3px auto -3px}.erg .paarfrage .enden{font-size:12px;margin:0 0 2px}.erg .paarfrage:has(.bojen){padding-block:6px}.erg .paarfrage:has(.bojen) h2{margin-bottom:0;font-size:19px}}
+@media(max-height:740px){.play.dicht .bojen{width:64%;overflow:visible}.dicht .bojen .wer{font-size:20px}.dicht .tipps .wandel{height:40px!important}.zahlkarte.secret{height:200px;flex:none;min-height:0;padding:10px 16px;gap:5px}.zahlkarte .fig{height:64px!important}.zahlkarte .big{font-size:28px}.secret.zahlkarte .frage.zahl{font-size:60px}.erg .bojen{width:84%;margin:3px auto -3px}.erg .paarfrage .enden{font-size:12px;margin:0 0 2px}.erg .paarfrage:has(.bojen){padding-block:6px}.erg .paarfrage:has(.bojen) h2{margin-bottom:0;font-size:19px}}
 @media(max-height:600px){.zahlkarte.secret{height:132px}.zahlkarte .fig{display:none}.vote:not(.s4) button .fig{height:43px}.mid:has(.vote) .wer{font-size:30px}.bojen .wer{font-size:19px}.dicht .bojen{width:68%;overflow:visible}.dicht .paarfrage .enden{display:none}.echt:has(.enden) p:first-child{font-size:14px;line-height:1.2}.erg .paarfrage:has(.bojen) h2{font-size:16px}.erg .bojen{width:72%}.vote small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.thema{padding:6px 12px}.thema h2{font-size:18px}.enden{font-size:12px;margin-top:3px}.see.on~.under .modustext,.see.on~.under .vorn2{display:none}.leiste{height:14px}.leiste .an{width:14px;height:14px}.secret.flach .frage.zahl{font-size:48px}.secret .frage.zahl{font-size:56px}}
 @media(max-height:650px){.menue:has(.lobby) .modustext{display:none}}@media(min-height:741px) and (max-height:820px){.menue:has(.lobby) .modi svg{height:34px}}
 /* Gast-Warteraum */
@@ -225,12 +214,69 @@ body.erg:has(.play)::before{inset:0 0 auto;height:560px;background:repeating-con
 .eigenzeile{display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding-right:14px;border-radius:18px;background:var(--yel);color:#2b2000;box-shadow:0 4px 0 var(--sienna)}.eigenzeile button{flex:1;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 0 6px 14px;background:none;text-align:left;line-height:1.2}.eigenzeile i{font-style:normal;font-size:24px}.eigenzeile span{flex:1}.eigenzeile b{display:block;font-size:18px}.eigenzeile small{font-size:14px;font-weight:700;color:#5c4700}.eigenzeile .pfeil path{stroke:#5c4700}.eigenzeile .sw:not(:checked){background:#8a7430}
 .blatt.b-eigen{height:94%;display:flex;flex-direction:column;overflow:hidden}.b-eigen>*{flex:none}.eform{display:grid;gap:8px}.eform b{font-size:15px;line-height:1.3}.eform textarea{display:block;resize:none;margin-top:3px;min-height:0;padding:8px 14px;line-height:1.25;border-radius:18px 18px 18px 6px}.eform label+label textarea{border-radius:18px 18px 6px 18px;border-color:light-dark(#e9a7b8,#b8506e)}.eform .go{margin-bottom:5px;min-height:50px;font-size:18px}.ehin{margin:10px 0 8px;line-height:1.35}
 .b-eigen .eliste{list-style:none;margin:0 -18px;padding:0 18px 8px;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:7px;align-content:start}.eliste li{display:flex;align-items:center;gap:6px;padding-right:6px;border-radius:14px;background:var(--field)}.eliste li.dran{box-shadow:inset 0 0 0 3px var(--yel)}.eliste button{background:none}.eliste button:first-child{flex:1;text-align:left;line-height:1.25;overflow-wrap:anywhere}.eliste button+button{flex:none;min-width:44px;padding:0 10px}.eliste .weg{background:#b3261e;color:#fff}.eliste b{display:block;font-size:16px}.eliste small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.see.on{min-height:34px}
+/* Kategorien: oben fertige Mischungen, darunter Gruppen. Das Blatt ist in jeder Gruppe gleich hoch. */
+.mixe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mixe button{min-height:66px;padding:5px 4px;font-size:15px;line-height:1.15;border-radius:18px;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.mixe i{font-style:normal;font-size:24px;line-height:1}.mixe [aria-pressed=true]{background:var(--yel);color:#2b2000;border-color:var(--sienna)}
+.oder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:14px;font-weight:700;color:var(--soft);margin:7px 0 5px;line-height:1.2}
+.gruppen{display:flex;gap:2px;padding:3px;border-radius:16px;background:var(--field);margin-bottom:8px}.gruppen button{flex:1 1 auto;min-height:44px;padding:2px 4px;border-radius:13px;background:none;font-size:15px;line-height:1.15}.gruppen small{display:block;font-size:12px;font-weight:700;color:var(--soft)}.gruppen .hat small{color:light-dark(#00796f,#5fd9c6)}.gruppen [aria-pressed=true]{background:var(--card);box-shadow:0 2px 0 #0002}
+.b-kats .cats[style]{min-height:calc(var(--r)*44px + (var(--r) - 1)*6px);align-content:start}.b-kats .cats>p{grid-column:1/-1;margin-top:4px}
+.b-kats .eigenzeile{margin:10px 0 0;background:var(--field);color:var(--ink);box-shadow:none}.b-kats .eigenzeile button{min-height:48px;padding-block:3px}.b-kats .eigenzeile small{color:var(--soft)}.b-kats .eigenzeile .pfeil path{stroke:var(--soft)}.b-kats .eigenzeile i{font-size:20px}.b-kats .eigenzeile b{font-size:16px}
+.play [data-teil=wann] small{display:block;font-size:14px;font-weight:700;line-height:1.3}[data-teil=host] button{width:100%}.gastfuss p{white-space:nowrap}
+.naehe{font-style:normal;font-size:16px;line-height:1.2;text-align:center}
+@media(max-height:600px){.entenhinweis{display:none}.play:has(.thema){gap:8px}.play label input{margin-top:3px}.b-kats .kopf{padding:10px 18px 20px!important}.b-kats{padding-bottom:12px}.mixe button{min-height:54px}.mixe i{font-size:20px}.oder{margin:4px 0 3px}.gruppen{margin-bottom:6px}.gruppen button{min-height:40px}.b-kats .cats{gap:5px}.b-kats .cats button{min-height:42px}.b-kats .cats[style]{min-height:calc(var(--r)*42px + (var(--r) - 1)*5px)}.b-kats .eigenzeile{margin-top:7px}.b-kats .eigenzeile button{min-height:44px}.secret.flach.offen .naehe{font-size:14px}.secret.flach .frage.zahl{font-size:42px!important}.secret.flach.offen{gap:5px}}
 /* Kategorien: niedrige Kacheln mit Bild */
 .cats{grid-template-columns:1fr 1fr;gap:6px}.cats button{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;padding:0 8px 0 9px;border-radius:14px;font-size:14px;line-height:1.1}.cats i{font-style:normal;font-size:20px;line-height:1;flex:none}.b-kats h3{margin:14px 0 7px}
 .b-regeln .row{padding:9px 0}.b-regeln .trenn{margin:12px 0 8px}.b-regeln .two button{background:var(--field)}.b-regeln .two .weg{background:#b3261e;color:#fff}.b-hilfe{line-height:1.35}.b-hilfe h3{margin:14px 0 6px}.schritte{gap:10px}
 @media(max-height:740px){.tipps.flach .wandel{height:84px}.vote.s3 .fig{height:64px}.erg .play{gap:10px}.urteilgross{padding-top:0}}
 @media(max-height:650px){.ring.eng{--g:19dvh}}
 @media(max-height:600px){.fristzeile~.mid .wer{display:none}.tipps.t2.flach .wandel{height:46px}.tipps.t2.flach li{padding-block:4px}.tipps.t2.flach .urteil{font-size:12px;margin-top:0}.paarfrage p{font-size:15px;line-height:1.2}.stand2{padding-block:6px 8px}.stand2 .kopfzeile{margin-bottom:4px}.erg .play{gap:7px}.vote:not(.s4) .fig{height:54px}.dicht{gap:6px!important;padding-top:8px}.dicht .urteilgross{font-size:28px!important}.dicht .tipps .wandel{height:44px!important}.dicht .paarfrage{padding-block:5px}.dicht .paarfrage h2{font-size:16px;margin-bottom:2px}.dicht .paarfrage p{font-size:13px}.dicht .stand2{padding-block:5px}.dicht .stand2 .wechsel button{min-height:32px}.dicht .schar .fig{height:40px}.dicht .gastfuss button{min-height:36px;padding-block:0}.vote button{min-height:0;padding-block:6px}.tipps.t3 .wandel{height:84px}.tipps.flach .wandel{height:58px}.tipps.t1.flach li{display:grid;grid-template-columns:70px auto;justify-content:center;column-gap:10px;padding-block:4px;text-align:left}.tipps.t1.flach .wandel{grid-row:1/3}.tipps.t1.flach b{align-self:end}.tipps.t1.flach .urteil{align-self:start;justify-content:flex-start;margin:0}.loesung .small{display:none}.loesung,.paarfrage{padding-block:8px}.paarfrage h2{font-size:18px}.echt+.antw+p{display:none}.zeitzeile .big{font-size:36px}.b-hilfe{font-size:15px}.b-regeln .row{padding:6px 0}.erg .play h1{font-size:34px}.antw .fig{height:42px}.antw li span{padding-block:4px}.echt{padding-block:11px}.loesung .big{font-size:28px}.schar .fig{height:46px}.see2 .schar .fig{height:54px}.see2 h2{margin-bottom:6px}.ring.eng{--g:20dvh;padding:7px}.antw{gap:4px}.zeitzeile button{min-height:38px}.zeitzeile .big{line-height:1}.echt{padding-block:8px}}
+/* ========== Große Momente (Runde 3, Grafik) ========== */
+:root{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 12q20-16 40 0t40 0V40H0z'/%3E%3C/svg%3E") 0 0/80px 40px repeat-x,linear-gradient(#000 0 0) 0 38px/100% 100% no-repeat}
+.urteilgross,.kopfzeile h2{white-space:nowrap}
+/* 1. Enttarnung: alle tauchen ab, als Fuchs oder Ente kommen sie wieder hoch. Bis 1,65 s sieht jeder Ausgang gleich aus. */
+.auftritt{position:fixed;inset:0;z-index:20;overflow:hidden;background:light-dark(#00837a,#122c5c);color:#fff;text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;--f:min(66vw,40dvh);transition:opacity .25s}.auftritt.n2{--f:min(46vw,34dvh)}.auftritt.n3{--f:min(31vw,30dvh)}.auftritt.n4{--f:min(23vw,26dvh)}
+.auftritt.vorbei{opacity:0;pointer-events:none}.auftritt>*{position:absolute}
+.auftritt .licht{inset:0;overflow:hidden;opacity:0;background:var(--aus);animation:an .2s 1.65s both}.auftritt.richtig{--aus:light-dark(#00796f,#064a48)}.auftritt.halb{--aus:light-dark(#56367f,#33204f)}.auftritt.falsch{--aus:light-dark(#7d1f42,#4f1230)}
+.auftritt .licht::before{content:"";position:absolute;left:50%;top:48%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(#ffffff1f 0 10deg,#fff0 10deg 20deg);animation:kreisel 30s linear infinite}
+.auftritt .titel{inset:15dvh 16px auto;display:grid}.auftritt .titel>*{grid-area:1/1}.auftritt .titel p{font:400 clamp(30px,9vw,42px)/1.1 "Lilita One",sans-serif;overflow-wrap:anywhere;text-wrap:balance;animation:an .25s both,ab .2s 1.55s forwards}.auftritt .titel p.lang1{font-size:clamp(23px,6.500vw,30px)}
+.auftritt .titel h2{font-size:clamp(46px,15vw,72px);white-space:nowrap;color:var(--yel);text-shadow:0 4px 0 #0005;animation:stempel .4s 1.75s both cubic-bezier(.3,1.6,.6,1)}.auftritt .titel h2.breit{font-size:clamp(38px,11.500vw,54px)}
+.auftritt .wer3{inset:calc(15dvh + clamp(56px,18vw,86px)) 16px auto;font:400 clamp(21px,6vw,27px)/1.15 "Lilita One",sans-serif;overflow-wrap:anywhere;text-wrap:balance;animation:an .3s var(--spaet) both}
+.auftritt .wasser{inset:auto 0 0;height:36dvh;background:light-dark(#14658a,#0d5a6b);-webkit-mask:var(--wm);mask:var(--wm)}.auftritt .wasser.v{inset:auto 0 -2px -80px;height:calc(29dvh + 2px);background:light-dark(#1c4286,#0b1c3e);animation:wogen 2.4s linear infinite}
+.auftritt .licht~.wasser.v::after{content:"";position:absolute;inset:0;background:var(--aus);filter:brightness(.55);animation:an .2s 1.65s both}
+.auftritt .gruppe{inset:auto 0 calc(29dvh - 10px - var(--f)*.14);display:flex;justify-content:center;align-items:flex-end;gap:2vw}.auftritt .gruppe>span{position:relative;width:var(--f);height:calc(var(--f)*1.141)}.auftritt .gruppe .fig{position:absolute;inset:0}
+.auftritt .gruppe.alle>span>.alt{animation:bange .9s both,tauch .3s .9s forwards cubic-bezier(.5,-.6,.8,.6)}.auftritt .gruppe.alle>span>.neu4{animation:hoch4 .5s 1.65s both cubic-bezier(.25,1.3,.5,1)}
+.auftritt .gruppe.alle.weicht{animation:weiche .4s 2.15s both ease-out;--s:.62;--w:-27vw;transform-origin:50% 100%}.auftritt:not(.n1) .gruppe.alle.weicht{--s:.44;--w:-25vw}.auftritt .gruppe.flucht{left:38%;right:0;--f:min(52vw,36dvh)}.auftritt.n0 .gruppe.flucht{left:0}.auftritt .gruppe.flucht.m2{--f:29vw}.auftritt .gruppe.flucht.m3{--f:19vw}.auftritt .gruppe.flucht .fig{animation:hoch4 .5s 2.2s both cubic-bezier(.25,1.3,.5,1)}
+.auftritt .blasen{inset:auto 0 28dvh;height:0}.auftritt .blasen i{position:absolute;bottom:0;left:var(--x);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);border-radius:50%;background:#ffffff40;box-shadow:inset 0 0 0 2px #fffc;animation:blase .55s var(--v) both ease-out}
+.auftritt .spritzer i{background:light-dark(#8fd3e0,#3fa3b5);box-shadow:none;animation:spritz .6s 1.62s both}
+.auftritt .weiter{inset:auto 0 max(16px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;opacity:.75}
+@keyframes an{from{opacity:0}to{opacity:1}}@keyframes ab{to{opacity:0}}@keyframes kreisel{to{transform:rotate(360deg)}}@keyframes wogen{to{transform:translateX(80px)}}
+@keyframes bange{0%{transform:translateY(60%)}30%{transform:none}45%,65%,85%{transform:rotate(-4deg)}55%,75%,95%{transform:rotate(4deg)}to{transform:none}}@keyframes tauch{99%{opacity:1}to{transform:translateY(135%);opacity:0}}@keyframes hoch4{from{opacity:0;transform:translateY(135%) scale(.9)}1%{opacity:1}to{transform:none}}
+@keyframes weiche{to{transform:translate(var(--w),-12px) scale(var(--s))}}@keyframes blase{0%{transform:translateY(20px) scale(.3);opacity:0}30%{opacity:1}to{transform:translateY(-15dvh) scale(1);opacity:0}}@keyframes spritz{0%{transform:scale(.4);opacity:0}10%{opacity:1}55%{transform:translate(calc(var(--r)*.7),calc(var(--h)*-1))}99%{opacity:1}to{transform:translate(var(--r),30px);opacity:0}}
+@keyframes stempel{from{opacity:0;transform:scale(2.4) rotate(-10deg)}}
+/* 6 bis 8 Spieler auf kleinen Handys: Punkte in einer Reihe */
+@media(max-height:860px){.stand2 .schar:has(li:nth-child(6)):not(:has(li:nth-child(9))){flex-wrap:nowrap;gap:3px}.stand2 .schar:has(li:nth-child(6)):not(:has(li:nth-child(9))) li{flex:1 1 0;width:auto;min-width:0;max-width:60px}.stand2 .schar:has(li:nth-child(6)):not(:has(li:nth-child(9))) .fig{height:40px}.stand2 .schar:has(li:nth-child(6)):not(:has(li:nth-child(9))) :is(span,em){font-size:12px;padding-inline:0 }.stand2 .schar:has(li:nth-child(6)):not(:has(li:nth-child(9))) em{right:-2px;padding-inline:4px}}
+/* Die Antwort vom Imposter */
+.auftritt .zitat{left:16px;right:16px;bottom:max(40px,calc(env(safe-area-inset-bottom) + 34px));max-width:520px;margin:auto;padding:10px 14px;border-radius:22px;background:#fff;color:#10264f;animation:hochkommt .4s 2.7s both cubic-bezier(.3,1.5,.6,1)}.zitat p+p{margin-top:5px}.zitat small{display:block;font-size:14px;line-height:1.2;font-weight:700;color:#4b5b78;margin-bottom:4px}.zitat span{display:block;font-size:15px;font-weight:700;line-height:1.2}.zitat b{display:block;font:400 clamp(24px,7.500vw,32px)/1.12 "Lilita One",sans-serif;color:#9d2449;overflow-wrap:anywhere}.zitat b.lang1{font-size:20px}.zitat:is(.z2,.z3) b{font-size:20px}.zitat:is(.z2,.z3) b.lang1{font-size:16px}.zitat.z3 span{font-size:13px}
+@keyframes hochkommt{from{opacity:0;transform:translateY(60px) scale(.8)}}.seins b{font-size:1.15em}
+/* Konfetti schießt aus dem Wasser und regnet über die fertige Auflösung */
+.regen{position:fixed;inset:0;z-index:21;overflow:hidden;pointer-events:none}.regen i{position:absolute;left:50%;top:66%;width:10px;height:15px;border-radius:2px;animation:schuss 2.6s 1.7s both}
+@keyframes schuss{0%{opacity:0;transform:translate(0,0) scale(.4);animation-timing-function:cubic-bezier(.1,.7,.4,1)}2%{opacity:1}35%{transform:translate(var(--x),var(--y)) rotate(200deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}to{opacity:1;transform:translate(calc(var(--x)*1.25),50vh) rotate(760deg)}}
+/* 2. Karte: das Wasser läuft ab. Für alle Karten gleich. */
+.secret{position:relative;overflow:hidden}.flut{position:absolute;inset:-34px -40px -40px;pointer-events:none;background:light-dark(#1c4286,#0b1c3e);-webkit-mask:var(--wm);mask:var(--wm);display:none}
+/* 3. Die letzten Sekunden */
+.zahl3{position:fixed;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;font:400 min(70vw,46dvh)/1 "Lilita One",sans-serif;color:var(--yel);-webkit-text-stroke:10px #1c4286;paint-order:stroke fill;animation:tick .9s both}.zahl3.wort3{font-size:30vw;animation-duration:1.5s}
+@keyframes tick{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:none}45%{opacity:1}to{opacity:0;transform:scale(.8)}}#uhr.knapp{color:var(--yel)}
+/* 5. Jemand kommt dazu, und die Runde beginnt */
+.sprung{position:fixed;bottom:-150px;z-index:9;width:110px;pointer-events:none;text-align:center;animation:steig 1.7s both}.sprung .fig{height:125px;width:110px;animation:dreh3 1.7s both}.sprung b{display:block;width:max-content;max-width:62vw;position:relative;left:50%;translate:-50% 0;margin-bottom:4px;padding:5px 14px;border-radius:99px;background:var(--yel);color:#2b2000;box-shadow:0 4px 0 #bb7125;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes steig{0%{transform:none;animation-timing-function:cubic-bezier(.1,.7,.4,1)}32%,62%{transform:translateY(-46dvh);animation-timing-function:cubic-bezier(.6,0,.9,.5)}to{transform:translateY(40px)}}@keyframes dreh3{0%{transform:rotate(-20deg)}32%{transform:rotate(8deg)}62%{transform:rotate(-8deg)}to{transform:rotate(30deg)}}
+.schwapp{position:fixed;inset:-40px 0 -40px;z-index:19;pointer-events:none;background:#1c4286;-webkit-mask:var(--wm);mask:var(--wm);display:grid;place-items:center;animation:abfluss .5s .5s both cubic-bezier(.6,0,.9,.6)}.schwapp div{animation:an .12s both;color:var(--yel);font:400 clamp(34px,11vw,48px)/1.1 "Lilita One",sans-serif;text-align:center}.schwapp svg{display:block;height:84px;margin:0 auto 12px}
+.schwapp.kurz{animation:abfluss .3s .2s both cubic-bezier(.6,0,.9,.6)}@keyframes abfluss{to{transform:translateY(105%)}}
+@media(prefers-reduced-motion:no-preference){.offen{animation:none}.flut{display:block;animation:abfluss .42s both cubic-bezier(.5,0,.7,.7)}.offen .fig{animation:hopp .45s .06s both}.offen .big{animation:wupp .4s .12s both cubic-bezier(.3,1.7,.6,1)}@keyframes hopp{0%{transform:translateY(8%)}55%{transform:translateY(-9%)}to{transform:none}}@keyframes wupp{from{transform:scale(.6)}}
+#uhr.knapp{animation:puls 1s infinite}@keyframes puls{0%{transform:scale(1.14)}40%{transform:none}}}
+@media(prefers-reduced-motion:reduce){.zahl3,.sprung,.schwapp{display:none}}
+/* Kleine iPhones: Wer es war, hat der Auftritt schon gezeigt. Die Kacheln werden flache Zeilen, der Platz geht an die Schrift. */
+@media(max-height:600px){.tipps.t2.flach{gap:8px}.tipps.t2.flach li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:6px;align-items:center;text-align:left;padding:3px 6px!important;border-width:3px}.tipps.t2.flach .wandel{grid-row:1/3;height:44px!important}.tipps.t2.flach b{align-self:end;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tipps.t2.flach .urteil{align-self:start;justify-content:flex-start;font-size:13px;line-height:1.1}
+.dicht .paarfrage h2{font-size:18px}.dicht .paarfrage p{font-size:15px}.erg .play .bojen{width:92%}.dicht .play .bojen,.play.dicht .bojen{width:84%}.erg .paarfrage:has(.bojen) h2{font-size:18px;margin-bottom:4px}.erg .paarfrage .enden{font-size:13px}}
 </style>
 <script>
 // Hell/Dunkel: ohne eigene Wahl gilt die Einstellung des Handys. Steht im Kopf, damit beim Laden nichts aufblitzt.
@@ -255,12 +301,12 @@ const thema = {
 <body>
 <main id="app"><noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript></main>
 <!-- ?v= hochzählen, wenn sich eine dieser Dateien ändert, sonst mischt das Handy alte und neue -->
-<script src="woerter.js?v=13"></script>
-<script src="fragen.js?v=13"></script>
-<script src="zahlen.js?v=13"></script>
-<script src="figuren.js?v=13"></script>
-<script src="qrcode.js?v=13"></script>
-<script src="netz.js?v=13"></script>
+<script src="woerter.js?v=14"></script>
+<script src="fragen.js?v=14"></script>
+<script src="zahlen.js?v=14"></script>
+<script src="figuren.js?v=14"></script>
+<script src="qrcode.js?v=14"></script>
+<script src="netz.js?v=14"></script>
 <script>
 {
 const app = document.getElementById('app'), KEY = 'imposter-v1';
@@ -273,7 +319,7 @@ const START = {
   screen: 'setup', nextId: 5, modus: 'wort',
   spieler: [1, 2, 3, 4].map(id => ({ id, name: '', punkte: 0, figur: id - 1 })),
   imposter: 1, hilfe: true, zeigeArt: true, zeigeKat: false, minuten: 3, antwortzeit: 0, wahlzeit: 60, auto: true, online: false,
-  kats: ['essen', 'tiere', 'deutsch', 'absurd'], eigene: '', eigeneF: '', bank: [], benutzt: [], r: null,
+  kats: ['essen', 'tiere', 'deutsch', 'absurd', 'party', 'peinlich'], eigene: '', eigeneF: '', bank: [], benutzt: [], r: null,
 };
 let S = structuredClone(START);
 let G = null; // gesetzt, wenn dieses Handy Gast in einer Lobby ist; S ist dann nur die Ansicht vom Host
@@ -337,6 +383,7 @@ const nurZahl = t => /\d|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn/i
 const antwortOk = (t, r = S.r) => !!t.trim() && !(r.skala && nurZahl(t));
 
 /* ---------- Spielablauf ---------- */
+const fest = t => t.replace(/(\d+) bis (\d+)/g, '$1\u00a0bis\u00a0$2'); // „1 bis 10“ bricht nicht um
 function neueRunde(test = false) {
   const alle = pool();
   aufraeumen();
@@ -357,7 +404,7 @@ function neueRunde(test = false) {
     Object.assign(w, { modus: 'frage', skala: { thema: w.wort, eins: w.hilfe, zehn: w.art, echt, falsch }, frage: text(echt), falsch: text(falsch), antworten: {}, entwurf: '', zahl: false });
   } else if (istFrage()) { // Zufall, welche der beiden Fragen die falsche ist, nur bei eigenen steht es fest. w.wort = Frage 1, w.hilfe = Frage 2
     const paar = w.eigen ? [w.wort, w.hilfe] : mischen([w.wort, w.hilfe]), beide = re => paar.every(f => re.test(f));
-    Object.assign(w, { modus: 'frage', frage: paar[0], falsch: paar[1], antworten: {}, entwurf: '', zahl: beide(/^(Mit w|Für w|Gegen w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
+    Object.assign(w, { modus: 'frage', frage: fest(paar[0]), falsch: fest(paar[1]), antworten: {}, entwurf: '', zahl: beide(/^(Mit w|Für w|Gegen w|W)ie viele|^Wie oft|^Auf einer Skala|^Wie alt/) });
   }
   S.r = { ...w, ids, imp: mischen([...ids]).slice(0, anzahl), nr: Date.now(), test: ids.length < MIN, frist: S.lobby && istFrage() && S.antwortzeit ? Date.now() + S.antwortzeit * 1000 : null, fertig: [], stimmen: {}, start: ids[zufall(ids.length)], i: 0, gesehen: false, wahl: [], ende: null, rest: S.minuten * 60000, stufe: 'fuchs', gewertet: false };
   S.screen = 'karte';
@@ -395,7 +442,7 @@ const A = {
     if (blatt === 'ente') { fokus = 'b-figur-' + entwirf; blatt = blattDavor; blattDavor = null; blattNeu = !!blatt; return; }
     fokus = 'b-blatt-' + blatt; blatt = null;
   },
-  modus(m) { if (m !== S.modus) { neuE = ['', '']; aendern = -1; } S.modus = m; },
+  modus(m) { if (m !== S.modus) { neuE = ['', '']; aendern = -1; katTab = 0; } S.modus = m; },
   eigen() { A.blatt('eigen'); fokus = eigenZeilen().length ? 'b-zu-' : 'e0'; },
   edazu() {
     if (!kannDazu()) return;
@@ -414,7 +461,7 @@ const A = {
   alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   // Beide Resets fragen beim ersten Tippen nach und löschen erst beim zweiten.
   null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...(S.lobby ? [] : S.bank)].forEach(p => p.punkte = 0); },
-  reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); localStorage.removeItem('imposter-ente'); localStorage.removeItem('imposter-name'); neuE = ['', '']; aendern = -1; fragenDazu(); neueDazu(); hoch = true; },
+  reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); localStorage.removeItem('imposter-ente'); localStorage.removeItem('imposter-name'); localStorage.removeItem('imposter-kennt'); kennt = {}; neuE = ['', '']; aendern = -1; fragenDazu(); neueDazu(); hoch = true; },
   start() { // Mit weniger als 3 in der Lobby erst warnen, dann als Testrunde starten
     if (zuWenige() && S.screen === 'setup' && frage !== 'start') { neueFrage = 'start'; return; }
     neueRunde(zuWenige() && (S.screen === 'setup' || !!S.r?.test)); hoch = true;
@@ -497,6 +544,32 @@ const nav = t => `<div class="nav"><span>${t}</span><span class="navr">${G ? btn
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
 const dauer = (k, t, liste, mal = 1) => `<label class="row"><span><strong>${t}</strong></span><select id="z-${k}" data-z="${k}" style="width:auto">${liste.map(x => `<option value="${x}" ${x === S[k] ? 'selected' : ''}>${!x ? 'Ohne Limit' : x * mal < 60 ? x * mal + ' Sek.' : (x * mal / 60).toLocaleString('de') + ' Min.'}</option>`).join('')}</select></label>`;
 const KATBILD = { essen: '🍕', tiere: '🐧', orte: '🗼', berufe: '👩‍🚒', alltag: '🧹', sport: '⚽', film: '🎬', maerchen: '🧙', deutsch: '🥨', peinlich: '🙈', buero: '📎', party: '🎉', absurd: '🤪', beziehung: '💛', laender: '🌍', musik: '🎸', koerper: '💪', natur: '🌦️', technik: '📱', fahrzeuge: '🚗', kleidung: '👒', promis: '⭐', kindheit: '🧸', schule: '🎓', feste: '🎄', gegenstand: '💡', urlaub: '🏖️', gefuehle: '😳', superkraft: '🦸', supermarkt: '🛒', spicy: '🌶️', 'f-alltag': '☕', 'f-ich': '🔑', 'f-zahlen': '🔢', 'f-essen': '🍕', 'f-frueher': '🧸', 'f-reisen': '🏖️', 'f-medien': '🎬', 'f-waswaere': '🔮', 'f-peinlich': '🙈', 'f-spicy': '🌶️', 'f-klappe': '💪', 'f-preis': '💰', 'f-suenden': '😈', 'f-worte': '💬', pannen: '🍌', spiele: '🎲', 'z-alltag': '⏰', 'z-leute': '💘', 'z-essen': '🍕', 'z-wild': '🦖' };
+// Kategorien in Gruppen. Was hier fehlt, landet in der letzten normalen Gruppe; Ab 18 hat immer einen eigenen Reiter.
+const GRUPPEN = {
+  wort: [['Party', ['absurd', 'party', 'peinlich', 'pannen', 'superkraft', 'spiele', 'deutsch', 'beziehung', 'gefuehle']], ['Alltag', ['essen', 'supermarkt', 'alltag', 'kleidung', 'buero', 'schule', 'koerper', 'technik', 'fahrzeuge']], ['Welt', ['tiere', 'natur', 'orte', 'laender', 'urlaub', 'berufe', 'sport', 'feste']], ['Stars', ['film', 'musik', 'promis', 'maerchen', 'kindheit', 'gegenstand']]],
+  frage: [['Witzig', ['f-waswaere', 'f-klappe', 'f-preis', 'f-suenden', 'f-worte', 'f-peinlich']], ['Über dich', ['f-ich', 'f-alltag', 'f-essen', 'f-frueher', 'f-reisen', 'f-medien', 'f-zahlen']]],
+};
+// Fertige Mischungen, nie mit Ab 18
+const MIXE = {
+  wort: { party: ['essen', 'tiere', 'deutsch', 'absurd', 'party', 'peinlich', 'pannen', 'spiele'], klassik: ['essen', 'tiere', 'orte', 'berufe', 'alltag', 'sport', 'laender'] },
+  frage: { party: ['f-alltag', 'f-ich', 'f-waswaere', 'f-klappe', 'f-preis', 'f-suenden', 'f-worte'], klassik: ['f-alltag', 'f-ich', 'f-essen', 'f-frueher', 'f-reisen', 'f-medien'] },
+};
+const MIXNAME = { party: ['🎉', 'Party-Mix'], klassik: ['☕', 'Harmlos'], zufall: ['🎲', 'Zufall'] };
+let katTab = 0, gezogen = '';
+const ziehText = () => { // passt immer in eine Zeile
+  const n = gewaehlt().map(k => k.name.split(' & ')[0]); let z = n.length, t;
+  do t = `Gezogen: ${n.slice(0, z).join(', ')}${z < n.length ? ` und ${n.length - z} mehr` : ''}`; while (t.length > 50 && --z);
+  return t;
+};
+const gruppen = () => {
+  const alle = listen(), g = GRUPPEN[S.modus].map(([n, ids]) => [n, ids.map(i => alle.find(k => k.id === i)).filter(Boolean)]), drin = g.flatMap(x => x[1]);
+  g.at(-1)[1].push(...alle.filter(k => !k.ab18 && !drin.includes(k)));
+  return [...g, ['Ab 18', alle.filter(k => k.ab18)]];
+};
+const gewaehlt = () => listen().filter(k => S.kats.includes(k.id));
+const mixVon = () => { const an = gewaehlt().map(k => k.id); return Object.keys(MIXE[S.modus] || {}).find(m => MIXE[S.modus][m].length === an.length && an.every(i => MIXE[S.modus][m].includes(i))); };
+A.mix = m => { const ids = listen().map(k => k.id), neu = MIXE[S.modus][m] || mischen(ohne18()).slice(0, 5); gezogen = MIXE[S.modus][m] ? '' : [...neu].sort().join(); S.kats = [...S.kats.filter(k => !ids.includes(k)), ...neu]; };
+A.ktab = t => { katTab = +t; };
 const katKnopf = k => btn('kat', k.id, `<i aria-hidden="true">${KATBILD[k.id] || '✏️'}</i>${esc(k.name)}${KATBILD[k.id] ? '' : `<small>${k.woerter.length}</small>`}`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const uhrAnteil = () => S.minuten ? Math.min(1, Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / (S.minuten * 60000)).toFixed(4) : 1;
@@ -525,6 +598,8 @@ const karteVon = id => {
 };
 const leiste = n => `<em class="leiste" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i + 1 === n ? 'an' : ''}"></i>`).join('')}</em>`;
 const enden = k => `<p class="enden"><span><b>1</b>${esc(k.eins)}</span><span>${esc(k.zehn)}<b>10</b></span></p>`;
+// Sagt in Worten, was die Zahl heißt
+const naehe = (n, k) => n === 5 || n === 6 ? 'ungefähr in der Mitte' : `${n < 4 || n > 7 ? 'fast' : 'eher'} „${esc(n < 5 ? k.eins : k.zehn)}“`;
 const themaKarte = k => `<div class="thema"><h2>${esc(k.thema)}</h2>${enden(k)}</div>`;
 // Auflösung: zehn Bojen, auf der echten Zahl schwimmt die Ente, auf der falschen sitzt der Fuchs
 const bojen = r => {
@@ -533,10 +608,22 @@ const bojen = r => {
   const gast = (n, bild, t) => `<g transform="translate(${x(n)} 57) scale(.4)">${bild}</g><text class="wer" x="${x(n)}" y="12">${t}</text>`;
   return `<svg class="bojen" viewBox="0 0 340 120" role="img" aria-label="Echte Zahl ${k.echt}, Zahl vom Imposter ${k.falsch}">${gast(k.echt, ente(0), 'Alle')}${gast(k.falsch, figurInhalt(nachId(r.imp[0]), true), 'Imposter')}<path class="see3" d="M0 92${'q8.500-6 17 0t17 0'.repeat(10)}V120H0Z"/>${Array.from({ length: 10 }, (_, i) => boje(i + 1)).join('')}</svg>`;
 };
-const verdeckt = () => S.screen === 'reden' ? '<span class="big">Deine Karte: gedrückt halten</span>' : `${figur(nachId(kartenId()))}<span class="big">Gedrückt halten</span><span>${inLobby() ? 'Pass auf, dass keiner mitliest.' : `Nur ${esc(nameVon(nachId(kartenId())))} darf gucken.`} Loslassen verdeckt die Karte wieder.</span>`;
+// Spiele, die auf diesem Handy schon einmal zu Ende gespielt wurden. Nur beim ersten Mal erklärt sich die Karte.
+let kennt = null;
+try { kennt = JSON.parse(localStorage.getItem('imposter-kennt')); } catch {}
+if (!kennt || typeof kennt !== 'object') kennt = S.benutzt.length ? { wort: 1, frage: 1 } : {};
+const gelernt = () => { if (S.screen !== 'ende' || S.r.stopp || kennt[S.modus]) return; kennt[S.modus] = 1; try { localStorage.setItem('imposter-kennt', JSON.stringify(kennt)); } catch {} };
+const kartenText = () => {
+  const r = S.r, f = r.modus === 'frage', da = inLobby() ? ich().gesehen : r.gesehen;
+  if (inLobby() && ich().fertig) return 'Fertig! Halten zum Nachsehen.';
+  if (da) return r.skala ? 'Jetzt unten ein Beispiel schreiben.' : f ? 'Jetzt unten antworten.' : inLobby() ? 'Gemerkt? Dann tippe unten.' : 'Gemerkt? Dann gib das Handy weiter.';
+  const wer = inLobby() ? 'Pass auf, dass keiner mitliest.' : `Nur ${esc(nameVon(nachId(kartenId())))} darf gucken.`;
+  return wer + (kennt[S.modus] ? '' : `<br>${f ? 'Alle haben dieselbe, nur einer nicht.' : 'Alle sehen dasselbe, nur einer nicht.'}`);
+};
+const verdeckt = () => S.screen === 'reden' ? '<span class="big">Deine Karte: gedrückt halten</span>' : `${figur(nachId(kartenId()))}<span class="big">Gedrückt halten</span><span>${kartenText()}</span>`;
 const offen = () => {
   const p = nachId(kartenId()), k = G ? S.karte : karteVon(p.id);
-  if (S.r.skala && k.z) return `${figur(p)}<span>Deine geheime Zahl</span><span class="big frage zahl">${esc(k.z)}</span>${leiste(+k.z)}`; // sieht für alle gleich aus
+  if (S.r.skala && k.z) return `${figur(p)}<span>Deine geheime Zahl</span><span class="big frage zahl">${esc(k.z)}</span>${leiste(+k.z)}<em class="naehe">${naehe(+k.z, S.r.skala)}</em>`; // sieht für alle gleich aus
   if (k.frage) return `${figur(p)}<span>Deine geheime Frage</span><span class="big frage">${esc(k.frage)}</span>`;
   if (!k.imp) return `${figur(p)}<span>Das geheime Wort</span><span class="big">${esc(k.wort)}</span><span class="small">${esc(k.kat)}</span>`;
   return `${figur(p, true)}<span>Du bist der</span><span class="big red">Imposter</span>${k.art || k.hilfe ? '<span class="pillen">' : ''}${k.art ? `<span class="pill">Gesucht ist<b>${esc(k.art)}</b></span>` : ''}${k.hilfe ? `<span class="pill">Dein Hilfswort<b>${esc(k.hilfe)}</b></span>` : ''}${k.art || k.hilfe ? '</span>' : '<span>Bluff dich durch!</span>'}${k.kat ? `<span class="small">Kategorie: ${esc(k.kat)}</span>` : ''}`;
@@ -547,9 +634,8 @@ const haken = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle c
 const kreuz = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7.500 7.500l9 9M16.500 7.500l-9 9"/></svg>';
 const kachel = (id, art) => { // art: treffer, daneben, entkommen
   const p = nachId(id), fuchsig = art !== 'daneben';
-  return `<li class="${art}"><div class="wandel">${figur(p, fuchsig)}${art === 'treffer' ? figur(p) : ''}</div><b>${esc(nameVon(p))}</b><span class="urteil">${art === 'enttarnt' ? '' : art === 'treffer' ? haken : kreuz}${{ enttarnt: 'War der Imposter', treffer: 'Imposter erwischt', daneben: 'War unschuldig', entkommen: 'Imposter entkommen' }[art]}</span></li>`;
+  return `<li class="${art}"><div class="wandel">${figur(p, fuchsig)}</div><b>${esc(nameVon(p))}</b><span class="urteil">${art === 'enttarnt' ? '' : art === 'treffer' ? haken : kreuz}${{ enttarnt: 'War der Imposter', treffer: 'Imposter erwischt', daneben: 'War unschuldig', entkommen: 'Imposter entkommen' }[art]}</span></li>`;
 };
-const konfetti = () => `<div class="konfetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffdd00', '#bb7125', '#1c4286', '#f9c1ce', '#fff'][i % 5]};animation-delay:${1.5 + (i * 7 % 12) / 10}s"></i>`).join('')}</div>`;
 const nullKnopf = an => btn('null', '', frage === 'null' ? 'Wirklich auf 0?' : 'Punkte auf 0', frage === 'null' ? 'weg' : '', an ? '' : 'disabled');
 const punkteDa = () => S.spieler.some(p => p.punkte);
 const spielerListe = () => `${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Ente gestalten"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkteDa() ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}</div>`).join('')}`;
@@ -558,9 +644,13 @@ const bildWort = '<svg viewBox="0 0 48 40" aria-hidden="true"><g transform="rota
 const bildFrage = '<svg viewBox="-1 0 51 42" aria-hidden="true"><path d="M5 5h23a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H16l-7 6v-6H5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="#00978d"/><path d="M22 12h21a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-2v6l-7-6H22a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="#fff" stroke="#1c4286" stroke-width="2.500"/><path d="M29.500 19q.5-3 3.500-3t3.500 3q0 2-3.500 4M33 27v.2" stroke="#1c4286" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 const bildZahl = '<svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="16" cy="17" r="14" fill="#00978d"/><circle cx="30" cy="22" r="15" fill="#fff" stroke="#1c4286" stroke-width="2.500"/><path d="M30 22a4 4 0 1 0-.1 0a5 5 0 1 0 .2 0" fill="none" stroke="#1c4286" stroke-width="3"/></svg>';
 const modusKnopf = (m, bild) => { const [a, b] = MODI[m].split(' '); return btn('modus', m, `${bild}<span class="vorn2">${a} </span>${b}`, '', `aria-pressed="${S.modus === m}"`); };
-const MODUSTEXT = { wort: 'Einer kennt das Wort nicht', frage: 'Einer bekommt eine andere Frage', skala: 'Einer hat heimlich eine andere Zahl' };
+const MODUSTEXT = { wort: 'Alle kennen das Wort. Nur der Imposter blufft.', frage: 'Alle antworten. Einer hatte eine andere Frage.', skala: 'Beispiele zu einer Zahl. Einer hat eine andere.' };
 const zeile = (id, titel, text, mehr = '') => btn('blatt', id, `<span><b>${titel}</b><small>${esc(text)}</small></span>${mehr}<svg class="pfeil" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>`);
-const katText = () => { const k = alleKats().filter(k => S.kats.includes(k.id) && k.woerter.length), n = pool().length; return n ? `${k.length} gewählt, ${n} ${istSkala() ? 'Themen' : istFrage() ? 'Fragen' : 'Wörter'}` : 'Noch nichts gewählt'; };
+const katText = () => {
+  const an = gewaehlt(), k = an.filter(x => !x.ab18), heiss = an.length > k.length ? 'Ab 18' : '', e = eigenKat(), eigen = S.kats.includes(e.id) && e.woerter.length ? e.name : '', m = mixVon();
+  const t = m ? MIXNAME[m][1] : k.length && k.length === ohne18().length ? 'Alle' : k.length > 2 ? `${k[0].name} und ${k.length - 1} mehr` : k.map(x => x.name).join(', ');
+  return [t, heiss, eigen].filter(Boolean).join(' + ') || 'Noch nichts gewählt';
+};
 const zeitText = s => s < 60 ? s + ' Sek.' : (s / 60).toLocaleString('de') + ' Min.';
 const regelText = () => [`${S.imposter} Imposter`, istFrage() ? (S.antwortzeit ? zeitText(S.antwortzeit) + ' pro Antwort' : '') : S.hilfe ? 'mit Hilfswort' : 'ohne Hilfswort', S.minuten ? `${S.minuten} Min. reden` : 'ohne Uhr'].filter(Boolean).join(', ');
 
@@ -632,11 +722,15 @@ const B = {
     <h3 class="trenn">Zurücksetzen</h3>
     <div class="two">${nullKnopf(punkte)}${S.lobby ? '' : btn('reset', '', frage === 'reset' ? 'Wirklich alles?' : 'Alles löschen', frage === 'reset' ? 'weg' : '')}</div>
     <p class="small" style="margin-top:6px">${S.lobby ? 'Namen bleiben.' : '„Alles“ löscht auch Namen, Regeln und eigene Einträge.'}</p>`]; },
-  kats: () => ['Kategorien', `${istSkala() ? '' : eigenZeile()}
-    ${istSkala() ? `<div class="cats">${SKALEN.map(katKnopf).join('')}</div>` : istFrage() ? `<div class="cats">${FRAGEN.filter(k => !k.ab18).map(katKnopf).join('')}</div>
-    <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Flirten, Sex und Geständnisse. Nur, wenn alle Lust darauf haben.</p><div class="cats">${FRAGEN.filter(k => k.ab18).map(katKnopf).join('')}</div>` : `<h3>Klassisch</h3><div class="cats">${KATEGORIEN.filter(k => !k.witzig && !k.ab18).map(katKnopf).join('')}</div>
-    <h3>Alltag &amp; Spaß</h3><div class="cats">${KATEGORIEN.filter(k => k.witzig).map(katKnopf).join('')}</div>
-    <h3 style="margin-top:18px">Ab 18</h3><p class="small" style="margin-bottom:8px">Rund um Flirten und Sex. Nur, wenn alle Lust darauf haben.</p><div class="cats">${KATEGORIEN.filter(k => k.ab18).map(katKnopf).join('')}</div>`}`, btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle')],
+  kats: () => {
+    const alleKnopf = btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle');
+    if (istSkala()) return ['Kategorien', `<div class="cats">${SKALEN.map(katKnopf).join('')}</div>`, alleKnopf];
+    const g = gruppen(), t = Math.min(katTab, g.length - 1), mix = mixVon(), [, ks] = g[t], reihen = Math.max(...g.map(x => Math.ceil(x[1].length / 2)));
+    return ['Kategorien', `<div class="mixe" role="group" aria-label="Fertige Mischung">${Object.entries(MIXNAME).map(([m, [i, n]]) => btn('mix', m, `<i aria-hidden="true">${i}</i>${n}`, '', `aria-pressed="${m === mix}"`)).join('')}</div>
+    <p class="oder">${gezogen && gezogen === gewaehlt().map(k => k.id).sort().join() ? ziehText() : 'Oder selbst wählen'}</p>
+    <div class="gruppen" role="group" aria-label="Gruppe">${g.map(([n, k], i) => { const an = k.filter(x => S.kats.includes(x.id)).length; return btn('ktab', i, `${n}<small>${an ? `${an} an` : 'aus'}</small>`, an ? 'hat' : '', `aria-pressed="${i === t}"`); }).join('')}</div>
+    <div class="cats" style="--r:${reihen}">${ks.map(katKnopf).join('')}${t === g.length - 1 ? '<p class="small">Flirten, Sex und Geständnisse. Nur, wenn alle Lust darauf haben.</p>' : ''}</div>${eigenZeile()}`, alleKnopf];
+  },
   eigen: () => { const f = istFrage(), feld = (i, t, b) => `<label><b>${t}</b><textarea id="e${i}" data-feld="${i}" rows="${f ? 2 : 1}" maxlength="${f ? 110 : 40}" autocomplete="off" enterkeyhint="${i ? 'done' : 'next'}" placeholder="${b}">${esc(neuE[i])}</textarea></label>`; return [f ? 'Eigene Fragen' : 'Eigene Wörter', `
     <div class="eform">${f ? feld(0, 'Frage für alle', 'Was nervt an Tim?') + feld(1, 'Ähnliche Frage für den Imposter', 'Was ist toll an Tim?') : feld(0, 'Geheimes Wort', 'Tante Erikas Kartoffelsalat') + feld(1, 'Hilfswort für den Imposter, freiwillig', 'Mayo')}
     ${btn('edazu', '', dazuText(), 'go', kannDazu() ? '' : 'disabled')}</div>
@@ -666,7 +760,7 @@ const V = {
     const f = r.modus === 'frage';
     return `<div class="play">${nav(`Karte ${r.i + 1} von ${r.ids.length}`)}<div><p>Handy geht an</p><h1>${esc(nameVon(p))}</h1></div>
     ${r.skala ? themaKarte(r.skala) : ''}<button type="button" class="secret ${f ? 'klein' : ''} ${r.skala ? 'zahlkarte' : ''}" id="secret">${verdeckt()}</button>
-    ${f ? `${frist(S.antwortzeit)}<label><b>${r.skala ? 'Dein Beispiel' : 'Deine Antwort'}</b><input type="text" id="antwort" ${r.zeitum ? 'disabled' : ''} maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="${r.skala ? 'Passend zu deiner Zahl' : r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
+    ${f ? `${frist(S.antwortzeit)}<label><b>${r.skala ? 'Ein Beispiel, das zu deiner Zahl passt' : 'Deine Antwort'}</b><input type="text" id="antwort" ${r.zeitum ? 'disabled' : ''} maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} value="${esc(r.entwurf)}" placeholder="${r.skala ? 'Ohne die Zahl zu verraten' : r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
     ${btn('weiter', '', weiterText(), 'go', darfWeiter() ? '' : 'disabled')}</div>`;
   },
   reden() {
@@ -675,12 +769,12 @@ const V = {
     <ul class="antw" data-teil="antw">${r.ids.map(id => `<li>${figur(nachId(id))}<span><small>${esc(nameVon(nachId(id)))}</small><b>${esc(r.antworten[id] ?? 'Keine Antwort')}</b></span></li>`).join('')}</ul>
     <p class="nachfrage">Wer passt nicht? <b>${esc(nameVon(nachId(r.start)))}</b> fragt zuerst.</p>
     ${S.minuten ? `<div class="zeitzeile">${G ? '' : btn('pause', '', r.ende ? 'Pause' : 'Weiter', '', r.ende || r.rest ? '' : 'disabled')}<div class="big" id="uhr" role="timer">${uhr()}</div>${G ? '' : btn('minute', '', '+ 1 Min.')}</div>` : ''}
-    ${G ? warteHost('Gleich startet der Host die Abstimmung.') : unten(btn('abstimmen', '', 'Abstimmen', 'go'))}${emojis()}</div>`;
+    ${G ? warteHost(`${hostName()} startet gleich die Abstimmung.`) : unten(btn('abstimmen', '', 'Abstimmen', 'go'))}${emojis()}</div>`;
     return `<div class="play">${nav('Diskussion')}<div class="mid"><div><p>Es beginnt</p><h1>${esc(nameVon(nachId(r.start)))}</h1></div>
     <div class="ring ${inLobby() ? 'eng' : ''}" id="ring" style="--p:${uhrAnteil()}"><div class="teich">${figur(nachId(r.start))}<i></i>${S.minuten ? `<div class="big" id="uhr" role="timer">${uhr()}</div>` : ''}</div></div>
     ${S.minuten ? `${G ? '' : `<div class="two">${btn('pause', '', r.ende ? 'Pause' : 'Weiter', '', r.ende || r.rest ? '' : 'disabled')}${btn('minute', '', '+ 1 Minute')}</div>`}` : ''}
     <p class="hinweis">Reihum sagt jeder ein passendes Wort. Nicht zu eindeutig, sonst weiß der Imposter Bescheid!</p></div>${inLobby() && r.ids.includes(ichId()) ? `<button type="button" class="secret streifen" id="secret">${verdeckt()}</button>` : ''}
-    ${G ? warteHost('Gleich startet der Host die Abstimmung.') : unten(btn('abstimmen', '', 'Abstimmen', 'go'))}${emojis()}</div>`;
+    ${G ? warteHost(`${hostName()} startet gleich die Abstimmung.`) : unten(btn('abstimmen', '', 'Abstimmen', 'go'))}${emojis()}</div>`;
   },
   wahl() {
     const r = S.r, m = r.imp.length;
@@ -692,13 +786,13 @@ const V = {
     const r = S.r, er = r.imp.filter(i => r.wahl.includes(i));
     const rang = [...S.spieler].sort((a, b) => b.punkte - a.punkte);
     const e = r.stopp ? 'stopp' : ergebnis(r), weg = r.stopp ? [] : r.imp.filter(i => !r.wahl.includes(i));
-    return `<div class="play ${inLobby() && r.modus === 'frage' ? 'dicht' : ''}">${frischJetzt && e === 'richtig' ? konfetti() : ''}<div class="mid"><h1 class="urteilgross">${r.stopp ? '' : e === 'falsch' ? kreuz : haken}${{ stopp: r.leer ? 'Imposter ist weg' : 'Runde beendet', richtig: 'Erwischt!', halb: 'Halb erwischt!', falsch: 'Reingelegt!' }[e]}</h1>
+    return `<div class="play ${inLobby() && r.modus === 'frage' ? 'dicht' : ''}"><div class="mid"><h1 class="urteilgross">${r.stopp ? '' : e === 'falsch' ? kreuz : haken}${{ stopp: r.leer ? 'Imposter ist weg' : 'Runde beendet', richtig: 'Erwischt!', halb: 'Halb erwischt!', falsch: 'Reingelegt!' }[e]}</h1>
     <ul class="tipps t${Math.min(3, r.stopp ? r.imp.length : r.wahl.length + weg.length)} ${r.stufe === 'fuchs' ? '' : 'flach'}">${r.stopp ? r.imp.map(i => kachel(i, 'enttarnt')).join('') : ''}${r.wahl.map(i => kachel(i, r.imp.includes(i) ? 'treffer' : 'daneben')).join('')}${weg.map(i => kachel(i, 'entkommen')).join('')}</ul></div><div class="mid spaet">
     ${r.stufe === 'fuchs' ? `<p><b>Letzte Chance für ${liste(er)}:</b> Wie lautet das geheime Wort? Laut raten, dann aufdecken.</p>`
-      : r.skala ? `<div class="card paarfrage"><h2>${esc(r.skala.thema)}</h2>${bojen(r)}${enden(r.skala)}${r.imp.map(i => `<p class="seins">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i] ?? 'Keine Antwort')}</b></p>`).join('')}</div>`
-      : r.modus === 'frage' ? `<div class="card paarfrage"><p>Die echte Frage</p><h2>${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot">${esc(r.falsch)}</h2>${r.imp.map(i => `<p class="seins">${esc(nameVon(nachId(i)))}: <b>${esc(r.antworten[i] ?? 'Keine Antwort')}</b></p>`).join('')}</div>` : `<div class="card loesung"><p>Das geheime Wort war</p><p class="big">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}${r.erraten === undefined ? '' : `<p class="raten ${r.erraten ? 'ja' : 'nein'}">${r.erraten ? haken : kreuz}${r.erraten ? 'Wort erraten: + 1 für den Imposter' : 'Wort nicht erraten'}</p>`}</div>`}
-${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card stand2"><div class="kopfzeile">${inLobby() && !r.stopp ? `<div class="wechsel" role="group" aria-label="Ansicht">${btn('zettel', 0, 'Punkte', '', `aria-pressed="${!zettelAn}"`)}${btn('zettel', 1, 'Stimmen', '', `aria-pressed="${zettelAn}"`)}</div>` : '<h2>Punkte</h2>'}${inLobby() ? '' : nullKnopf(punkteDa())}</div>${r.stopp || r.test ? `<p class="small">${r.test ? 'Testrunde, sie zählt nicht.' : 'Diese Runde zählt nicht.'}</p>` : ''}${inLobby() && !r.stopp && zettelAn ? stimmzettel() : `<ol class="schar">${rang.map(p => `<li class="${p.punkte && p.punkte === rang[0].punkte ? 'vorn' : ''}">${figur(p)}${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b><span>${esc(nameVon(p))}</span></li>`).join('')}</ol>`}</div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p>${G ? warteHost('Der Host trägt es ein.') : `<div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
-    ${G ? netzInfo() + '<div class="gastfuss">' + (r.stufe === 'fuchs' ? warteHost('Der Host deckt das Wort auf.') : r.gewertet ? warteHost('Gleich geht es weiter.') : '') + btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Lobby verlassen', 'ghost') + '</div>' : r.stufe === 'fuchs' ? unten(btn('wort', '', 'Wort aufdecken', 'go')) : r.gewertet ? unten(`<div class="naechste">${btn('setup', '', 'Menü')}${btn('start', '', 'Nächste Runde', 'go')}</div>`) : ''}${emojis()}</div>`;
+      : r.skala ? `<div class="card paarfrage"><h2>${esc(r.skala.thema)}</h2>${bojen(r)}${enden(r.skala)}${r.imp.map(i => `<p class="seins">${schrieb(r, i)} <b>${esc(r.antworten[i] ?? '')}</b></p>`).join('')}</div>`
+      : r.modus === 'frage' ? `<div class="card paarfrage"><p>Die echte Frage</p><h2>${esc(r.frage)}</h2><p>Die Frage vom Imposter</p><h2 class="rot">${esc(r.falsch)}</h2>${r.imp.map(i => `<p class="seins">${schrieb(r, i)} <b>${esc(r.antworten[i] ?? '')}</b></p>`).join('')}</div>` : `<div class="card loesung"><p>Das geheime Wort war</p><p class="big">${esc(r.wort)}</p>${r.hilfe ? `<p class="small">Hilfswort: ${esc(r.hilfe)}</p>` : ''}${r.erraten === undefined ? '' : `<p class="raten ${r.erraten ? 'ja' : 'nein'}">${r.erraten ? haken : kreuz}${r.erraten ? 'Wort erraten: + 1 für den Imposter' : 'Wort nicht erraten'}</p>`}</div>`}
+${r.stufe === 'fuchs' ? '' : r.gewertet ? `<div class="card stand2"><div class="kopfzeile">${inLobby() && !r.stopp ? `<div class="wechsel" role="group" aria-label="Ansicht">${btn('zettel', 0, 'Punkte', '', `aria-pressed="${!zettelAn}"`)}${btn('zettel', 1, 'Stimmen', '', `aria-pressed="${zettelAn}"`)}</div>` : '<h2>Punkte</h2>'}${inLobby() ? '' : nullKnopf(punkteDa())}</div>${r.stopp || r.test ? `<p class="small">${r.test ? 'Testrunde, sie zählt nicht.' : 'Diese Runde zählt nicht.'}</p>` : ''}${inLobby() && !r.stopp && zettelAn ? stimmzettel() : `<ol class="schar">${rang.map(p => `<li class="${p.punkte && p.punkte === rang[0].punkte ? 'vorn' : ''}">${figur(p)}${r.plus?.[p.id] ? `<em>+ ${r.plus[p.id]}</em>` : ''}<b>${p.punkte}</b><span>${esc(nameVon(p))}</span></li>`).join('')}</ol>`}</div>` : `<p><b>Hat ${liste(er)} richtig geraten?</b></p>${G ? warteHost(`${hostName()} trägt es ein.`) : `<div class="two">${btn('geraten', 1, 'Ja, + 1 Punkt')}${btn('geraten', 0, 'Nein')}</div>`}`}</div>
+    ${G ? netzInfo() + '<div class="gastfuss">' + (r.stufe === 'fuchs' ? warteHost(`${hostName()} deckt das Wort auf.`) : r.gewertet ? warteHost(`Warte auf ${hostName()}.`) : '') + btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Verlassen', 'ghost') + '</div>' : r.stufe === 'fuchs' ? unten(btn('wort', '', 'Wort aufdecken', 'go')) : r.gewertet ? unten(`<div class="naechste">${btn('setup', '', 'Menü')}${btn('start', '', 'Nächste Runde', 'go')}</div>`) : ''}${emojis()}</div>`;
   },
 };
 const zuWenige = () => !!S.lobby && S.spieler.filter(istDa).length < MIN;
@@ -713,16 +807,16 @@ let frisch = false, frischJetzt = false; // Enthüllung nur einmal abspielen, ni
 let fokus = null, hoch = false, frage = null, neueFrage = null;
 function zeigen() {
   const akt = document.activeElement, f = fokus || akt?.id, pos = !fokus && akt?.type === 'text' ? [akt.selectionStart, akt.selectionEnd] : null; fokus = null;
-  document.body.className = S.screen === 'ende' && !S.r.stopp ? `erg ${ergebnis(S.r)} ${frisch ? 'frisch' : ''}` : ''; frischJetzt = frisch; frisch = false; if (frischJetzt) zettelAn = false;
+  document.body.className = S.screen === 'ende' && !S.r.stopp ? `erg ${ergebnis(S.r)} ` : ''; frischJetzt = frisch; frisch = false; if (frischJetzt) zettelAn = false;
   if (blatt && blattVon !== S.screen) blatt = null;
   const oben = !blattNeu && document.getElementById('blatt')?.scrollTop || 0;
   app.style.setProperty('--takt', -(Date.now() % 6000) + 'ms'); // Enten schaukeln beim Neuzeichnen nahtlos weiter
   const lo = document.querySelector('.eliste')?.scrollTop || 0;
   app.innerHTML = ganz(); if (lo) { const l = document.querySelector('.eliste'); if (l) l.scrollTop = lo; } seite = schluessel(); blattNeu = false;
   const bl = document.getElementById('blatt'); if (bl) { bl.scrollTop = oben; for (const x of app.children) x.inert = !x.contains(bl); }
-  thema.leiste(); if (frischJetzt) setTimeout(() => thema.leiste(), 2000); frischJetzt = false;
+  momente(); frischJetzt = false;
   if (f) { const x = document.getElementById(f); x?.focus({ preventScroll: hoch }); if (pos && x?.type === 'text') x.setSelectionRange(...pos); } // Schreibmarke bleibt, wo sie war
-  messen(); if (hoch) { app.scrollTop = 0; hoch = false; }
+  gelernt(); messen(); if (hoch) { app.scrollTop = 0; hoch = false; }
   save();
 }
 
@@ -730,12 +824,105 @@ function zeigen() {
 function messen() { document.body.classList.remove('lang'); document.body.classList.toggle('lang', app.scrollHeight > app.clientHeight + 1); }
 addEventListener('resize', messen);
 
+/* ---------- Große Momente ----------
+   Alles hier ist nur Bild: Der Spielstand steht schon fest, ein Tipp überspringt die Enthüllung. */
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dazu = (klasse, html, ms) => { const d = document.createElement('div'); d.className = klasse; d.setAttribute('aria-hidden', 'true'); d.innerHTML = html; document.body.append(d); if (ms) setTimeout(() => d.remove(), ms); return d; };
+let auftritt = null, rundeGezeigt = S.r?.nr, punkteGezeigt = S.screen === 'ende' && S.r?.gewertet ? S.r.nr : null, letzte = 0, wellen = 0, sperre = 0, taub = 0, sperrUhr = 0, fuerGaeste = 0;
+// Nach dem Auflösen sind die Knöpfe zum Weitergehen kurz gesperrt: Kein schneller Tipp überspringt die Enttarnung, und der Host nimmt sie den Gästen nicht weg
+const WEITER = ['start', 'setup', 'wort'];
+const sperren = bis => { sperre = bis; sperrenZeigen(); };
+const dauer3 = r => r.modus === 'frage' ? 5600 : r.imp.some(i => !r.wahl.includes(i)) ? 3200 : 3000; // so lange läuft die Enttarnung
+function sperrenZeigen() {
+  clearTimeout(sperrUhr); const rest = S.screen === 'ende' ? sperre - Date.now() : 0;
+  for (const a of WEITER) for (const b of app.querySelectorAll(`.unten [data-a="${a}"]`)) b.disabled = rest > 0;
+  if (rest > 0) sperrUhr = setTimeout(sperrenZeigen, rest + 20);
+}
+const AUFTAUCHEN = 1700; // ab hier sieht man, wer es war
+function momente() { // Fällt eine Bewegung aus, steht das Ergebnis trotzdem da
+  try { bewegen(); } catch { auftritt = null; document.querySelectorAll('.auftritt').forEach(d => d.remove()); thema.leiste(); sperre = Math.min(sperre, Math.max(fuerGaeste, Date.now() + 800)); }
+  if (S.screen !== 'ende') sperre = 0;
+  sperrenZeigen();
+}
+function bewegen() { // nach jedem Zeichnen
+  const r = S.r;
+  if (!['setup', 'warten'].includes(S.screen)) document.querySelectorAll('.sprung').forEach(x => x.remove());
+  if (S.screen !== 'ende') auftritt?.ende();
+  if (S.screen === 'karte' && r.nr !== rundeGezeigt) { rundeGezeigt = r.nr; if (!ruhig()) schwapp(r); }
+  const neu = S.screen === 'ende' && r.gewertet && punkteGezeigt !== r.nr; if (neu) punkteGezeigt = r.nr;
+  const los = neu && !r.stopp && r.plus && !ruhig() ? punkteSteigen(r) : null;
+  if (frischJetzt && !r.stopp) { fuerGaeste = Date.now() + (S.lobby && !G ? r.modus === 'frage' ? 4200 : 3500 : 0); sperren(Math.max(fuerGaeste, Date.now() + (ruhig() ? 800 : dauer3(r) + 400))); }
+  if (frischJetzt && !r.stopp && !ruhig()) enttarnen(r, los); else { if (!auftritt) thema.leiste(); los?.(); }
+  werKommt();
+}
+// Was der Imposter geschrieben hat, groß nach dem Auftauchen
+const schrieb = (r, i) => `${esc(nameVon(nachId(i)))} ${r.skala ? `hatte die ${r.skala.falsch}${r.antworten[i] ? ' und schrieb:' : ', schrieb aber nichts.'}` : r.antworten[i] ? 'schrieb:' : 'schrieb nichts.'}`;
+const zitat = r => r.modus !== 'frage' ? '' : `<div class="zitat z${Math.min(3, r.imp.length)}">${r.skala ? '' : `<small>Die falsche Frage: ${esc(r.falsch)}</small>`}${r.imp.slice(0, 3).map(i => `<p><span>${schrieb(r, i)}</span>${r.antworten[i] ? `<b class="${r.antworten[i].length > 34 ? 'lang1' : ''}">${esc(r.antworten[i])}</b>` : ''}</p>`).join('')}</div>`;
+function enttarnen(r, danach) {
+  auftritt?.ende();
+  const e = ergebnis(r), weg = r.imp.filter(i => !r.wahl.includes(i)), n = Math.min(4, r.wahl.length), namen = ids => ids.map(i => esc(nameVon(nachId(i)))).join(ids.length > 2 ? ', ' : ' und ');
+  const fuechse = r.wahl.filter(i => r.imp.includes(i)), kreis = (k, zahl, f) => `<div class="blasen ${k}">${Array.from({ length: zahl }, (_, i) => `<i style="${f(i)}"></i>`).join('')}</div>`;
+  // Fester Zufall ohne Bezug zum Ergebnis, damit vorher nichts auffällt
+  const html = `<div class="licht"></div><div class="wasser"></div>
+    <div class="titel"><p class="${namen(r.wahl).length > 22 ? 'lang1' : ''}">${!r.wahl.length ? 'Wer war es?' : r.wahl.length > 3 ? 'Habt ihr die Richtigen?' : `${r.wahl.length > 1 ? 'Waren es' : 'War es'} ${namen(r.wahl)}?`}</p><h2 class="${e === 'halb' ? 'breit' : ''}">${{ richtig: 'Erwischt!', halb: 'Halb erwischt!', falsch: 'Reingelegt!' }[e]}</h2></div>
+    <p class="wer3" style="--spaet:${weg.length ? 2.35 : 1.95}s">${weg.length > 3 ? `${weg.length} Imposter sind entkommen` : fuechse.length > 3 && !weg.length ? 'Alle Imposter gefunden' : weg.length ? `Es ${r.imp.length > 1 ? e === 'halb' ? weg.length > 1 ? 'fehlen noch' : 'fehlt noch' : 'waren' : 'war'} ${namen(weg)}` : `${namen(fuechse)} ${fuechse.length > 1 ? 'waren die Imposter' : 'war der Imposter'}`}</p>
+    <div class="gruppe alle ${weg.length ? 'weicht' : ''}">${r.wahl.slice(0, 4).map(i => `<span><span class="fig alt">${figur(nachId(i))}</span><span class="fig neu4">${figur(nachId(i), r.imp.includes(i))}</span></span>`).join('')}</div>
+    ${weg.length ? `<div class="gruppe flucht m${Math.min(3, weg.length)}">${weg.slice(0, 3).map(i => `<span>${figur(nachId(i), true)}</span>`).join('')}</div>` : ''}
+    ${kreis('', 14, i => `--x:${50 + ((i * 37) % 44 - 22) * (n > 1 ? 1.8 : 1)}%;--d:${10 + i * 7 % 18}px;--v:${1.1 + i * .035}s`)}${kreis('spritzer', 14, i => `--x:50%;--d:${8 + i * 5 % 10}px;--r:${(i - 6.5) * 7}vw;--h:${9 + i * 7 % 13}dvh`)}
+    <div class="wasser v"></div>${zitat(r)}<p class="weiter">Tippen zum Überspringen</p>`;
+  const d = dazu(`auftritt ${e} n${n}`, html), uhren = [];
+  auftritt = { ende() { if (auftritt !== this) return; auftritt = null; uhren.forEach(clearTimeout); d.classList.add('vorbei'); setTimeout(() => d.remove(), 260); thema.leiste(); danach?.(); } };
+  const ich = auftritt, start = Date.now(); d.addEventListener('click', () => { if (Date.now() - start < AUFTAUCHEN || auftritt !== ich) return; taub = Date.now() + 500; sperren(Math.max(fuerGaeste, Date.now() + 1000)); ich.ende(); });
+  uhren.push(setTimeout(() => { document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).backgroundColor; navigator.vibrate?.(40); }, AUFTAUCHEN), setTimeout(() => ich.ende(), dauer3(r)));
+  if (e === 'richtig') dazu('regen', Array.from({ length: 44 }, (_, i) => `<i style="--x:${zufall(100) - 50}vw;--y:${-20 - zufall(48)}dvh;animation-delay:${1.68 + zufall(25) / 100}s;background:${['#ffdd00', '#bb7125', '#3fb8ab', '#f9c1ce', '#fff'][i % 5]}"></i>`).join(''), 4500);
+}
+function punkteSteigen(r) { // erst die alten Punkte, dann zählen sie hoch, dann überholen sich die Enten
+  const ol = app.querySelector('.stand2 .schar'), li = [...ol?.children || []]; if (!li.length) return null;
+  const rang = [...S.spieler].sort((a, b) => b.punkte - a.punkte), alt = rang.map((p, i) => ({ i, v: p.punkte - (r.plus[p.id] || 0) })), ort = li.map(x => [x.offsetLeft, x.offsetTop]), max = Math.max(...alt.map(a => a.v));
+  if (li.length !== rang.length) return null;
+  const weg = []; [...alt].sort((a, b) => b.v - a.v).forEach((a, platz) => weg[a.i] = `translate(${ort[platz][0] - ort[a.i][0]}px,${ort[platz][1] - ort[a.i][1]}px)`);
+  const vorn = li.map(x => x.classList.contains('vorn'));
+  li.forEach((x, i) => { x.style.transform = weg[i]; x.querySelector('b').textContent = alt[i].v; x.classList.toggle('vorn', alt[i].v > 0 && alt[i].v === max); const e = x.querySelector('em'); if (e) e.style.opacity = 0; });
+  return () => setTimeout(() => {
+    li.forEach((x, i) => {
+      const e = x.querySelector('em'); if (!e) return;
+      e.style.opacity = ''; e.animate([{ transform: 'translateY(26px) scale(0)' }, { transform: 'scale(1.5)', offset: .6 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      x.querySelector('.fig').animate([{ transform: 'none' }, { transform: 'translateY(-12px) scale(.95,1.07)', offset: .45 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      const b = x.querySelector('b'); b.textContent = rang[i].punkte; b.animate([{ transform: 'scale(1.6)' }, { transform: 'none' }], { duration: 420 });
+    });
+    setTimeout(() => li.forEach((x, i) => { x.style.transform = ''; x.classList.toggle('vorn', vorn[i]); if (weg[i] !== 'translate(0px,0px)') x.animate([{ transform: weg[i] }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.3,.5,1)' }); }), 650);
+  }, 350);
+}
+function letzteSekunden(n) { // kurz vor Schluss groß über allem, außer jemand liest gerade seine Karte
+  document.getElementById('uhr').classList.toggle('knapp', n <= 10);
+  if (n === letzte) return; letzte = n;
+  if (n > 5 || n < 0 || haelt || blatt || ruhig()) return;
+  document.querySelector('.zahl3')?.remove(); dazu(n ? 'zahl3' : 'zahl3 wort3', n || 'Zeit!', n ? 900 : 1500);
+}
+let daGewesen = null; const neulinge = new Map(); // wer neu ist, wird erst begrüßt, wenn sein Name steht
+function werKommt() { // neue Enten springen in der Lobby einmal aus dem Wasser
+  if (!inLobby() || !['setup', 'warten'].includes(S.screen)) { neulinge.clear(); if (!inLobby() || S.screen === 'laden') daGewesen = null; else if (daGewesen) S.spieler.forEach(p => daGewesen.add(p.id)); return; }
+  const da = S.spieler.filter(p => !p.weg), jetzt = Date.now();
+  for (const p of da) if (daGewesen ? !daGewesen.has(p.id) : G && p.id === G.id) neulinge.set(p.id, { seit: jetzt, name: p.name, ruhe: jetzt });
+  daGewesen = new Set(da.map(p => p.id));
+  const dran = [];
+  for (const [id, n] of neulinge) {
+    const p = da.find(x => x.id === id); if (!p) { neulinge.delete(id); continue; }
+    if (p.name !== n.name) { n.name = p.name; n.ruhe = jetzt; }
+    if (id === ichId() || p.name && jetzt - n.ruhe > 1200 || jetzt - n.seit > 10000) { neulinge.delete(id); dran.push(p); }
+  }
+  if (ruhig()) return;
+  dran.slice(0, 4).forEach((p, i) => setTimeout(() => { if (['setup', 'warten'].includes(S.screen)) dazu('sprung', `<b>${p.id === ichId() ? 'Du bist dabei!' : esc(nameVon(p)) + ' ist da!'}</b>${figur(p)}`, 1700).style.left = `calc(${[50, 28, 72, 40][(p.id + i) % 4]}% - 55px)`; }, i * 350));
+}
+setInterval(werKommt, 500);
+function schwapp(r) { const kurz = wellen++ > 0; dazu(kurz ? 'schwapp kurz' : 'schwapp', `<div>${r.skala ? bildZahl : r.modus === 'frage' ? bildFrage : bildWort}${MODI[S.modus] || ''}</div>`, kurz ? 600 : 1200); }
+
 /* ---------- Eingaben ---------- */
 document.addEventListener('touchstart', () => {}, { passive: true }); // iPhone zeigt sonst keinen gedrückten Knopf
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (b?.classList.contains('grund') && e.target !== b) return; // Tippen ins Blatt schließt es nicht
-  if (b && !b.disabled) { A[b.dataset.a](b.dataset.v); frage = neueFrage; neueFrage = null; zeigen(); }
+  if (b && !b.disabled && Date.now() >= taub) { A[b.dataset.a](b.dataset.v); frage = neueFrage; neueFrage = null; zeigen(); }
 });
 app.addEventListener('input', e => {
   const t = e.target;
@@ -781,7 +968,7 @@ app.addEventListener('keydown', e => {
 let haelt = false;
 const auf = () => {
   if (haelt) return; haelt = true;
-  const karte = document.getElementById('secret'); karte.innerHTML = offen(); karte.classList.add('offen');
+  const karte = document.getElementById('secret'); karte.innerHTML = offen() + '<i class="flut"></i>'; karte.classList.add('offen');
   if (inLobby()) ich().gesehen = true;
   else { S.r.gesehen = true; if (S.r.modus === 'frage' && S.antwortzeit && !S.r.zeitum) S.r.frist ??= Date.now() + S.antwortzeit * 1000; } // Zeit läuft ab dem ersten Blick
   save();
@@ -805,6 +992,7 @@ thema.handy.addEventListener('change', () => { // Handy schaltet um, während da
 });
 setInterval(() => {
   const u = document.getElementById('uhr'); if (!u || !S.r.ende) return;
+  letzteSekunden(Math.ceil((S.r.ende - Date.now()) / 1000));
   if (S.r.ende <= Date.now()) { S.r.ende = null; S.r.rest = 0; navigator.vibrate?.([200, 100, 200]); const b = document.getElementById('b-pause-'); if (b) b.disabled = true; }
   u.textContent = S.r.rest === 0 && !S.r.ende ? 'Zeit!' : uhr(); document.getElementById('ring')?.style.setProperty('--p', uhrAnteil());
 }, 250);
@@ -1123,6 +1311,7 @@ function abgeben() { G ? melden(true) : annehmen(S.lobby.ich, ich()); }
 const zahlImp = () => S.r.m ?? S.r.imp.length;
 
 /* Ansichten der Lobby */
+const hostName = () => { const p = nachId(S.host); return p ? esc(nameVon(p)) : 'Der Host'; };
 const warteHost = t => `<p class="small" style="text-align:center;color:inherit">${t}</p>`;
 function netzInfo() {
   const jetzt = Date.now(); let t = '';
@@ -1149,16 +1338,23 @@ const lobbyLeute = () => { const p = nachId(S.lobby.ich); return `<h3>Du</h3><di
 // Tippen auf die Enten blendet die Namen ein, damit man sieht, wer noch fehlt
 let namenAn = false, codeText = '';
 A.wer = () => { namenAn = !namenAn; };
-const fortschritt = (n = S.r.ids.length) => `<div data-teil="fertig"><p style="text-align:center">${fertige().length} von ${n} fertig${namenAn ? '' : ', antippen für Namen'}</p>${btn('wer', '', S.r.ids.map(i => { const p = nachId(i), ok = fertige().includes(i); return `<span class="${ok ? 'ok' : ''}">${figur(p)}${ok ? haken : ''}${namenAn ? `<small>${esc(nameVon(p))}</small>` : ''}</span>`; }).join(''), `stand ${namenAn ? 'namen' : ''}`, `aria-pressed="${namenAn}" aria-label="${namenAn ? 'Namen ausblenden' : 'Namen anzeigen, wer fehlt'}"`)}</div>`;
+// Erst zählt, was ich selbst tun muss. Bin ich fertig, steht hier, auf wen alle warten.
+const fertigText = n => {
+  const f = fehlende(), tipp = namenAn ? '' : ', antippen für Namen';
+  if (!f.length) return G ? `Alle fertig. ${S.screen === 'karte' ? 'Gleich geht es weiter.' : 'Gleich kommt die Auflösung.'}` : 'Alle fertig';
+  return f.length < 3 && (!G || !f.includes(ichId())) ? `${liste(f)} ${f.length > 1 ? 'fehlen' : 'fehlt'} noch` : `${fertige().length} von ${n} fertig${tipp}`;
+};
+const fortschritt = (n = S.r.ids.length) => `<div data-teil="fertig"><p style="text-align:center">${fertigText(n)}</p>${btn('wer', '', S.r.ids.map(i => { const p = nachId(i), ok = fertige().includes(i); return `<span class="${ok ? 'ok' : ''}">${figur(p)}${ok ? haken : ''}${namenAn ? `<small>${esc(nameVon(p))}</small>` : ''}</span>`; }).join(''), `stand ${namenAn ? 'namen' : ''}`, `aria-pressed="${namenAn}" aria-label="${namenAn ? 'Namen ausblenden' : 'Namen anzeigen, wer fehlt'}"`)}</div>`;
 const fertige = () => !G && S.screen === 'wahl' ? Object.keys(S.r.stimmen).map(Number) : S.r.fertig;
 const fehlende = () => S.r.ids.filter(i => istDa(nachId(i)) && !fertige().includes(i));
 const offene = () => fehlende().length;
-const hostKnopf = (a, t, aus) => G ? '' : `<div data-teil="host">${offene() ? `<p class="small" style="text-align:center;margin-bottom:6px;color:inherit">${offene() === 1 ? `${esc(nameVon(nachId(fehlende()[0])))} fehlt` : offene() === 2 ? `${liste(fehlende())} fehlen` : offene() + ' fehlen'} noch.</p>` : ''}${btn(a, '', offene() ? t + ', ohne zu warten' : t, offene() ? '' : 'go', aus ? 'disabled' : '')}</div>`;
+const hostKnopf = (a, t, aus) => G ? '' : `<div data-teil="host">${btn(a, '', offene() ? 'Nicht länger warten' : t, offene() ? '' : 'go', aus ? 'disabled' : '')}</div>`;
 let zettelAn = false; // Auflösung: Punkte oder wer wen gewählt hat
 A.zettel = an => { zettelAn = !!+an; };
 const stimmzettel = () => `${S.r.los ? '<p class="small">Gleichstand, das Los hat entschieden.</p>' : ''}<ul class="schar wahlzettel">${S.r.ids.map(i => { const w = S.r.stimmen[i] || []; return `<li>${figur(nachId(i))}<span>${esc(nameVon(nachId(i)))}</span>${w.length ? w.map(x => `<small class="${S.r.imp.includes(x) ? 'gut' : 'boese'}">→ ${esc(nameVon(nachId(x)))}</small>`).join('') : '<small>keine Stimme</small>'}</li>`; }).join('')}</ul>`;
-const ichKarte = p => `<div class="card"><h2 style="margin-bottom:8px">Wie heißt du?</h2><div class="pl"><span data-teil="figur">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Deine Ente gestalten"')}</span><input type="text" id="lname" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(G.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div><p class="small" style="margin-top:8px">Tippe auf deine Ente, um Farbe und Kopfschmuck zu ändern.</p></div>`;
+const ichKarte = p => `<div class="card"><h2 style="margin-bottom:8px">Wie heißt du?</h2><div class="pl"><span data-teil="figur">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Deine Ente gestalten"')}</span><input type="text" id="lname" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(G.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div><p class="small entenhinweis" style="margin-top:8px">Tippe auf deine Ente, um Farbe und Kopfschmuck zu ändern.</p></div>`;
 const zuschauen = t => `<div class="play">${nav(t)}<div class="mid"><div><h1>Die Runde läuft schon</h1><p style="margin-top:8px">In der nächsten bist du dabei.</p></div>${G ? ichKarte(nachId(G.id)) : ''}</div></div>`;
+const wartetAuf = () => { const n = S.spieler.filter(istDa).length; return n < MIN ? `Ihr seid erst ${n}. Ab ${MIN} geht es los.` : `${hostName()} startet gleich „${MODI[S.modus]}“.<small>${MODUSTEXT[S.modus]}</small>`; };
 const LV = {
   laden() {
     const lange = Date.now() - seit > 12000 && funk?.verbunden && !zuletzt;
@@ -1166,7 +1362,7 @@ const LV = {
   },
   warten() {
     const p = nachId(G.id);
-    return `<div class="play">${nav(`Lobby ${esc(G.code)}`)}<div><h1>Du bist drin!</h1><p>Der Host startet gleich „${MODI[S.modus]}“.</p></div>
+    return `<div class="play">${nav(`Lobby ${esc(G.code)}`)}<div><h1>Du bist drin!</h1><p data-teil="wann">${wartetAuf()}</p></div>
     ${ichKarte(p)}
     <div class="see2" data-teil="leute"><h2>${S.spieler.length} sind dabei</h2><ul class="schar lob">${S.spieler.filter(p => !p.weg).map(p => `<li class="${istDa(p) ? '' : 'fort'}">${figur(p)}<span>${esc(nameVon(p))}</span><small>${!istDa(p) ? 'nicht da' : p.id === S.host ? 'Host' : p.id === G.id ? 'Du' : p.punkte ? p.punkte + ' P.' : ''}</small></li>`).join('')}</ul></div>${emojis()}</div>`;
   },
@@ -1176,7 +1372,7 @@ const LV = {
     const m = ich();
     return `<div class="play">${nav(r.skala ? 'Deine Zahl' : f ? 'Deine Frage' : 'Deine Karte')}${fristZeile()}${r.skala ? themaKarte(r.skala) : ''}
     <button type="button" class="secret ${f ? 'klein flach' : ''}" id="secret">${verdeckt()}</button>
-    ${f ? `<label><b>${r.skala ? 'Dein Beispiel' : 'Deine Antwort'}</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="send" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.skala ? 'Passend zu deiner Zahl' : r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
+    ${f ? `<label><b>${r.skala ? 'Ein Beispiel, das zu deiner Zahl passt' : 'Deine Antwort'}</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="send" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.skala ? 'Ohne die Zahl zu verraten' : r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
     ${m.fertig ? (f ? btn('laendern', '', 'Antwort ändern') : '') : btn('lfertig', '', abText(), 'go', darfAb() ? '' : 'disabled')}
     ${fortschritt()}${host}</div>`;
   },
@@ -1198,7 +1394,7 @@ function aktualisieren() {
   if (schluessel() !== seite) { hoch = true; zu(); zeigen(); navigator.vibrate?.(60); return; }
   const neu = document.createElement('template'), f = document.activeElement?.id; neu.innerHTML = ganz();
   for (const t of neu.content.querySelectorAll('[data-teil]')) { const alt = app.querySelector(`[data-teil="${t.dataset.teil}"]`); if (alt && alt.innerHTML !== t.innerHTML) alt.innerHTML = t.innerHTML; }
-  messen();
+  messen(); werKommt();
   if (f && document.activeElement?.id !== f) document.getElementById(f)?.focus({ preventScroll: true });
 }
 setInterval(() => { if (!inLobby()) return; if (G) melden(true); else { rundruf(true); abgabeSenden(); } aktualisieren(); }, TAKT);
