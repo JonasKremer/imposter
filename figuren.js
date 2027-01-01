@@ -42,3 +42,31 @@ const FIGUREN = [
   ['Schlafmütze Susi', '#cfd8f0', '<path d="M-40-26Q-34-70 6-72Q50-72 62-10Q44-44 34-42L40-26Q0-42-40-26Z" fill="#40456a"/><path d="M-43-20Q0-42 43-20L42-31Q0-53-42-31Z" fill="#fff"/><circle cx="62" cy="-6" r="9" fill="#ffdd00"/><g fill="#ffdd00"><circle cx="-12" cy="-54" r="3"/><circle cx="10" cy="-60" r="3"/><circle cx="30" cy="-50" r="3"/></g><path d="M-26-10A10 10 0 0 1-6-10ZM6-10A10 10 0 0 1 26-10Z" transform="translate(0 -1)" fill="#a9b6dc"/>'],
   ['Banditin Bonnie', '#c9a3d6', '<path d="M-42-22Q-42-62 0-62T42-22Q0-40-42-22Z" fill="#34454c"/><path d="M-43-18Q0-38 43-18L42-30Q0-50-42-30Z" fill="#253122"/><path fill-rule="evenodd" d="M-43-14Q0-26 43-14Q44 0 38 4Q0-6-38 4Q-44 0-43-14ZM-26-10a10 10 0 1 0 20 0a10 10 0 1 0-20 0ZM6-10a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z" fill="#111314"/>'],
 ];
+// Kopfschmuck zum Selbstgestalten: zuerst alles von den Figuren oben (Nummer 0 bis 39), danach die zusätzlichen: [Name, SVG, Haarschopf sichtbar?]
+// Neues immer hinten anhängen, die Nummern stehen in gespeicherten Enten.
+const KOPF = [
+  ...FIGUREN.map(([name, , svg, schopf]) => ['Wie ' + name, svg, schopf]),
+  ['Ohne', '', 1],
+  ['Schleife', '<path d="M0-44L-34-64Q-42-44-32-26ZM0-44L34-64Q42-44 32-26Z" fill="#d4145a"/><path d="M-8-44L-28-52M-8-42L-27-36M8-44L28-52M8-42L27-36" stroke="#8c0d3b" stroke-width="2.5" stroke-linecap="round"/><rect x="-9" y="-54" width="18" height="20" rx="7" fill="#a50d45"/>'],
+  ['Basecap', '<path d="M-41-22Q-42-64 0-64T41-22Q0-36-41-22Z" fill="#1c4286"/><path d="M10-32Q46-42 74-24Q72-14 60-16Q36-26 8-22Z" fill="#cc1236"/><circle cy="-64" r="5" fill="#cc1236"/><path d="M0-62Q-14-48-14-31M0-62Q14-48 14-31" stroke="#10264f" stroke-width="2.5" fill="none"/>'],
+  ['Bommelmütze', '<path d="M-40-26Q-38-72 0-72T40-26Q0-42-40-26Z" fill="#00978d"/><path d="M-36-46l9 7 9-9 9 8 9-8 9 8 9-8 9 9 9-7" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M-44-20Q0-42 44-20L43-33Q0-55-43-33Z" fill="#ffdd00"/><circle cy="-78" r="13" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>'],
+  ['Hasenohren', '<path d="M-26-34Q-44-92-26-96T-8-40ZM26-34Q44-92 26-96T8-40Z" fill="#fff" stroke="#cfd8dc" stroke-width="2.5"/><path d="M-23-42Q-34-82-25-86T-13-44ZM23-42Q34-82 25-86T13-44Z" fill="#f9a8bd"/>'],
+  ['Katzenohren', '<path d="M-42-16L-44-66L-10-42ZM42-16L44-66L10-42Z" fill="#34454c" stroke="#34454c" stroke-width="4" stroke-linejoin="round"/><path d="M-37-30L-38-55L-20-42ZM37-30L38-55L20-42Z" fill="#f9a8bd"/><path d="M-60 4L-34 10M-60 20L-34 17M60 4L34 10M60 20L34 17" stroke="#34454c" stroke-width="2.5" stroke-linecap="round"/>', 1],
+  ['Blumenkranz', '<path d="M-42-20Q0-58 42-20" stroke="#3f8a3a" stroke-width="7" fill="none"/><g stroke="#fff" stroke-width="2"><circle cx="-38" cy="-26" r="10" fill="#d4145a"/><circle cx="-20" cy="-40" r="10" fill="#ffb63d"/><circle cy="-45" r="11" fill="#a36aa5"/><circle cx="20" cy="-40" r="10" fill="#ffb63d"/><circle cx="38" cy="-26" r="10" fill="#d4145a"/></g><g fill="#fff3b8"><circle cx="-38" cy="-26" r="3.5"/><circle cx="-20" cy="-40" r="3.5"/><circle cy="-45" r="4"/><circle cx="20" cy="-40" r="3.5"/><circle cx="38" cy="-26" r="3.5"/></g>'],
+  ['Propellermütze', '<path d="M-38-28Q-36-66 0-66V-37Q-20-37-38-28Z" fill="#cc1236"/><path d="M38-28Q36-66 0-66V-37Q20-37 38-28Z" fill="#1c4286"/><path d="M-44-22Q0-44 44-22Q0-32-44-22Z" fill="#ffdd00"/><path d="M0-64V-80" stroke="#34454c" stroke-width="4"/><path d="M0-80Q-18-94-38-82Q-20-70 0-80Q18-94 38-82Q20-70 0-80Z" fill="#ffdd00" stroke="#bb7125" stroke-width="2"/><circle cy="-80" r="4" fill="#cc1236"/>'],
+  ['Sombrero', '<path d="M-24-36Q-24-82 0-82T24-36Z" fill="#e2b540"/><path d="M-25-40Q0-50 25-40L24-54Q0-64-24-54Z" fill="#cc1236"/><path d="M-76-46Q-60-24 0-34Q60-24 76-46Q66-12 0-20Q-66-12-76-46Z" fill="#e2b540"/><path d="M-68-32Q-44-18 0-25Q44-18 68-32" stroke="#00978d" stroke-width="4" fill="none" stroke-dasharray="7 5"/>'],
+  ['Herzchenbrille', '<path d="M-17 8L-32-9Q-36-20-26-23Q-19-24-17-16Q-15-24-8-23Q2-20-2-9ZM17 8L2-9Q-2-20 8-23Q15-24 17-16Q19-24 26-23Q36-20 32-9Z" fill="#d4145a" opacity=".82"/><path d="M-33-12L-43-16M33-12L43-16" stroke="#8c0d3b" stroke-width="4"/>', 1],
+  ['Stirnband', '<path d="M-43-16Q0-38 43-16L42-31Q0-53-42-31Z" fill="#fff"/><path d="M-43-22Q0-44 43-22L42.500-26Q0-48-42.500-26Z" fill="#cc1236"/>', 1],
+  ['Spiegelei', '<path d="M-46-28Q-58-44-36-50Q-26-70-4-60Q16-74 30-56Q54-54 46-34Q52-18 32-26Q20-14 6-26Q-10-14-22-27Q-36-14-46-28Z" fill="#fff" stroke="#d5d9db" stroke-width="2.5"/><ellipse cy="-44" rx="16" ry="12" fill="#ffb61a"/><path d="M-9-48Q-4-53 3-52" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'],
+  ['Ananas', '<path d="M0-62L-22-88L-8-80L0-99L8-80L22-88Z" fill="#3f8a3a" stroke="#3f8a3a" stroke-width="3" stroke-linejoin="round"/><path d="M-32-28Q-34-68 0-68T32-28Q0-44-32-28Z" fill="#f2bd00"/><path d="M-28-46L4-68M-31-33L22-62M-8-37L30-50M28-46L-4-68M31-33L-22-62M8-37L-30-50" stroke="#a8631c" stroke-width="2.5"/>'],
+  ['Kleeblatt', '<path d="M0-40Q4-52 0-60" stroke="#2f7a34" stroke-width="5" fill="none"/><g fill="#3fa04a"><circle cx="-11" cy="-68" r="11"/><circle cx="11" cy="-68" r="11"/><circle cx="-10" cy="-84" r="11"/><circle cx="10" cy="-84" r="11"/></g><path d="M-14-88L14-64M14-88L-14-64" stroke="#2f7a34" stroke-width="2"/>'],
+];
+const ENTENFARBEN = [['Gelb', '#ffdd00'], ['Orange', '#f68c50'], ['Rot', '#e8483f'], ['Rosa', '#f9c1ce'], ['Pink', '#ee5f9b'], ['Flieder', '#c78fc9'], ['Lila', '#8a63c9'], ['Blau', '#4a86e0'], ['Hellblau', '#8fd3f0'], ['Türkis', '#3cc4b4'], ['Mint', '#b4ecd0'], ['Grün', '#63b84e'], ['Limette', '#bfe04a'], ['Creme', '#fbe6a0'], ['Braun', '#a8713f'], ['Weiß', '#f7f7f2'], ['Grau', '#a9b4ba'], ['Schwarz', '#3a4147'], ['Nachtblau', '#2b4590']];
+// Reiter in der Werkstatt, zusammen muss jede Nummer aus KOPF genau einmal vorkommen (höchstens 12 je Reiter)
+const KOPFARTEN = [
+  ['Hüte', [40, 42, 43, 47, 48, 14, 2, 4, 11, 38, 32, 1], 14],
+  ['Berufe', [0, 5, 16, 20, 21, 35, 8, 9, 18, 31, 19, 50], 5],
+  ['Natur', [44, 45, 30, 33, 15, 46, 53, 52, 51, 41], 44],
+  ['Helden', [3, 12, 13, 29, 39, 36, 6, 28, 22], 29],
+  ['Schräg', [7, 10, 34, 37, 17, 49, 23, 24, 25, 26, 27], 23],
+];

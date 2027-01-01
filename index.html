@@ -130,6 +130,9 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 @media(max-height:740px){.beginnt{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}.beginnt .fig{width:66px;height:74px!important;flex:none}.beginnt h1{font-size:34px}.play{padding-bottom:max(14px,env(safe-area-inset-bottom))}.clock{font-size:clamp(64px,20vw,84px)}.play .mid{gap:10px}}
 @media(max-height:650px){.menue .modi svg,.netzwahl small{display:none}.liste button,.liste .tuer{height:52px}}
 @media(max-height:600px){.see.on{min-height:36px}.see.on~.under :is(.modi,.liste) small{display:none}.see.on~.under .modi button{min-height:46px;padding-block:4px}.see.on~.under .liste button{height:44px}.secret .fig,.secret.klein .fig{width:78px;height:80px}.secret,.secret.klein{min-height:150px;padding:14px}.play{gap:9px;padding-bottom:12px}.go{min-height:52px}.hinweis,[data-teil=host] .small{display:none}.paar button{min-height:38px}.lobby{padding-block:8px}.stand span{width:34px}}
+/* Frage in der Lobby: feste Höhe, damit beim Halten nichts verrutscht */
+.secret.flach{min-height:0;height:190px;padding:16px 18px;gap:6px}.secret.flach .fig{display:none}.secret.flach .frage{font-size:clamp(21px,6vw,26px);line-height:1.15}
+@media(max-height:740px){.secret.flach{height:156px}}@media(max-height:640px){.secret.flach{height:112px;padding:10px 16px}.secret.flach.offen span:not(.frage){display:none}.secret.flach .big{font-size:26px}.secret.flach .frage{font-size:21px}.secret.flach span:not(.big){font-size:14px;line-height:1.3}}
 @media(max-width:389px){.lobby{grid-template-columns:108px minmax(0,1fr)}.paar{gap:6px}.paar button:not(.haupt){font-size:14px;padding-inline:4px}}
 @media(max-width:374px){.modi button{font-size:16px}.modi small{font-size:13px}}
 /* Wie eine App: kein blauer Tipp-Schimmer, kein Markieren von Knöpfen, kein Nachfedern */
@@ -140,6 +143,24 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overs
 .secret:not(.offen){background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12q12-12 24 0t24 0' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='4'/%3E%3C/svg%3E");color:#fff;box-shadow:inset 0 0 0 7px var(--blue),inset 0 0 0 10px var(--yel),0 8px 0 light-dark(#0004,#0006)}.secret:not(.offen) .big{color:var(--yel)}.secret.offen{box-shadow:0 8px 0 light-dark(#0004,#0006)}
 /* In der Diskussion ist die eigene Karte nur ein Streifen und öffnet sich beim Halten über den ganzen Bildschirm */
 .secret.streifen{flex:none;min-height:62px;padding:12px;border-radius:20px}.secret.streifen .big{font-size:20px}.secret.streifen:not(.offen){box-shadow:inset 0 0 0 4px var(--blue),inset 0 0 0 6px var(--yel)}.secret.streifen.offen{position:fixed;inset:14% 16px;width:auto;max-height:none;border-radius:28px;z-index:6;box-shadow:0 0 0 100vmax #041022b3}.secret.streifen.offen .big{font-size:clamp(32px,9vw,46px)}
+.figb{position:relative}.figb::after{content:"";position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18l1-4 8-8 3 3-8 8z' fill='%2310264f'/%3E%3C/svg%3E")}
+/* Enten-Werkstatt: füllt den Bildschirm, nichts scrollt. Die Bühne nimmt, was übrig bleibt. */
+.blatt.b-ente{height:96%;max-height:780px;padding:0 0 max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;background:var(--card)}
+.b-ente .kopf{position:absolute;inset:0 0 auto;background:none;padding:14px 16px;color:#fff;z-index:3}.b-ente{position:relative}.b-ente .kopf h2{text-shadow:0 2px 0 #0004}
+.buehne{flex:1 1 0;min-height:150px;position:relative;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 62%,#ffffff1c 0 10deg,#fff0 10deg 20deg),radial-gradient(circle at 50% 60%,#ffffff40,#fff0 55%),light-dark(#00978d,#15376f)}
+.welle{position:absolute;inset:auto 0 0;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Cpath d='M0 10q20-16 40 0t40 0V60H0z'/%3E%3C/svg%3E") 0 0/80px 60px repeat-x;-webkit-mask:var(--m);mask:var(--m)}.welle.hinten{height:58px;background:light-dark(#0d6f92,#0e2a5a)}.welle.vorn{height:30px;background:var(--card);-webkit-mask-position:40px 0;mask-position:40px 0}
+.entebild{position:absolute;inset:44px 0 12px;display:flex;flex-direction:column;align-items:center;color:#fff}.entebild .fig{flex:1;min-height:0;height:auto;width:auto;max-width:70%;filter:drop-shadow(0 5px 0 #0002)}.entebild b{display:none}
+.pf{position:absolute;z-index:2;top:56%;left:14px;translate:0 -50%;width:52px;height:52px;padding:0;border-radius:50%;background:#fff;color:#1c4286;box-shadow:0 5px 0 #0003}.pf.re{left:auto;right:14px}.pf svg{width:26px;height:26px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.pf:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.duo{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 10px}.duo button{display:flex;align-items:center;justify-content:center;gap:8px}.duo svg{width:22px;height:22px;fill:currentColor}.duo svg g{fill:var(--field)}
+.reiter{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 16px 10px;padding:4px;border-radius:18px;background:var(--field)}.reiter button,.reiter button[aria-pressed]{min-height:0;height:58px;padding:3px 0;border:0;border-radius:14px;font-size:12px;line-height:1.2;background:none;color:inherit;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px}.reiter svg{flex:1;min-height:0;width:100%}.reiter i{flex:1;aspect-ratio:1;margin:3px 0 2px;border-radius:50%;background:conic-gradient(#f33,#fd0,#3c3,#3cf,#63f,#f3a,#f33)}.reiter button[aria-pressed=true]{background:var(--yel);color:#2b2000;box-shadow:0 3px 0 #bb7125}
+.koepfe,.farben{flex:none;display:grid;gap:8px;margin:0 16px;height:clamp(212px,40vh,330px)}.koepfe{grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr))}.koepfe button{min-height:0;height:auto;padding:4px 2px 0;border-radius:18px;overflow:hidden;background:var(--field);box-shadow:inset 0 -4px 0 #0001}.koepfe svg{display:block;width:100%;height:100%}.koepfe button[aria-pressed=true]{background:var(--yel);box-shadow:inset 0 0 0 4px #bb7125}
+.farben{grid-template:repeat(4,minmax(0,1fr))/repeat(5,minmax(0,1fr));justify-items:center;align-items:center}.farben .teil{display:contents}.farbe,.farbe[aria-pressed]{position:relative;display:block;height:100%;max-height:62px;max-width:100%;aspect-ratio:1;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff8c 0 9%,#fff0 26%),var(--f);box-shadow:inset 0 -5px 0 #0002,inset 0 0 0 2px #0001}
+.farbe[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 7px var(--ink);transform:scale(.86)}.farbe[aria-pressed=true]::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.500l3.500 3.500 6.500-7.500' fill='none' stroke='%2310264f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7 12.500l3.500 3.500 6.500-7.500' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.farbe.frei,.farbe.frei[aria-pressed]{overflow:hidden;background:conic-gradient(#f33,#fd0,#3c3,#3cf,#63f,#f3a,#f33)}.farbe.frei input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;padding:0;border:0}
+@media(prefers-reduced-motion:no-preference){.entebild{animation:bobw 3s ease-in-out infinite alternate;animation-delay:var(--takt)}@keyframes bobw{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}.welle.hinten{animation:treib 7s linear infinite}@keyframes treib{to{-webkit-mask-position:80px 0;mask-position:80px 0}}}
+@media(max-height:640px){.koepfe,.farben{height:204px;gap:6px}.reiter button,.reiter button[aria-pressed]{height:50px}.duo{padding-bottom:8px}.reiter{margin-bottom:8px}.play{gap:10px}}
+button.stand,button.stand[aria-pressed]{width:100%;min-height:44px;height:auto;padding:4px 0;border:0;background:none;box-shadow:none;color:inherit}
+.stand.namen{gap:6px 4px}.stand.namen span{width:68px}.stand.namen .fig{height:44px}.stand.namen .ico{top:26px;bottom:auto;right:10px}.stand small{display:block;font-size:13px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stand.namen span:not(.ok){opacity:1}.stand.namen span:not(.ok) small{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}.stand.namen span:not(.ok) .fig{opacity:.45}
 .netz{background:var(--yel);color:#2a1a00;border-radius:14px;padding:10px 14px;font-weight:700;text-align:center}[data-teil]:empty{display:none}
 .stand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.stand span{width:44px;opacity:.35;position:relative}.stand span.ok{opacity:1}.stand .fig{display:block;width:100%;height:auto}.stand .ico{position:absolute;right:-2px;bottom:0;width:18px;height:18px}
 </style>
@@ -192,6 +213,11 @@ fragenDazu();
 S.kats = S.kats.map(k => k === 'f-wer' ? 'f-ich' : k); // umbenannte Kategorie
 const freieFiguren = () => FIGUREN.map((_, i) => i).filter(i => !S.spieler.some(p => p.figur === i));
 S.spieler.forEach(p => { if (!FIGUREN[p.figur]) p.figur = freieFiguren()[0]; }); // ältere Spielstände
+// Selbst gestaltete Ente: look = { f: Farbe, k: Nummer in KOPF }, sonst null. Kommt auch aus dem Netz, deshalb streng prüfen.
+const lookOk = l => l && /^#[0-9a-f]{6}$/i.test(l.f) && Number.isInteger(l.k) && KOPF[l.k] ? { f: String(l.f), k: l.k } : null;
+const lookVon = p => p.look || { f: FIGUREN[p.figur][1], k: p.figur };
+const meineEnte = () => { try { return lookOk(JSON.parse(localStorage.getItem('imposter-ente'))); } catch { return null; } };
+S.spieler.forEach(p => p.look = lookOk(p.look));
 const MIN = 3, MAX = 30;
 // Spielerzahl setzen. Wer wegfällt, wartet auf der Bank und kommt mit Name und Punkten zurück.
 function setzeAnzahl(n) {
@@ -258,17 +284,33 @@ const A = {
   plus() { if (S.spieler.length < MAX) { setzeAnzahl(S.spieler.length + 1); fokus = 'n' + S.spieler.at(-1).id; } },
   zahl(d) { setzeAnzahl(S.spieler.length + +d); },
   weg(id) { if (S.spieler.length > MIN) S.spieler = S.spieler.filter(p => p.id !== +id); S.imposter = Math.min(S.imposter, maxImp()); },
-  figur(id) { const p = nachId(+id), frei = freieFiguren(); if (frei.length) p.figur = frei.find(i => i > p.figur) ?? frei[0]; },
-  lose() { const f = mischen(FIGUREN.map((_, i) => i)); S.spieler.forEach((p, i) => p.figur = f[i]); },
+  figur(id) { const von = blatt; A.blatt('ente'); entwirf = +id; blattDavor = von; werkTab = 0; },
+  // Enten-Werkstatt
+  etab(t) { werkTab = +t; },
+  eschritt(d) { // mit den Pfeilen durch allen Kopfschmuck
+    const alle = KOPFARTEN.flatMap(a => a[1]), l = lookVon(nachId(entwirf)), k = alle[(alle.indexOf(l.k) + +d + alle.length) % alle.length];
+    werkTab = KOPFARTEN.findIndex(a => a[1].includes(k)) + 1; gestalte({ ...l, k }, +d);
+  },
+  efarbe(f) { gestalte({ ...lookVon(nachId(entwirf)), f }); },
+  ekopf(k) { const l = lookVon(nachId(entwirf)); gestalte({ ...l, k: l.k === +k ? 40 : +k }); }, // noch mal tippen nimmt ihn ab
+  ewuerfeln() { gestalte({ f: ENTENFARBEN[zufall(ENTENFARBEN.length)][1], k: zufall(KOPF.length) }); },
+  eandere() { const p = nachId(entwirf), frei = freieFiguren(); if (frei.length) p.figur = frei.find(i => i > p.figur) ?? frei[0]; if (G) G.figur = p.figur; gestalte(null); },
+  lose() { // Selbst gestaltete Enten bleiben, wie sie sind
+    const neu = S.spieler.filter(p => !p.look), fest = S.spieler.filter(p => p.look).map(p => p.figur);
+    const f = mischen(FIGUREN.map((_, i) => i).filter(i => !fest.includes(i))); neu.forEach((p, i) => p.figur = f[i]);
+  },
   imp(d) { S.imposter = Math.max(1, Math.min(maxImp(), S.imposter + +d)); },
   blatt(b) { blatt = b; blattVon = S.screen; blattNeu = true; if (!history.state?.blatt) try { history.pushState({ blatt: 1 }, ''); } catch {} fokus = 'b-zu-'; },
-  zu() { fokus = 'b-blatt-' + blatt; blatt = null; },
+  zu() {
+    if (blatt === 'ente') { fokus = 'b-figur-' + entwirf; blatt = blattDavor; blattDavor = null; blattNeu = !!blatt; return; }
+    fokus = 'b-blatt-' + blatt; blatt = null;
+  },
   modus(m) { S.modus = m; },
   kat(id) { S.kats = S.kats.includes(id) ? S.kats.filter(k => k !== id) : [...S.kats, id]; },
   alle() { const ids = ohne18(), an = ids.every(i => S.kats.includes(i)), rest = S.kats.filter(k => !ids.includes(k)); S.kats = an ? rest : [...rest, ...ids]; },
   // Beide Resets fragen beim ersten Tippen nach und löschen erst beim zweiten.
   null() { if (frage !== 'null') { neueFrage = 'null'; return; } [...S.spieler, ...(S.lobby ? [] : S.bank)].forEach(p => p.punkte = 0); },
-  reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); fragenDazu(); hoch = true; },
+  reset() { if (frage !== 'reset') { neueFrage = 'reset'; return; } S = structuredClone(START); localStorage.removeItem('imposter-ente'); fragenDazu(); hoch = true; },
   start() { // Mit weniger als 3 in der Lobby erst warnen, dann als Testrunde starten
     if (zuWenige() && S.screen === 'setup' && frage !== 'start') { neueFrage = 'start'; return; }
     neueRunde(zuWenige() && (S.screen === 'setup' || !!S.r?.test)); hoch = true;
@@ -322,7 +364,7 @@ const fuchs = dx => `<path d="M-50 78C-62 32-40 22 0 22S62 32 50 78Z" fill="#945
 // Figur eines Spielers; als Fuchs trägt sie dieselbe Verkleidung.
 const figur = (p, alsFuchs) => `<svg class="fig" viewBox="-78 -100 156 178" aria-hidden="true">${figurInhalt(p, alsFuchs)}</svg>`;
 const figurInhalt = (p, alsFuchs) => {
-  const [, farbe, extra, schopf] = FIGUREN[p.figur];
+  const { f: farbe, k: nr } = lookVon(p), [, extra, schopf] = KOPF[nr];
   const haar = '<path d="M-6-40Q-14-62 2-60Q-2-52 6-42Q10-56 18-52Q12-46 12-38Z"/>';
   const k = alsFuchs ? fuchs(0) : `<g fill="${farbe}"><path d="M-52 78C-66 30-40 22 0 22S66 30 52 78Z"/>${schopf ? haar : ''}</g><path d="M-52 78C-66 30-40 22 0 22S66 30 52 78Z" opacity=".12"/><circle r="43" fill="${farbe}"/><path d="M20-38A43 43 0 0 1-14 41A50 50 0 0 0 20-38Z" opacity=".1"/>${augen(0)}${schnabel}`;
   return k + extra;
@@ -350,6 +392,7 @@ const dauer = (k, t, liste, mal = 1) => `<label class="row"><span><strong>${t}</
 const katKnopf = k => btn('kat', k.id, `${k.name}<small>${k.woerter.length} ${istFrage() ? (k.woerter.length === 1 ? 'Runde' : 'Runden') : 'Wörter'}</small>`, '', `aria-pressed="${S.kats.includes(k.id)}"`);
 const uhr = () => { const s = Math.ceil(Math.max(0, S.r.ende ? S.r.ende - Date.now() : S.r.rest) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const darfWeiter = () => S.r.gesehen && (S.r.modus !== 'frage' || !!S.r.entwurf.trim() || !!S.r.zeitum);
+const darfAb = () => { const m = ich(); return !!m.gesehen && (S.r.modus !== 'frage' || !!m.antwort.trim()); }; // dasselbe für die Lobby
 const kartenId = () => inLobby() ? ichId() : S.r.ids[S.r.i];
 // Was auf der Karte eines Spielers steht. Nur das geht in der Lobby an sein Handy.
 const karteVon = id => {
@@ -375,7 +418,7 @@ const kachel = (id, art) => { // art: treffer, daneben, entkommen
 const konfetti = () => `<div class="konfetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#ffdd00', '#bb7125', '#1c4286', '#f9c1ce', '#fff'][i % 5]};animation-delay:${1.5 + (i * 7 % 12) / 10}s"></i>`).join('')}</div>`;
 const nullKnopf = an => btn('null', '', frage === 'null' ? 'Wirklich auf 0?' : 'Punkte auf 0', frage === 'null' ? 'weg' : '', an ? '' : 'disabled');
 const punkteDa = () => S.spieler.some(p => p.punkte);
-const spielerListe = () => `${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Figur wechseln"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkteDa() ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}</div>`).join('')}`;
+const spielerListe = () => `${S.spieler.map((p, i) => `<div class="pl">${btn('figur', p.id, figur(p), 'figb', `aria-label="${esc(FIGUREN[p.figur][0])}, Ente gestalten"`)}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="next" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Name von Spieler ${i + 1}">${punkteDa() ? `<b title="Punkte">${p.punkte} P.</b>` : '<i></i>'}${btn('weg', p.id, '×', '', `aria-label="Spieler ${i + 1} entfernen" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}</div>`).join('')}`;
 const impZeile = () => `<div class="row"><span><strong>Imposter</strong><span class="small">Bei ${S.spieler.length} Spielern höchstens ${maxImp()}</span></span><div class="step">${btn('imp', -1, '−', '', `aria-label="Weniger Imposter" ${S.imposter < 2 ? 'disabled' : ''}`)}<output>${S.imposter}</output>${btn('imp', 1, '+', '', `aria-label="Mehr Imposter" ${S.imposter >= maxImp() ? 'disabled' : ''}`)}</div></div>`;
 const bildWort = '<svg viewBox="0 0 48 40" aria-hidden="true"><g transform="rotate(-9 20 22)"><rect x="7" y="4" width="24" height="33" rx="4" fill="#00978d"/></g><g transform="rotate(7 28 22)"><rect x="17" y="4" width="24" height="33" rx="4" fill="#fff" stroke="#1c4286" stroke-width="2.500"/><path d="M22 14h14M22 20h14M22 26h8" stroke="#1c4286" stroke-width="3" stroke-linecap="round"/></g></svg>';
 const bildFrage = '<svg viewBox="-1 0 51 42" aria-hidden="true"><path d="M5 5h23a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H16l-7 6v-6H5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="#00978d"/><path d="M22 12h21a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-2v6l-7-6H22a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="#fff" stroke="#1c4286" stroke-width="2.500"/><path d="M29.500 19q.5-3 3.500-3t3.500 3q0 2-3.500 4M33 27v.2" stroke="#1c4286" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
@@ -385,7 +428,23 @@ const zeitText = s => s < 60 ? s + ' Sek.' : (s / 60).toLocaleString('de') + ' M
 const regelText = () => [`${S.imposter} Imposter`, istFrage() ? (S.antwortzeit ? zeitText(S.antwortzeit) + ' pro Antwort' : '') : S.hilfe ? 'mit Hilfswort' : 'ohne Hilfswort', S.minuten ? `${S.minuten} Min. reden` : 'ohne Uhr'].filter(Boolean).join(', ');
 
 /* ---------- Blätter: Einstellungen, die von unten aufgehen ---------- */
-let blatt = null, blattVon = '', blattNeu = false;
+let blatt = null, blattVon = '', blattNeu = false, blattDavor = null, entwirf = 0, werkTab = 0;
+function gestalte(look, d = 0) {
+  const p = nachId(entwirf); p.look = look;
+  if (G) { G.look = look; melden(); }
+  if (inLobby() || p === S.spieler[0]) try { look ? localStorage.setItem('imposter-ente', JSON.stringify(look)) : localStorage.removeItem('imposter-ente'); } catch {} // gilt auch für die nächste Lobby
+  setTimeout(() => { // die Ente hüpft oder kommt beim Blättern von der Seite
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelector('.buehne .fig')?.animate(d ? [{ transform: `translateX(${d * 90}px) rotate(${d * 12}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }] : [{ transform: 'none' }, { transform: 'scale(1.12,.86)', offset: .25 }, { transform: 'translateY(-16px) scale(.94,1.08)', offset: .55 }, { transform: 'none' }], { duration: d ? 220 : 380, easing: 'ease-out' });
+  });
+}
+const gleich = (a, b) => a.toLowerCase() === b.toLowerCase();
+const enteBild = p => `${figur(p)}<b>${esc(nameVon(p))}</b>`;
+const enteFarben = p => ENTENFARBEN.map(([n, f]) => btn('efarbe', f, '', 'farbe', `style="--f:${f}" aria-label="${n}" aria-pressed="${gleich(lookVon(p).f, f)}"`)).join('');
+const kopfBild = (f, k) => `<svg viewBox="-72 -100 144 150" aria-hidden="true">${figurInhalt({ look: { f, k } })}</svg>`;
+const enteKoepfe = p => { const { f, k } = lookVon(p); return KOPFARTEN[werkTab - 1][1].map(i => btn('ekopf', i, kopfBild(f, i), '', `aria-label="${esc(KOPF[i][0])}" aria-pressed="${i === k}"`)).join(''); };
+const enteReiter = p => { const { f } = lookVon(p); return `${btn('etab', 0, '<i></i>Farbe', '', `aria-pressed="${!werkTab}"`)}${KOPFARTEN.map(([n, , i], t) => btn('etab', t + 1, kopfBild(f, i) + n, '', `aria-pressed="${werkTab === t + 1}"`)).join('')}`; };
+const pfeilBild = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg>`;
 const schritte = () => istFrage() ? [
   ['Antworten', 'Alle bekommen geheim eine Frage und antworten kurz. Einer hat eine etwas andere und weiß es nicht.'],
   ['Vergleichen', 'Alle Antworten erscheinen zusammen mit der echten Frage. Wessen Antwort passt nicht?'],
@@ -401,9 +460,15 @@ const B = {
     <h3>Offline oder online</h3><p>Offline geht ein Handy herum. Online öffnet einer eine Lobby, und jeder spielt am eigenen Handy.</p>`],
   spieler: () => S.lobby ? ['Spieler', lobbyLeute()] : ['Spieler', `
     <div class="row zahl"><label for="anzahl"><strong>Anzahl Spieler</strong><span class="small">${MIN} bis ${MAX}</span></label><div class="step">${btn('zahl', -1, '−', '', `aria-label="Ein Spieler weniger" ${S.spieler.length <= MIN ? 'disabled' : ''}`)}<input type="text" id="anzahl" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.spieler.length}">${btn('zahl', 1, '+', '', `aria-label="Ein Spieler mehr" ${S.spieler.length >= MAX ? 'disabled' : ''}`)}</div></div>
-    <p class="small" style="margin-bottom:10px">Tippe auf eine Figur, um sie zu wechseln.</p>
+    <p class="small" style="margin-bottom:10px">Tippe auf eine Ente, um sie selbst zu gestalten.</p>
     <div id="liste">${spielerListe()}</div>
     <div class="head" style="margin:12px 0 0">${S.spieler.length < MAX ? btn('plus', '', '+ Spieler hinzufügen') : ''}</div>`, btn('lose', '', 'Mischen')],
+  ente: () => { const p = nachId(entwirf), eigen = !ENTENFARBEN.some(([, f]) => gleich(f, lookVon(p).f)); return [inLobby() ? 'Deine Ente' : 'Ente gestalten', `
+    <div class="buehne"><div class="welle hinten"></div><div class="entebild" data-teil="ente">${enteBild(p)}</div><div class="welle vorn"></div>
+      ${btn('eschritt', -1, pfeilBild(-1), 'pf', 'aria-label="Voriger Kopfschmuck"')}${btn('eschritt', 1, pfeilBild(1), 'pf re', 'aria-label="Nächster Kopfschmuck"')}</div>
+    <div class="duo">${btn('ewuerfeln', '', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><g><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></g></svg>Würfeln')}${btn('eandere', '', 'Andere Figur')}</div>
+    <div class="reiter" role="group" aria-label="Was willst du ändern?" data-teil="ereiter">${enteReiter(p)}</div>
+    ${werkTab ? `<div class="koepfe" data-teil="ekoepfe">${enteKoepfe(p)}</div>` : `<div class="farben"><div class="teil" data-teil="efarben">${enteFarben(p)}</div><label class="farbe frei" id="efrei" aria-pressed="${eigen}"><input type="color" id="efarbwahl" value="${lookVon(p).f}" aria-label="Eigene Farbe"></label></div>`}`]; },
   regeln: () => { const punkte = punkteDa(); return ['Regeln', `
     <div id="impzeile" data-teil="imp">${impZeile()}</div>
     ${istFrage() ? '<p class="small" style="padding:4px 0 12px">Der Imposter weiß selbst nicht, dass er es ist. Er merkt es erst, wenn alle Antworten erscheinen.</p>' : `${schalter('hilfe', 'Hilfswort für den Imposter', 'Ein vager Tipp, z. B. „Frack“ bei Pinguin')}
@@ -430,7 +495,7 @@ const B = {
 const blattHtml = () => {
   if (!blatt) return '';
   const [titel, inhalt, mehr = ''] = B[blatt]();
-  return `<div class="grund ${blattNeu ? 'neu' : ''}" data-a="zu"><section class="blatt" id="blatt" role="dialog" aria-modal="true" aria-label="${titel}"><div class="kopf"><h2>${titel}</h2>${mehr}${btn('zu', '', ['runde', 'hilfe'].includes(blatt) ? 'Schließen' : 'Fertig', 'fertig')}</div>${inhalt}</section></div>`;
+  return `<div class="grund ${blattNeu ? 'neu' : ''}" data-a="zu"><section class="blatt b-${blatt}" id="blatt" role="dialog" aria-modal="true" aria-label="${titel}"><div class="kopf"><h2>${titel}</h2>${mehr}${btn('zu', '', ['runde', 'hilfe'].includes(blatt) ? 'Schließen' : 'Fertig', 'fertig')}</div>${inhalt}</section></div>`;
 };
 addEventListener('popstate', () => { if (blatt) { blatt = null; zeigen(); } }); // Zurück-Taste schließt das Blatt
 addEventListener('keydown', e => { if (e.key === 'Escape' && blatt) { A.zu(); zeigen(); } });
@@ -498,7 +563,7 @@ function zeigen() {
   const f = fokus || document.activeElement?.id; fokus = null;
   document.body.className = S.screen === 'ende' && !S.r.stopp ? `erg ${ergebnis(S.r)} ${frisch ? 'frisch' : ''}` : ''; frischJetzt = frisch; frisch = false;
   if (blatt && blattVon !== S.screen) blatt = null;
-  const oben = document.getElementById('blatt')?.scrollTop || 0;
+  const oben = !blattNeu && document.getElementById('blatt')?.scrollTop || 0;
   app.style.setProperty('--takt', -(Date.now() % 6000) + 'ms'); // Enten schaukeln beim Neuzeichnen nahtlos weiter
   app.innerHTML = ganz(); seite = schluessel(); blattNeu = false;
   const bl = document.getElementById('blatt'); if (bl) { bl.scrollTop = oben; for (const x of app.children) x.inert = !x.contains(bl); }
@@ -518,8 +583,13 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.n) nachId(+t.dataset.n).name = t.value;
+  else if (t.id === 'efarbwahl') { // nur die Teile tauschen, damit die Farbauswahl offen bleibt
+    A.efarbe(t.value); const p = nachId(entwirf);
+    for (const [n, h] of [['ente', enteBild(p)], ['efarben', enteFarben(p)], ['ereiter', enteReiter(p)]]) app.querySelector(`[data-teil="${n}"]`).innerHTML = h;
+    document.getElementById('efrei').setAttribute('aria-pressed', !ENTENFARBEN.some(([, f]) => gleich(f, t.value)));
+  }
   else if (t.id === 'lname') { G.name = t.value; melden(); }
-  else if (t.id === 'lantwort') { ich().antwort = t.value; document.getElementById('b-lfertig-').disabled = !t.value.trim(); }
+  else if (t.id === 'lantwort') { ich().antwort = t.value; document.getElementById('b-lfertig-').disabled = !darfAb(); }
   else if (t.id === 'antwort') { S.r.entwurf = t.value; document.getElementById('b-weiter-').disabled = !darfWeiter(); }
   else if (t.id === 'eigene' || t.id === 'eigeneF') {
     const vorher = eigenKat().woerter.length; S[t.id] = t.value; const { id, woerter } = eigenKat();
@@ -565,7 +635,7 @@ const zu = () => {
   const s = document.getElementById('secret'); if (!s) return;
   s.innerHTML = verdeckt(); s.classList.remove('offen');
   const w = document.getElementById('b-weiter-'), l = document.getElementById('b-lfertig-');
-  if (w) w.disabled = !darfWeiter(); if (l) l.disabled = false;
+  if (w) w.disabled = !darfWeiter(); if (l) l.disabled = !darfAb();
 };
 app.addEventListener('pointerdown', e => { if (e.target.closest('#secret') && e.button === 0) auf(); });
 for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, zu);
@@ -619,7 +689,7 @@ function stand() {
   for (const p of S.spieler) if (p.gast && !p.weg) an[p.gast] = { id: p.id, karte: r && p.id !== S.lobby.ich && r.ids.includes(p.id) && s !== 'ende' ? karteVon(p.id) : null };
   for (const k of S.lobby.raus) an[k] = { raus: 1 };
   for (const k of abgewiesen) an[k] = { voll: 1 };
-  const d = { t: 'stand', amt: S.lobby.amt, hk: S.lobby.k, screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, emo: frischeEmojis(), spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, da: istDa(p), weg: !!p.weg })), r: null };
+  const d = { t: 'stand', amt: S.lobby.amt, hk: S.lobby.k, screen: s === 'setup' ? 'warten' : s, modus: S.modus, minuten: S.minuten, host: S.lobby.ich, an, emo: frischeEmojis(), spieler: S.spieler.map(p => ({ id: p.id, name: p.name, punkte: p.punkte, figur: p.figur, look: p.look || null, da: istDa(p), weg: !!p.weg })), r: null };
   if (r) {
     d.r = { nr: r.nr, modus: r.modus, zahl: r.zahl, ids: r.ids, start: r.start, stopp: !!r.stopp, test: !!r.test, m: r.imp.length, laeuft: !!r.ende, fertig: s === 'wahl' ? Object.keys(r.stimmen).map(Number) : r.fertig };
     if (r.modus === 'frage' && s !== 'karte') Object.assign(d.r, { frage: r.frage, antworten: r.antworten });
@@ -649,7 +719,7 @@ function vomGast(d) {
     S.spieler.push(p);
   }
   p.weg = false; gesehenUm[d.k] = Date.now();
-  p.name = String(d.name ?? '').slice(0, 18);
+  p.name = String(d.name ?? '').slice(0, 18); p.look = lookOk(d.look);
   if (d.figur !== p.wunsch) { p.wunsch = d.figur; if (freieFiguren().includes(d.figur)) p.figur = d.figur; }
   annehmen(p.id, d.m); emojisRein(d.emo, p.id); save(); aktualisieren();
 }
@@ -686,14 +756,14 @@ const EINST = ['modus', 'imposter', 'hilfe', 'zeigeArt', 'zeigeKat', 'minuten', 
 function abgabeSenden() {
   const a = S.lobby?.abgabe; if (!a || G) return;
   if (Date.now() - a.t > 12000) { S.lobby.abgabe = null; hinweis = 'Die Übergabe hat nicht geklappt. Du bist weiter Host.'; zeigen(); return; }
-  funk.senden({ t: 'uebergabe', an: a.k, amt: S.lobby.amt + 1, s: { ...Object.fromEntries(EINST.map(k => [k, S[k]])), benutzt: S.benutzt.slice(-400), raus: S.lobby.raus, spieler: S.spieler.filter(p => !p.weg).map(({ id, name, punkte, figur, gast }) => ({ id, name, punkte, figur, gast })) } });
+  funk.senden({ t: 'uebergabe', an: a.k, amt: S.lobby.amt + 1, s: { ...Object.fromEntries(EINST.map(k => [k, S[k]])), benutzt: S.benutzt.slice(-400), raus: S.lobby.raus, spieler: S.spieler.filter(p => !p.weg).map(({ id, name, punkte, figur, look, gast }) => ({ id, name, punkte, figur, look, gast })) } });
 }
 // Übergebene Daten kommen aus dem Netz: nur erwartete Felder mit erwartetem Typ übernehmen
 function geprueft(d) {
   const o = {}, texte = (x, n) => (Array.isArray(x) ? x : []).filter(t => typeof t === 'string').slice(0, n);
   for (const k of EINST) if (typeof d?.[k] === typeof START[k] && !Array.isArray(START[k])) o[k] = d[k];
   o.kats = texte(d?.kats, 200); o.benutzt = texte(d?.benutzt, 400); o.raus = texte(d?.raus, 200);
-  o.spieler = (Array.isArray(d?.spieler) ? d.spieler : []).filter(p => Number.isInteger(p?.id) && /^[0-9a-f]{18}$/.test(p.gast)).slice(0, MAX).map(p => ({ id: p.id, name: String(p.name ?? '').slice(0, 18), punkte: +p.punkte || 0, figur: FIGUREN[p.figur] ? +p.figur : 0, gast: p.gast, wunsch: +p.figur }));
+  o.spieler = (Array.isArray(d?.spieler) ? d.spieler : []).filter(p => Number.isInteger(p?.id) && /^[0-9a-f]{18}$/.test(p.gast)).slice(0, MAX).map(p => ({ id: p.id, name: String(p.name ?? '').slice(0, 18), punkte: +p.punkte || 0, figur: FIGUREN[p.figur] ? +p.figur : 0, look: lookOk(p.look), gast: p.gast, wunsch: +p.figur }));
   return o;
 }
 function hostWerden({ raus = [], ...teil }, amt) {
@@ -707,7 +777,7 @@ function hostWerden({ raus = [], ...teil }, amt) {
 function gastWerden(d) {
   const l = S.lobby, p = nachId(l.ich);
   eigenS = ohneLobby(S); try { localStorage.setItem(KEY, JSON.stringify(eigenS)); } catch {}
-  G = { code: l.code, k: l.k, id: l.ich, name: p.name, figur: p.figur, t: Date.now() };
+  G = { code: l.code, k: l.k, id: l.ich, name: p.name, figur: p.figur, look: p.look, t: Date.now() };
   S = { ...structuredClone(START), screen: 'laden', spieler: [] }; hinweis = ''; versionVon.host = 0; seit = Date.now(); vomHost(d); if (G) melden(true);
 }
 // Eigener Spielstand, wie er vor der Lobby war
@@ -772,7 +842,7 @@ function melden(sofort) {
   if (!funk || !G) return;
   if (!sofort) { clearTimeout(meldeUhr); meldeUhr = setTimeout(() => melden(true), 150); return; }
   const m = S.r ? ich() : null;
-  funk.senden({ t: 'hallo', v: neueVersion(), k: G.k, name: G.name, figur: G.figur, emo: frischeEmojis(), m: m && { nr: m.nr, fertig: m.fertig, antwort: m.fertig ? m.antwort : '', stimme: m.gewaehlt ? m.stimme : [], gewaehlt: m.gewaehlt } });
+  funk.senden({ t: 'hallo', v: neueVersion(), k: G.k, name: G.name, figur: G.figur, look: G.look || null, emo: frischeEmojis(), m: m && { nr: m.nr, fertig: m.fertig, antwort: m.fertig ? m.antwort : '', stimme: m.gewaehlt ? m.stimme : [], gewaehlt: m.gewaehlt } });
 }
 function vomHost(d) {
   if (!G) return;
@@ -793,7 +863,7 @@ function vomHost(d) {
 function uebernehmen(d, an) {
   const z = x => { if (!Number.isFinite(+x)) throw Error('Zahl erwartet'); return +x; }, t = x => String(x ?? '').slice(0, 400);
   const zahlen = o => Object.fromEntries(Object.entries(o || {}).map(([k, x]) => [z(k), z(x)]));
-  const spieler = d.spieler.map(p => ({ id: z(p.id), name: t(p.name), punkte: z(p.punkte), figur: FIGUREN[p.figur] ? z(p.figur) : 0, da: !!p.da, weg: !!p.weg }));
+  const spieler = d.spieler.map(p => ({ id: z(p.id), name: t(p.name), punkte: z(p.punkte), figur: FIGUREN[p.figur] ? z(p.figur) : 0, look: p.id === an.id ? lookOk(G.look) : lookOk(p.look), da: !!p.da, weg: !!p.weg }));
   const gibt = ids => (ids || []).map(z).filter(i => spieler.some(p => p.id === i));
   const screen = ['warten', 'karte', 'reden', 'wahl', 'ende'].includes(d.screen) ? d.screen : 'warten';
   if (!gibt([an.id]).length || (screen !== 'warten' && !d.r)) throw Error('Stand unvollständig');
@@ -823,13 +893,13 @@ function beitreten(code) {
   if (code.length !== 6) { hinweis = 'Der Code hat 6 Zeichen.'; return; }
   if (!crypto.subtle) { hinweis = 'Dieser Browser kann keine Lobby. Öffne die Seite über https.'; return; }
   if (G) { funk?.schliessen(); }
-  gastStart({ code, k: Funk.kennung(), name: G?.name ?? localStorage.getItem('imposter-name') ?? '', figur: zufall(FIGUREN.length), t: Date.now() }); hoch = true;
+  gastStart({ code, k: Funk.kennung(), name: G?.name ?? localStorage.getItem('imposter-name') ?? '', figur: zufall(FIGUREN.length), look: G ? G.look : meineEnte(), t: Date.now() }); hoch = true;
 }
 
 Object.assign(A, {
   lobby() {
     if (!crypto.subtle) { hinweis = 'Dieser Browser kann keine Lobby. Öffne die Seite über https.'; return; }
-    const k = Funk.kennung(), p = { ...S.spieler[0], id: S.nextId++, punkte: 0, gast: k };
+    const k = Funk.kennung(), p = { ...S.spieler[0], look: meineEnte() || S.spieler[0].look, id: S.nextId++, punkte: 0, gast: k };
     S.lobby = { code: Funk.neuerCode(), k, amt: 1, ich: p.id, raus: [], vorher: S.spieler, t: Date.now() };
     S.spieler = [p]; hinweis = ''; hoch = true; verbinden(S.lobby.code);
   },
@@ -843,10 +913,9 @@ Object.assign(A, {
   },
   uebernehmen() { // Host ist weg: mit den bekannten Spielern weitermachen, die laufende Runde verfällt
     const k = Object.fromEntries((G.an || []).map(([a, b]) => [b, a]));
-    hostWerden({ modus: S.modus, spieler: S.spieler.filter(p => k[p.id] && !p.weg).map(({ id, name, punkte, figur }) => ({ id, name, punkte, figur, gast: k[id], wunsch: figur })) }, (G.amt || 1) + 1);
+    hostWerden({ modus: S.modus, spieler: S.spieler.filter(p => k[p.id] && !p.weg).map(({ id, name, punkte, figur, look }) => ({ id, name, punkte, figur, look, gast: k[id], wunsch: figur })) }, (G.amt || 1) + 1);
   },
   raus(id) { const p = nachId(+id); S.lobby.raus.push(p.gast); entfernen(p); },
-  lfigur() { const frei = freieFiguren(); G.figur = frei.find(i => i > nachId(G.id).figur) ?? frei[0]; melden(); },
   teilen() { // Teilen-Menü vom Handy; ohne eins wird kopiert
     if (!navigator.share) return A.kopieren();
     navigator.share({ title: 'Imposter', text: einladung(), url: adresse() }).catch(e => { if (e.name !== 'AbortError') A.kopieren(); });
@@ -861,7 +930,7 @@ Object.assign(A, {
     const zeige = w => { const b = document.getElementById('b-kopieren-'); if (b) b.textContent = w; };
     await null; zeige('Kopiert!'); setTimeout(() => zeige('Kopieren'), 2000);
   },
-  lfertig() { const m = ich(); if (S.r.modus === 'frage' ? !m.antwort.trim() : !m.gesehen) return; m.fertig = true; abgeben(); },
+  lfertig() { const m = ich(); if (!darfAb()) return; m.fertig = true; abgeben(); },
   laendern() { const m = ich(); m.fertig = false; m.gewaehlt = false; abgeben(); },
   ltipp(id) { const m = ich(); id = +id; if (m.stimme.includes(id)) m.stimme = m.stimme.filter(x => x !== id); else { if (m.stimme.length >= zahlImp()) m.stimme.shift(); m.stimme.push(id); } },
   lwaehlen() { const m = ich(); if (m.stimme.length !== zahlImp()) return; m.gewaehlt = true; abgeben(); },
@@ -891,13 +960,17 @@ const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return
 const lobbyKarte = () => `<section class="card lobby"><div class="qr" role="img" aria-label="QR-Code zum Beitreten">${qr(adresse())}</div>
   <div><p class="code" aria-label="Lobby-Code ${S.lobby.code.split('').join(' ')}">${S.lobby.code}</p><div class="paar">${btn('teilen', '', 'Lobby teilen', 'haupt')}${btn('kopieren', '', 'Kopieren')}${btn('lobbyzu', '', frage === 'lobbyzu' ? 'Sicher?' : 'Schließen', frage === 'lobbyzu' ? 'weg' : '')}</div></div>
   <div data-teil="hinweis">${hinweisBox()}</div>${netzInfo()}</section>`;
-const lobbyLeute = () => { const p = nachId(S.lobby.ich); return `<h3>Du</h3><div class="pl">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Figur wechseln"')}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div>
+const lobbyLeute = () => { const p = nachId(S.lobby.ich); return `<h3>Du</h3><div class="pl">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Deine Ente gestalten"')}<input type="text" id="n${p.id}" data-n="${p.id}" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div>
   <p class="small">Du bist Host: Lass dein Handy an und die Seite offen. Mit „Host“ gibst du die Leitung ab.</p>
   <div data-teil="leute"><h3>Dabei: ${S.spieler.length}</h3><ul class="score lob">${mitspieler()}</ul></div>`; };
-const fortschritt = (n = S.r.ids.length) => `<div data-teil="fertig"><p style="text-align:center">${fertige().length} von ${n} fertig</p><div class="stand">${S.r.ids.map(i => { const ok = fertige().includes(i); return `<span class="${ok ? 'ok' : ''}" title="${esc(nameVon(nachId(i)))}">${figur(nachId(i))}${ok ? haken : ''}</span>`; }).join('')}</div></div>`;
+// Tippen auf die Enten blendet die Namen ein, damit man sieht, wer noch fehlt
+let namenAn = false;
+A.wer = () => { namenAn = !namenAn; };
+const fortschritt = (n = S.r.ids.length) => `<div data-teil="fertig"><p style="text-align:center">${fertige().length} von ${n} fertig</p>${btn('wer', '', S.r.ids.map(i => { const p = nachId(i), ok = fertige().includes(i); return `<span class="${ok ? 'ok' : ''}">${figur(p)}${ok ? haken : ''}${namenAn ? `<small>${esc(nameVon(p))}</small>` : ''}</span>`; }).join(''), `stand ${namenAn ? 'namen' : ''}`, `aria-pressed="${namenAn}" aria-label="${namenAn ? 'Namen ausblenden' : 'Namen anzeigen, wer fehlt'}"`)}</div>`;
 const fertige = () => !G && S.screen === 'wahl' ? Object.keys(S.r.stimmen).map(Number) : S.r.fertig;
-const offene = () => S.r.ids.filter(i => istDa(nachId(i)) && !fertige().includes(i)).length;
-const hostKnopf = (a, t, aus) => G ? '' : `<div data-teil="host">${offene() ? `<p class="small" style="text-align:center;margin-bottom:6px;color:inherit">${offene() === 1 ? 'Einer fehlt' : offene() + ' fehlen'} noch.</p>` : ''}${btn(a, '', offene() ? t + ', ohne zu warten' : t, offene() ? '' : 'go', aus ? 'disabled' : '')}</div>`;
+const fehlende = () => S.r.ids.filter(i => istDa(nachId(i)) && !fertige().includes(i));
+const offene = () => fehlende().length;
+const hostKnopf = (a, t, aus) => G ? '' : `<div data-teil="host">${offene() ? `<p class="small" style="text-align:center;margin-bottom:6px;color:inherit">${offene() === 1 ? `${esc(nameVon(nachId(fehlende()[0])))} fehlt` : offene() === 2 ? `${liste(fehlende())} fehlen` : offene() + ' fehlen'} noch.</p>` : ''}${btn(a, '', offene() ? t + ', ohne zu warten' : t, offene() ? '' : 'go', aus ? 'disabled' : '')}</div>`;
 const stimmzettel = () => `<div class="card"><h2 style="margin-bottom:8px">Wer hat wen gewählt?</h2>${S.r.los ? '<p class="small">Gleichstand, das Los hat entschieden.</p>' : ''}<ul class="score">${S.r.ids.map(i => `<li>${figur(nachId(i))}<span>${esc(nameVon(nachId(i)))}</span><b>${S.r.stimmen[i]?.length ? liste(S.r.stimmen[i]) : 'keine Stimme'}</b></li>`).join('')}</ul></div>`;
 const zuschauen = t => `<div class="play">${nav(t)}<div class="mid"><h1>Die Runde läuft schon</h1><p>In der nächsten bist du dabei.</p></div></div>`;
 const LV = {
@@ -908,17 +981,17 @@ const LV = {
   warten() {
     const p = nachId(G.id);
     return `<div class="play">${nav(`Lobby ${esc(G.code)}`)}<div><h1>Du bist drin!</h1><p>Der Host startet gleich ${S.modus === 'frage' ? '„Falsche Frage“' : '„Geheimes Wort“'}.</p></div>
-    <div class="card"><h2 style="margin-bottom:8px">Wie heißt du?</h2><div class="pl"><span data-teil="figur">${btn('lfigur', '', figur(p), 'figb', 'aria-label="Figur wechseln"')}</span><input type="text" id="lname" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(G.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div><p class="small" style="margin-top:8px">Tippe auf die Figur, um sie zu wechseln.</p></div>
+    <div class="card"><h2 style="margin-bottom:8px">Wie heißt du?</h2><div class="pl"><span data-teil="figur">${btn('figur', p.id, figur(p), 'figb', 'aria-label="Deine Ente gestalten"')}</span><input type="text" id="lname" maxlength="18" autocomplete="off" enterkeyhint="done" value="${esc(G.name)}" placeholder="${esc(FIGUREN[p.figur][0])}" aria-label="Dein Name"></div><p class="small" style="margin-top:8px">Tippe auf deine Ente, um Farbe und Kopfschmuck zu ändern.</p></div>
     <div class="card" data-teil="leute"><h2>Dabei: ${S.spieler.length}</h2><ul class="score lob">${mitspieler()}</ul></div>${emojis()}</div>`;
   },
   karte() {
     const r = S.r, f = r.modus === 'frage', host = hostKnopf('lweiter', f ? 'Alle Antworten zeigen' : 'Diskussion starten');
     if (!r.ids.includes(ichId()) || (G && !S.karte)) return zuschauen('Runde');
-    const m = ich(), k = G ? S.karte : karteVon(ichId());
+    const m = ich();
     return `<div class="play">${nav(f ? 'Deine Frage' : 'Deine Karte')}${fristZeile()}
-    ${f ? `<div class="card"><p>Antworte ehrlich, die anderen sehen es gleich</p><h2 style="margin-top:8px">${esc(k.frage)}</h2></div><label><b>Deine Antwort</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>`
-      : `<button type="button" class="secret" id="secret">${verdeckt()}</button>`}
-    ${m.fertig ? (f ? btn('laendern', '', 'Antwort ändern') : '') : btn('lfertig', '', f ? 'Abschicken' : 'Hab ich mir gemerkt', 'go', (f ? m.antwort.trim() : m.gesehen) ? '' : 'disabled')}
+    <button type="button" class="secret ${f ? 'klein flach' : ''}" id="secret">${verdeckt()}</button>
+    ${f ? `<label><b>Deine Antwort</b><input type="text" id="lantwort" maxlength="80" autocomplete="off" enterkeyhint="done" ${r.zahl ? 'inputmode="decimal"' : ''} ${m.fertig ? 'disabled' : ''} value="${esc(m.antwort)}" placeholder="${r.zahl ? 'Deine Zahl' : 'Kurz und ehrlich'}"></label>` : ''}
+    ${m.fertig ? (f ? btn('laendern', '', 'Antwort ändern') : '') : btn('lfertig', '', f ? 'Abschicken' : 'Hab ich mir gemerkt', 'go', darfAb() ? '' : 'disabled')}
     ${fortschritt()}${host}</div>`;
   },
   wahl() {
