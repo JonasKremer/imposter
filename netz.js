@@ -2,6 +2,7 @@
 // Die Seite hat keinen eigenen Server. Nachrichten laufen deshalb über öffentliche MQTT-Vermittler, und zwar
 // gleichzeitig über alle: Fällt einer aus, merkt man nichts. Jede Nachricht ist mit einem Schlüssel aus dem
 // Lobby-Code verschlüsselt (AES-GCM), die Vermittler sehen also nur Zeichensalat.
+// Auch Kanal und Absender sind reine Zufallszeichen: Von außen ist nicht zu erkennen, dass es um dieses Spiel geht.
 class Funk {
   static VERMITTLER = self.IMPOSTER_VERMITTLER || [
     'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt',
@@ -27,7 +28,7 @@ class Funk {
     const t = new TextEncoder(), roh = await crypto.subtle.importKey('raw', t.encode(code), 'PBKDF2', false, ['deriveBits']);
     const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 150000, salt: t.encode('imposter-lobby-1') }, roh, 384));
     this.key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']);
-    this.raum = 'imposter-spiel/' + Array.from(bits.slice(32), b => b.toString(16).padStart(2, '0')).join('');
+    this.raum = Array.from(bits.slice(32), b => b.toString(16).padStart(2, '0')).join('');
   }
 
   #leitung(url) {
@@ -38,7 +39,7 @@ class Funk {
       try { ws = l.ws = new WebSocket(url, 'mqtt'); } catch { return; }
       ws.binaryType = 'arraybuffer';
       const frist = setTimeout(weg, 9000);
-      ws.onopen = () => ws.send(Funk.paket(0x10, [...Funk.text('MQTT'), 4, 2, 0, 60, ...Funk.text('imp' + Funk.kennung())]));
+      ws.onopen = () => ws.send(Funk.paket(0x10, [...Funk.text('MQTT'), 4, 2, 0, 60, ...Funk.text(Funk.kennung())]));
       ws.onmessage = e => {
         if (l.ws !== ws) return; clearTimeout(l.probe); l.probe = 0; // es kommt etwas an, also lebt die Leitung
         const neu = new Uint8Array(puffer.length + e.data.byteLength); neu.set(puffer); neu.set(new Uint8Array(e.data), puffer.length); puffer = neu;
