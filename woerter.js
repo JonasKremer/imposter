@@ -347,7 +347,7 @@ Bremer Stadtmusikanten|Stapel
 Der Wolf und die sieben Geißlein|Kreide
 Prinzessin auf der Erbse|Matratze
 Sterntaler|Hemd
-Goldesel|Reich
+Goldene Gans|Kleben
 Zauberspiegel|Ehrlich|Gegenstand
 Riese|Schuhgröße
 Phönix|Asche
@@ -473,7 +473,7 @@ Mittagspause|Zwölf|Ereignis
 Telefonkonferenz|Stumm|Ereignis
 Notizzettel|Gelb
 Werkzeugkasten|Hammer
-Pförtner|Schranke|Person` },
+Paketbote|Treppe|Person` },
   { id: 'party', name: 'Party & Feiern', witzig: true, art: 'Gegenstand', woerter: `
 Kater|Reue|Körper
 Polonaise|Schultern|Aktivität
@@ -1127,7 +1127,7 @@ Superheldenkostüm|Eng|Kleidung
 Geheimversteck|Höhle|Ort
 Batmobil|Schwarz|Fahrzeug
 Feuerspucken|Heiß
-Unterwasseratmung|Kiemen
+Mit Tieren sprechen|Papagei
 Kraftfeld|Schutz
 Klonen|Doppelt
 Schrumpfen|Klein
@@ -1156,7 +1156,7 @@ Zucker|Süß|Essen
 Nudeln|Kochen|Essen
 Ketchup|Flasche|Essen
 Tiefkühltruhe|Kalt
-Obstwaage|Knopf
+Einkaufskorb|Henkel
 Kleingeld|Zählen
 EC-Karte|Geheim
 Rabatt|Prozent|Begriff
@@ -1173,6 +1173,93 @@ Umtausch|Quittung|Aktivität
 Online-Shopping|Paket|Aktivität
 Ladendieb|Jacke|Person
 Drogerie|Shampoo|Ort` },
+  { id: 'pannen', name: 'Pech & Pannen', witzig: true, art: 'Missgeschick', woerter: `
+Stromausfall|Kerze
+Wasserrohrbruch|Keller
+Verlorener Schlüssel|Suchen
+Handy im Klo|Reis
+Lebensmittelvergiftung|Eimer
+Zahnschmerzen|Nelken
+Kaffeefleck|Hemd
+Laufmasche|Nagellack
+Kaugummi im Haar|Schere
+Hundehaufen|Schuh
+Vogelkacke|Glück
+Leerer Akku|Unterwegs
+Strafzettel|Scheibe
+Saure Milch|Kaffee
+Angebranntes Essen|Fenster
+Wespenstich|Sommer
+Nasenbluten|Kopf
+Kabelsalat|Entwirren
+Kopfläuse|Kamm
+Mottenloch|Pullover
+Schimmel|Ecke
+Verstopftes Klo|Besuch
+Fehlalarm|Nachts
+Verlorener Koffer|Band
+Glatteis|Langsam
+Platzregen|Rennen
+Hexenschuss|Bücken
+Zugefallene Tür|Socken
+Spoiler|Ende
+Fußpilz|Schwimmbad
+Motorschaden|Rauch
+Sackgasse|Wenden
+Zugausfall|Durchsage
+Offener Schnürsenkel|Stolpern
+Platzwunde|Nähen
+Scherben|Barfuß
+Falsch zugeknöpft|Schief
+Papierstau|Klappe
+Peinliche Stille|Räuspern
+Hingefallenes Brot|Seite` },
+  { id: 'spiele', name: 'Spiele & Zocken', witzig: true, art: 'Spiel', woerter: `
+Monopoly|Miete
+Mensch ärgere dich nicht|Rauswurf
+Uno|Letzte
+Scrabble|Steine
+Memory|Umdrehen
+Jenga|Zittern
+Twister|Punkte
+Tabu|Verboten
+Stadt, Land, Fluss|Stopp
+Schere, Stein, Papier|Faust
+Siedler von Catan|Tauschen
+Cluedo|Mord
+Risiko|Welt
+Kniffel|Becher
+Mau-Mau|Aussetzen
+Skat|Drei
+Autoquartett|Vergleichen
+Domino|Umfallen
+Mikado|Ruhig
+Dame|Diagonal
+Schiffe versenken|Kästchen
+Vier gewinnt|Reihe
+Galgenmännchen|Strich
+Ich sehe was, was du nicht siehst|Autofahrt
+Stille Post|Missverständnis
+Montagsmaler|Stift
+Bingo|Rufen
+Roulette|Kugel
+Blackjack|Dealer
+Solitär|Allein
+Snake|Lang
+Tetris|Drehen
+Pac-Man|Gelb
+Super Mario|Röhre
+Mario Kart|Banane
+Minecraft|Blöcke
+Die Sims|Leben
+FIFA|Controller
+Candy Crush|Süß
+Moorhuhn|Büro
+Flipper|Kugel
+Tischkicker|Stange
+Escape Room|Schloss
+Blinde Kuh|Tuch
+Sackhüpfen|Kartoffel` },
   { id: 'spicy', name: 'Spicy', ab18: true, art: 'Gegenstand', woerter: `
 Kondom|Gummi
 Dessous|Spitze

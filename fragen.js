@@ -14,7 +14,7 @@ Was kaufst du viel zu oft?|Was hast du noch nie in deinem Leben gekauft?
 Welches Geräusch nervt dich am meisten?|Welches Geräusch findest du beruhigend?
 Was liegt gerade neben deinem Bett?|Was liegt gerade auf deinem Schreibtisch?
 Womit verschwendest du die meiste Zeit?|Womit entspannst du dich am besten?
-Welchen Wochentag magst du am wenigsten?|Welchen Wochentag magst du am liebsten?
+An welchem Wochentag bist du am faulsten?|An welchem Wochentag gehst du am liebsten feiern?
 Wie viele Stunden Schlaf brauchst du?|Wie viele Stunden am Tag bist du am Handy?
 Welche Farbe trägst du am häufigsten?|Welche Farbe würdest du nie anziehen?
 Was machst du an einem Regentag?|Was machst du am ersten warmen Frühlingstag?
@@ -49,7 +49,7 @@ Worüber redest du beim Friseur?|Worüber redest du mit deiner Oma?` },
 Wovor hast du am meisten Angst?|Was nervt dich an anderen Menschen am meisten?
 Worauf bist du richtig stolz?|Was hast du dir ganz allein beigebracht?
 Was bereust du am meisten?|Was würdest du jederzeit wieder tun?
-Was ist deine größte Schwäche?|Was ist deine größte Stärke?
+Was ist deine größte Schwäche?|Welche Schwäche nennst du im Vorstellungsgespräch?
 Was macht dich sofort wütend?|Was macht dich sofort traurig?
 Was macht dich sofort glücklich?|Womit kann man dich bei schlechter Laune aufheitern?
 Wen rufst du an, wenn es dir schlecht geht?|Bei wem gehst du ungern ans Telefon?
@@ -58,9 +58,9 @@ Was denken andere zuerst über dich?|Was sagt deine Familie über dich?
 Welches Kompliment hörst du am liebsten?|Welche Kritik hörst du ständig?
 Was hast du noch nie jemandem erzählt?|Was erzählst du auf jeder Party?
 Was war der schönste Tag in deinem Leben?|Welchen Tag in deinem Leben würdest du gern löschen?
-Was war deine schlechteste Entscheidung?|Was war deine beste Entscheidung?
+Was war deine schlechteste Entscheidung?|Was war deine schnellste Entscheidung?
 Worum beneidest du andere?|Worum beneiden dich andere?
-Was willst du in fünf Jahren erreicht haben?|Was hast du dieses Jahr endlich geschafft?
+Was willst du in fünf Jahren erreicht haben?|Was nimmst du dir jedes Silvester vor und machst es nie?
 Welcher Mensch hat dich am meisten geprägt?|Welchen Menschen vermisst du am meisten?
 Was ist dir in einer Freundschaft am wichtigsten?|Woran ist bei dir mal eine Freundschaft zerbrochen?
 Worüber denkst du zu viel nach?|Worüber könntest du stundenlang reden?
@@ -78,12 +78,12 @@ Auf einer Skala von 1 bis 10: Wie zufrieden bist du mit deinem Job oder der Schu
 Auf einer Skala von 1 bis 10: Wie selbstbewusst bist du?|Auf einer Skala von 1 bis 10: Wie schüchtern bist du bei Fremden?
 Auf einer Skala von 1 bis 10: Wie nachtragend bist du?|Auf einer Skala von 1 bis 10: Wie neugierig bist du?
 Wie viele Euro hast du mal für etwas völlig Unnötiges ausgegeben?|Wie viele Euro möchtest du im Monat verdienen?
-Wofür bist du dankbar?|Worauf könntest du locker verzichten?
+Wofür bist du dankbar?|Was vermisst du nach einer Woche Camping?
 Was hat dich dieses Jahr am meisten überrascht?|Was hat dich dieses Jahr am meisten genervt?
 Welchen Rat hättest du besser befolgt?|Welchen Rat gibst du anderen ständig?
 Was hast du von deiner Mutter geerbt?|Was machst du ganz anders als deine Eltern?
 Wer bringt dich immer zum Lachen?|Wer bringt dich immer zur Weißglut?
-Was gibt dir Energie?|Was raubt dir Energie?
+Was gibt dir Energie?|Was hält dich nachts wach?
 Mit welchem Wort würdest du dich beschreiben?|Mit welchem Wort würde dich dein Ex beschreiben?
 Was wolltest du schon immer lernen?|Was hast du gelernt und nie wieder gebraucht?
 Welche Regel brichst du regelmäßig?|Welche Regel ist dir heilig?
@@ -126,11 +126,21 @@ Auf einer Skala von 1 bis 10: Wie gern magst du Kinder?|Auf einer Skala von 1 bi
 Wie viele Enten könntest du gleichzeitig tragen?|Wie viele Einkaufstüten könntest du gleichzeitig tragen?
 Gegen wie viele Fünftklässler würdest du im Kampf gewinnen?|Gegen wie viele Gänse würdest du im Kampf gewinnen?
 Wie viele Minuten könntest du über Käse reden?|Wie viele Minuten könntest du über Fußball reden?
-Wie viele Tage würdest du im Dschungelcamp durchhalten?|Wie viele Tage würdest du im Kloster durchhalten?` },
+Wie viele Tage würdest du im Dschungelcamp durchhalten?|Wie viele Tage würdest du im Kloster durchhalten?
+Auf einer Skala von 1 bis 10: Wie süchtig bist du nach deinem Handy?|Auf einer Skala von 1 bis 10: Wie süchtig bist du nach Süßem?
+Auf einer Skala von 1 bis 10: Wie peinlich sind deine alten Fotos?|Auf einer Skala von 1 bis 10: Wie peinlich ist dein Musikgeschmack?
+Auf einer Skala von 1 bis 10: Wie gut siehst du direkt nach dem Aufwachen aus?|Auf einer Skala von 1 bis 10: Wie gut gelaunt bist du direkt nach dem Aufwachen?
+Auf einer Skala von 1 bis 10: Wie gut würdest du eine Zombie-Apokalypse überstehen?|Auf einer Skala von 1 bis 10: Wie gut kämst du allein auf einer Insel klar?
+Auf einer Skala von 1 bis 10: Wie tollpatschig bist du?|Auf einer Skala von 1 bis 10: Wie gut kannst du einparken?
+Auf einer Skala von 1 bis 10: Wie gut kannst du Witze erzählen?|Auf einer Skala von 1 bis 10: Wie gut kannst du Geschenke einpacken?
+Wie viele Lieder brauchst du, bis du tanzt?|Wie viele Lieder kannst du komplett mitsingen?
+Wie viele Minuten brauchst du, um einen Koffer zu packen?|Wie viele Minuten brauchst du, um ein Geschenk auszusuchen?
+Wie viele Nachrichten schreibst du am Tag?|Wie viele Fotos machst du in einer Woche?
+Wie viele Selfies hast du auf dem Handy?|Wie viele Screenshots hast du auf dem Handy?` },
   { id: 'f-essen', name: 'Essen & Trinken', woerter: `
 Was ist dein Lieblingsessen?|Welches Essen konntest du als Kind nicht ausstehen?
-Was willst du auf keinen Fall auf deiner Pizza?|Was muss unbedingt auf deine Pizza?
-Welches Gemüse kannst du nicht ausstehen?|Welches Gemüse isst du am liebsten?
+Was muss unbedingt auf deine Pizza?|Was muss unbedingt in deinen Döner?
+Welches Gemüse kannst du nicht ausstehen?|Welches Gemüse würdest du als Waffe benutzen?
 Was isst du nachts um drei?|Was isst du vor dem Fernseher?
 Was kannst du am besten kochen?|Was hast du beim Kochen schon mal verbrannt?
 Was bestellst du im Restaurant fast immer?|Was bestellst du nie im Restaurant?
@@ -160,8 +170,8 @@ Was isst du direkt aus der Packung?|Was isst du nur mit Messer und Gabel?
 Was kaufst du im Supermarkt, obwohl du nur Milch wolltest?|Was kaufst du nachts an der Tankstelle?` },
   { id: 'f-frueher', name: 'Kindheit & Schule', woerter: `
 Was wolltest du als Kind werden?|Welchen Beruf hättest du heute gern?
-Welches Schulfach war dein liebstes?|In welchem Schulfach warst du am schlechtesten?
-Wovor hattest du als Kind Angst?|Was fandest du als Kind total langweilig?
+Welches Schulfach war dein liebstes?|In welchem Schulfach hast du am meisten geschlafen?
+Wovor hattest du als Kind Angst?|Was mochtest du als Kind überhaupt nicht?
 Was war dein Lieblingsspielzeug?|Was war dein Lieblingskleidungsstück als Kind?
 Welche Serie hast du als Kind geschaut?|Welche Serie hast du als Erwachsener am schnellsten durchgeschaut?
 Wofür hast du als Kind Ärger bekommen?|Wofür hast du als Kind Lob bekommen?
@@ -202,18 +212,18 @@ Was machst du an einem freien Samstag?|Was machst du an einem Montagabend?
 Welches Tier würdest du gern im Urlaub sehen?|Welchem Tier willst du im Urlaub nie begegnen?
 Was bringst du aus dem Urlaub mit?|Was schenkst du deiner Mutter zum Geburtstag?
 Mit welchem Promi würdest du verreisen?|Mit welchem Promi würdest du im Aufzug stecken bleiben?
-Was machst du am Strand?|Was machst du beim Wandern?
+Was machst du am Strand?|Was machst du im Park?
 Wohin würdest du spontan übers Wochenende fahren?|Wohin würdest du in die Flitterwochen fahren?
 Welche Sprache würdest du gern können?|Welche Sprache klingt für dich am lustigsten?
 Was steht auf deiner Bucketlist?|Was hast du dich schon mal getraut, worauf du stolz bist?
-Was war dein schönster Urlaub?|Was war dein schlimmster Urlaub?
+Was ging in deinem schlimmsten Urlaub schief?|Was ging auf deiner letzten Familienfeier schief?
 Was bestellst du an der Strandbar?|Was bestellst du an der Skihütte?
 Welche Sehenswürdigkeit willst du unbedingt sehen?|Welche Sehenswürdigkeit hat dich enttäuscht?
 Mit wem würdest du nie wieder verreisen?|Mit wem würdest du sofort eine Weltreise machen?
 Was machst du auf langen Autofahrten?|Was machst du abends im Hotel?
 Was hast du auf einer Reise mal verloren?|Was hast du auf einer Reise zu viel bezahlt?
 Welchen Sport würdest du gern beherrschen?|Bei welchem Sport hast du dich blamiert?
-Welches Souvenir steht bei dir zu Hause?|Welches Spiel hast du zu Hause im Schrank?
+Welches Souvenir steht bei dir zu Hause?|Was steht bei dir zu Hause nur herum?
 Worauf freust du dich im Sommer?|Worauf freust du dich im Winter?
 Was machst du im Schwimmbad als Erstes?|Was machst du im Freizeitpark als Erstes?` },
   { id: 'f-medien', name: 'Filme, Musik & Stars', woerter: `
@@ -227,9 +237,9 @@ Welche Filmfigur wärst du gern?|Welche Filmfigur würdest du heiraten?
 Welcher Schauspieler soll dich im Film deines Lebens spielen?|Welchen Schauspieler findest du überbewertet?
 Welche Band würdest du gern live sehen?|Welche Band findest du schrecklich?
 Welches Computerspiel hast du am längsten gespielt?|Bei welchem Computerspiel bist du ausgerastet?
-Welchen Disneyfilm magst du am liebsten?|Welchen Disneyfilm findest du langweilig?
+Welchen Disneyfilm magst du am liebsten?|Bei welchem Disneyfilm hast du geheult?
 Welches Lied ist dein peinlichster Lieblingssong?|Welches Lied macht dich traurig?
-Welchen Superhelden findest du am coolsten?|Welchen Superhelden findest du langweilig?
+Welchen Superhelden findest du am coolsten?|Welchen Superhelden würdest du im Armdrücken besiegen?
 In welcher Show würdest du mitmachen?|Welche Show schaust du heimlich?
 Welches Buch hast du zuletzt gelesen?|Welches Buch musstest du in der Schule lesen?
 Welchen Promi würdest du zum Bundeskanzler wählen?|Welchen Promi hättest du gern als Mitbewohner?
@@ -281,7 +291,7 @@ Was wäre dein Kampfname als Wrestler?|Was wäre dein Name als Zauberer?
 Was gibt es auf deiner Beerdigung zu essen?|Was gibt es auf deiner Hochzeit zu essen?
 Welchen Satz würdest du einem Papagei beibringen?|Welchen Satz würdest du auf deine Fußmatte drucken?` },
   { id: 'f-peinlich', name: 'Peinliche Wahrheiten', woerter: `
-Was ist dir zuletzt peinlich gewesen?|Was ist dir zuletzt richtig gut gelungen?
+Was ist dir zuletzt peinlich gewesen?|Worüber hast du zuletzt laut gelacht?
 Wobei wurdest du schon mal erwischt?|Wobei hast du dich schon mal verletzt?
 Worüber hast du zuletzt gelogen?|Worüber hast du zuletzt mit deiner Familie geredet?
 Was machst du nur, wenn niemand zusieht?|Was machst du im Auto, wenn du allein fährst?
@@ -316,6 +326,106 @@ Was machst du, wenn du jemandem winkst, der dich gar nicht meint?|Was machst du,
 Was hast du schon mal mit Klebeband repariert?|Was hast du schon mal mit Spucke sauber gemacht?
 Wie viele Tage trägst du im Notfall dieselbe Unterhose?|Wie viele Tage hältst du es im Notfall ohne Zähneputzen aus?
 Wie viele Sekunden darf Essen am Boden liegen, bis du es nicht mehr isst?|Wie viele Sekunden hältst du es unter der kalten Dusche aus?` },
+  { id: 'f-klappe', name: 'Große Klappe', woerter: `
+Wie viele Minuten würdest du in einem Boxring überleben?|Wie viele Minuten würdest du ein Gespräch über Steuern überleben?
+Wie viele Stunden würdest du allein nachts im Wald durchhalten?|Wie viele Stunden würdest du samstags im Möbelhaus durchhalten?
+Wie viele Hamster könntest du gleichzeitig hüten?|Wie viele Kleinkinder könntest du gleichzeitig hüten?
+Wie viele hart gekochte Eier schaffst du am Stück?|Wie viele Chicken Nuggets schaffst du am Stück?
+Wie viele Sekunden könntest du einer Kuh in die Augen starren?|Wie viele Sekunden könntest du einem Fremden in die Augen starren?
+Wie viele Minuten könntest du dich als Arzt ausgeben, bis es auffliegt?|Wie viele Minuten könntest du dich tot stellen, bis es auffliegt?
+Wie viele Hauptstädte könntest du aus dem Kopf aufzählen?|Wie viele Pokémon könntest du aus dem Kopf aufzählen?
+Wie viele Stockwerke steigst du, bis du keuchst?|Wie viele Stockwerke würdest du eine Waschmaschine hochtragen?
+Wie viele Stunden könntest du am Stück schweigen?|Wie viele Stunden könntest du am Stück reden?
+Wie viele Leute müssten dich festhalten, wenn du wütend bist?|Wie viele Leute müssten dich tragen, wenn du ohnmächtig bist?
+Wie viele Leute würden dir beim Umzug helfen?|Wie viele Leute würden dir helfen, eine Leiche zu verstecken?
+Wie viele Tage würdest du als Bundeskanzler durchhalten?|Wie viele Tage würdest du als Clown auf Kindergeburtstagen durchhalten?
+Wie viele Runden Karussell schaffst du, bis dir schlecht wird?|Wie viele Stücke Torte schaffst du, bis dir schlecht wird?
+Wie viele Sekunden könntest du dich auf einem wilden Pferd halten?|Wie viele Sekunden könntest du auf einem Bein stehen?
+Wie viele Minuten würdest du im Verhör schweigen, bis du alles verrätst?|Wie viele Minuten würdest du in einem Schrank stillhalten, ohne zu kichern?
+Wie viele Kilo könntest du einen Kilometer weit tragen?|Wie viele Kilo Pommes könntest du in einer Woche essen?
+Wie viele von zehn Elfmetern würdest du gegen einen Profi treffen?|Wie viele von zehn Dosen würdest du beim Dosenwerfen treffen?
+Wie viele Tage könntest du heimlich im Kaufhaus wohnen?|Wie viele Tage könntest du blaumachen, bis es jemand merkt?
+Wie viele Meter rennst du vor einem Bären weg, bis er dich hat?|Wie viele Meter schwimmst du, bis dir die Puste ausgeht?
+Wie viele Wochen überlebt eine Pflanze bei dir?|Wie viele Wochen hält bei dir ein guter Vorsatz?
+Wie viele Stunden kannst du ein Geheimnis für dich behalten?|Wie viele Stunden kannst du beleidigt sein?
+Auf einer Skala von 1 bis 10: Wie gut wärst du als Bankräuber?|Auf einer Skala von 1 bis 10: Wie gut wärst du als Babysitter?
+Auf einer Skala von 1 bis 10: Wie gut kämst du im Gefängnis klar?|Auf einer Skala von 1 bis 10: Wie gut kämst du auf einem Kreuzfahrtschiff klar?
+Auf einer Skala von 1 bis 10: Wie gut kannst du lügen?|Auf einer Skala von 1 bis 10: Wie gut kannst du rückwärts einparken?
+Auf einer Skala von 1 bis 10: Wie gut könntest du ein Flugzeug landen?|Auf einer Skala von 1 bis 10: Wie gut könntest du eine Kuh melken?
+Auf einer Skala von 1 bis 10: Wie bedrohlich wirkst du nachts auf Fremde?|Auf einer Skala von 1 bis 10: Wie vertrauenswürdig wirkst du auf alte Damen?
+Auf einer Skala von 1 bis 10: Wie gut kannst du mit Kritik umgehen?|Auf einer Skala von 1 bis 10: Wie gut kannst du mit einer Kettensäge umgehen?` },
+  { id: 'f-preis', name: 'Jeder hat seinen Preis', woerter: `
+Für wie viele Euro würdest du deinen Vornamen in Gurke ändern?|Für wie viele Euro würdest du dir eine Gurke auf den Arm tätowieren lassen?
+Für wie viele Euro würdest du ein Jahr lang auf Käse verzichten?|Für wie viele Euro würdest du ein Jahr lang auf Musik verzichten?
+Für wie viele Euro würdest du deinem Chef oder Lehrer die Meinung sagen?|Für wie viele Euro würdest du deinem Chef oder Lehrer die Füße massieren?
+Für wie viele Euro würdest du dein Handy einen Monat lang abgeben?|Für wie viele Euro würdest du dein Handy entsperrt deiner Mutter geben?
+Für wie viele Euro würdest du auf einer fremden Hochzeit eine Rede halten?|Für wie viele Euro würdest du auf einer Beerdigung laut pupsen?
+Für wie viele Euro würdest du ein Jahr lang nur Crocs tragen?|Für wie viele Euro würdest du ein Jahr lang nur elegante Abendmode tragen?
+Für wie viele Euro würdest du mit deinem Ex in den Urlaub fahren?|Für wie viele Euro würdest du mit deinem Chef oder Lehrer in die Sauna gehen?
+Für wie viele Euro würdest du deinen besten Freund einen Monat lang ignorieren?|Für wie viele Euro würdest du deinen besten Freund einen Monat lang beherbergen?
+Für wie viele Euro würdest du eine Stunde in einem Zimmer voller Tauben sitzen?|Für wie viele Euro würdest du eine Stunde in einem Zimmer voller Babys sitzen?
+Für wie viele Euro würdest du dir die Augenbrauen abrasieren?|Für wie viele Euro würdest du ein Jahr lang nicht zum Friseur gehen?
+Für wie viele Euro würdest du auf einer Familienfeier deinen Suchverlauf vorlesen?|Für wie viele Euro würdest du auf einer Familienfeier ein Liebesgedicht vortragen?
+Wie viele Euro würdest du zahlen, um nie wieder putzen zu müssen?|Wie viele Euro würdest du zahlen, um nie wieder schlafen zu müssen?
+Wie viele Euro gibst du einem guten Straßenmusiker?|Wie viele Euro gibst du einem schlechten Straßenmusiker, damit er aufhört?
+Wie viele Euro gibst du für ein Hochzeitsgeschenk aus?|Wie viele Euro würdest du zahlen, um eine Hochzeit zu schwänzen?
+Wie viele Euro würdest du für einen Sitzplatz im vollen Zug zahlen?|Wie viele Euro würdest du für ein sauberes Klo auf einem Festival zahlen?
+Wie viele Cent müssen auf dem Boden liegen, damit du dich bückst?|Wie viele Cent Trinkgeld gibst du für einen Kaffee?
+Wie viele Euro dürfte deine Beerdigung kosten?|Wie viele Euro dürfte deine Hochzeit kosten?
+Wie viele Euro gibst du bei einem ersten Date aus?|Wie viele Euro gibst du zum Muttertag für deine Mutter aus?` },
+  { id: 'f-suenden', name: 'Kleine Sünden', woerter: `
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Socken in Sandalen?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Schuhe im Bett?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Nudeln mit Ketchup?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Pizza mit Ananas?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Schwarzfahren?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Vordrängeln?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du warme Cola?|Auf einer Skala von 1 bis 10: Wie schlimm findest du kalte Pommes?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Sprachnachrichten über fünf Minuten?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Anrufe ohne Vorwarnung?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Klatschen nach der Landung?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Singen im vollen Bus?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du einen vergessenen Geburtstag?|Auf einer Skala von 1 bis 10: Wie schlimm findest du eine ungespülte Pfanne?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du Spoiler zu deiner Serie?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Lügen aus Höflichkeit?
+Auf einer Skala von 1 bis 10: Wie schlimm findest du fremde Haare im Abfluss?|Auf einer Skala von 1 bis 10: Wie schlimm findest du Krümel im Bett?
+Auf einer Skala von 1 bis 10: Wie schuldig fühlst du dich beim Blaumachen?|Auf einer Skala von 1 bis 10: Wie schuldig fühlst du dich beim letzten Stück Kuchen?
+Auf einer Skala von 1 bis 10: Wie leicht bist du zu bestechen?|Auf einer Skala von 1 bis 10: Wie leicht bist du zu erschrecken?
+Auf einer Skala von 1 bis 10: Wie streng urteilst du über fremde Einkaufswagen?|Auf einer Skala von 1 bis 10: Wie streng urteilst du über fremde Kindernamen?
+Auf einer Skala von 1 bis 10: Wie gern lästerst du?|Auf einer Skala von 1 bis 10: Wie gern entschuldigst du dich?
+Wie oft im Monat schreibst du „Bin gleich da“ und liegst noch im Bett?|Wie oft im Monat isst du im Bett?
+Wie viele Tage lässt du einen Teller stehen, bis du ihn spülst?|Wie viele Tage lässt du eine Nachricht liegen, bis du antwortest?
+Wie viele Wochen benutzt du dasselbe Handtuch?|Wie viele Wochen benutzt du dieselbe Zahnbürste?
+Wie oft drückst du morgens auf Schlummern?|Wie oft trägst du ein T-Shirt, bis du es wäschst?
+Wie viele Abos zahlst du, ohne sie zu nutzen?|Wie viele Streaming-Konten von anderen nutzt du mit?
+Wie viele Notlügen erzählst du pro Woche?|Wie viele Komplimente machst du pro Woche?
+Wie viele Blatt Klopapier nimmst du auf einmal?|Wie viele Taschentücher verbrauchst du bei Schnupfen am Tag?
+Wie viele Chats hast du stummgeschaltet?|Wie viele Leute hast du blockiert?
+Wie viele Minuten sitzt du noch auf dem Klo, obwohl du fertig bist?|Wie viele Minuten starrst du am Tag in den Kühlschrank?
+Wie viele Tage alte Pizza würdest du noch essen?|Wie viele Tage alte Socken würdest du noch anziehen?
+Wie viele Tüten hast du in deiner Tüte voller Tüten?|Wie viele Ladekabel hast du in deiner Kramschublade?
+Wie viele verschiedene Passwörter benutzt du?|Wie viele Leute kennen deinen Handycode?
+Was hast du schon mal aus einem Hotel mitgenommen?|Was hast du schon mal in einem Hotel vergessen?
+Was versteckst du, bevor Besuch kommt?|Was zeigst du jedem Besuch als Erstes?` },
+  { id: 'f-worte', name: 'Sprüche & Ausreden', woerter: `
+Was sagst du, wenn nachts ein Einbrecher in deiner Küche steht?|Was sagst du, wenn nachts dein Mitbewohner in deiner Küche steht?
+Was sagst du, wenn die Polizei dich anhält?|Was sagst du, wenn ein Zauberer dich auf die Bühne holt?
+Was sagst du als Erstes, wenn du aus dem Koma aufwachst?|Was sagst du als Erstes, wenn du verkatert aufwachst?
+Was antwortest du dem Zahnarzt auf die Frage nach der Zahnseide?|Was antwortest du dem Arzt auf die Frage nach dem Alkohol?
+Was sagst du bei einem Heiratsantrag, den du nicht willst?|Was sagst du einem Vertreter, der dir einen Staubsauger verkaufen will?
+Was antwortest du auf „Wir müssen reden“?|Was antwortest du auf „Hast du am Samstag Zeit“?
+Was antwortest du auf „Ich liebe dich“, wenn es dir zu früh ist?|Was antwortest du auf „Ich hab für dich gekocht“, wenn es verbrannt riecht?
+Was flüsterst du einem nervösen Pferd ins Ohr?|Was flüsterst du einem weinenden Freund ins Ohr?
+Was sagst du, wenn du im Meeting oder Unterricht eingeschlafen bist?|Was sagst du, wenn du auf einer Beerdigung lachen musst?
+Was würdest du vor dem Altar statt „Ja“ sagen?|Was würdest du vor Gericht zu deiner Verteidigung sagen?
+Was schreibst du in deine Kündigung?|Was schreibst du in eine Beileidskarte?
+Was schreibst du auf einen Zettel an deine lauten Nachbarn?|Was schreibst du auf einen Zettel an das Auto, das du gerammt hast?
+Was sagst du zu einem Kind, das nicht ins Bett will?|Was sagst du zu einem Drucker, der nicht drucken will?
+Was ist dein Schlachtruf vor einem Kampf?|Was ist dein letzter Satz vor dem Einschlafen?
+Was sagst du, wenn man dich beim Nasebohren erwischt?|Was sagst du, wenn man dich beim Naschen im Supermarkt erwischt?
+Wie begrüßt du den König von England?|Wie begrüßt du deinen Ex, wenn du ihn zufällig triffst?
+Wie verabschiedest du dich von einem toten Goldfisch?|Wie verabschiedest du dich von einem furchtbaren Date?
+Was würdest du als Pilot bei starken Turbulenzen durchsagen?|Was würdest du als Zahnarzt kurz vor dem Bohren sagen?
+Was rufst du, wenn es nachts im Wald hinter dir knackt?|Was rufst du, wenn der Kellner dich nicht sieht?
+Mit welchem Satz von dir fängt jede Katastrophe an?|Mit welchem Satz kündigst du an, dass du nach Hause willst?
+Womit lockst du eine fremde Katze an?|Womit lockst du deine Freunde auf deine Party?
+Was sagst du dir selbst vor einer Prüfung?|Was sagst du dir selbst vor einem ersten Date?
+Was sagst du, wenn deine Oma dir heimlich Geld zusteckt?|Was sagst du, wenn ein Fremder dir heimlich Geld zusteckt?
+Was sagst du deiner Pflanze, damit sie wächst?|Was sagst du deinem Team in der Halbzeit, wenn es 0 zu 5 steht?` },
   { id: 'f-spicy', name: 'Spicy', ab18: true, woerter: `
 Wen hier findest du am attraktivsten?|Wen hier würdest du beim ersten Date sitzen lassen?
 Wen hier würdest du küssen?|Mit wem hier hältst du es keine Woche in einer WG aus?

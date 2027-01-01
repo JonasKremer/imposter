@@ -1,9 +1,10 @@
 # Imposter
 
-Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder alle spielen in einer Lobby am eigenen Handy. Es gibt zwei Spiele:
+Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder alle spielen in einer Lobby am eigenen Handy. Es gibt drei Spiele:
 
 - **Geheimes Wort:** Alle sehen dasselbe Wort, nur der Imposter nicht.
 - **Falsche Frage:** Alle beantworten geheim dieselbe Frage, nur der Imposter bekommt unbemerkt eine ähnliche andere. Danach erscheinen alle Antworten.
+- **Falsche Zahl:** Alle bekommen ein Thema und heimlich dieselbe Zahl von 1 bis 10 und schreiben ein passendes Beispiel, nur der Imposter hat unbemerkt eine andere Zahl. Danach erscheinen alle Beispiele.
 
 **Starten:** `index.html` im Browser öffnen. Kein Build, keine Installation. Das Spiel ist fürs Handy gemacht; über „Zum Home-Bildschirm“ startet es wie eine App.
 
@@ -18,7 +19,7 @@ Deutsches Partyspiel für 3 bis 30 Leute. Entweder geht ein Handy herum, oder al
 
 ## Lobby (jeder am eigenen Handy)
 
-Oben „Online“ wählen. Einer tippt auf „Lobby öffnen“ und ist Host. Die anderen scannen den QR-Code, öffnen den Link oder geben den Code ein. Mit nur ein oder zwei Leuten startet nach einer Warnung eine Testrunde ohne Punkte. Jeder sieht seine Karte oder Frage auf dem eigenen Handy, antwortet und stimmt dort ab. Der Host wählt Spiel und Kategorien und schaltet weiter; sein Handy muss dabei an und die Seite offen bleiben. Der Host kann die Leitung abgeben; verschwindet er, kann jeder Gast übernehmen (Punkte bleiben, die laufende Runde verfällt).
+Oben „Online“ wählen. Einer tippt auf „Lobby öffnen“ und ist Host. Die anderen scannen den QR-Code, öffnen den Link oder geben den Code ein. Mit nur ein oder zwei Leuten startet nach einer Warnung eine Testrunde ohne Punkte. Jeder sieht seine Karte, Frage oder Zahl auf dem eigenen Handy, antwortet und stimmt dort ab. Der Host wählt Spiel und Kategorien und schaltet weiter; sein Handy muss dabei an und die Seite offen bleiben. Der Host kann die Leitung abgeben; verschwindet er, kann jeder Gast übernehmen (Punkte bleiben, die laufende Runde verfällt).
 
 Einstellbar sind Antwort-, Diskussions- und Abstimmzeit. „Runde sofort auflösen“ beendet eine Runde ohne Punkte.
 
@@ -30,7 +31,11 @@ Alle Wörter stehen in `woerter.js`, eine Zeile pro Eintrag: `Wort|Hilfswort` od
 
 ## Fragen ändern
 
-Alle Fragenpaare stehen in `fragen.js`, eine Zeile pro Runde: `Frage|Ähnliche Frage`.
+Alle Fragenpaare stehen in `fragen.js`, eine Zeile pro Runde: `Frage|Ähnliche Frage`. Eigene Fragen lassen sich auch direkt im Spiel eintragen.
+
+## Themen für „Falsche Zahl“ ändern
+
+Alle Themen stehen in `zahlen.js`, eine Zeile pro Thema: `Thema|das heißt 1|das heißt 10`. Das Thema hat höchstens 40 Zeichen, die beiden Enden höchstens 25.
 
 ## Figuren ändern
 
