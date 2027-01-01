@@ -34,4 +34,6 @@ Alle Fragenpaare stehen in `fragen.js`, eine Zeile pro Runde: `Frage|Ähnliche F
 
 ## Figuren ändern
 
-Die 40 Spielfiguren (Name, Farbe, Verkleidung) stehen in `figuren.js`.
+Die 40 Spielfiguren (Name, Farbe, Verkleidung) stehen in `figuren.js`, dazu der Kopfschmuck und die Farben für selbst gestaltete Enten.
+
+Nach Änderungen an einer `.js`-Datei die Nummer hinter `?v=` in `index.html` hochzählen, damit alle Handys die neue Fassung laden.

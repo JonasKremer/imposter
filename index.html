@@ -106,7 +106,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 .code{font:400 clamp(30px,10vw,42px)/1 "Lilita One",sans-serif;letter-spacing:.06em;margin:4px 0 12px}.qr{background:#fff;border-radius:14px;padding:4px}.qr svg{display:block;width:100%;height:auto}.paar{display:flex;flex-wrap:wrap;gap:8px}.paar button{flex:1 1 auto;padding-inline:10px;font-size:15px}
 .fristzeile{display:flex;justify-content:center;align-items:center;gap:10px}.frist{align-self:center;font:400 26px/1 "Lilita One",sans-serif;padding:8px 18px;border-radius:99px;background:light-dark(#0002,#fff2)}.frist.knapp{background:var(--yel);color:#2a1a00}
 .emojis{display:grid;grid-template-columns:repeat(7,minmax(0,44px));justify-content:center;gap:5px}.emojis button{width:100%;height:44px;min-height:0;margin:0;padding:0;font-size:22px;line-height:1;border-radius:22px}
-.flieg{position:fixed;bottom:90px;z-index:9;font-size:44px;line-height:1;text-align:center;pointer-events:none;animation:flieg 2.5s ease-out forwards}.flieg small{display:block;font:700 13px/1.3 Nunito,sans-serif;background:#111c;color:#fff;border-radius:9px;padding:1px 8px;margin-top:3px}
+.flieg{position:fixed;bottom:90px;z-index:9;font-size:60px;line-height:1;text-align:center;pointer-events:none;animation:flieg 2.5s ease-out forwards}.flieg small{display:block;font:700 13px/1.3 Nunito,sans-serif;background:#111c;color:#fff;border-radius:9px;padding:1px 8px;margin-top:3px}
 .flieg.eigen{translate:-50% 0;animation-name:start}@keyframes start{0%{transform:scale(.7)}12%{transform:translateY(-14px) scale(1.35)}25%{transform:translateY(-30px)}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
 @keyframes flieg{0%{transform:translateY(40px) scale(.4);opacity:0}8%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(-55vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.flieg,.flieg.eigen{animation:none}}
@@ -185,11 +185,12 @@ const thema = {
 </head>
 <body>
 <main id="app"><noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript></main>
-<script src="woerter.js"></script>
-<script src="fragen.js"></script>
-<script src="figuren.js"></script>
-<script src="qrcode.js"></script>
-<script src="netz.js"></script>
+<!-- ?v= hochzählen, wenn sich eine dieser Dateien ändert, sonst mischt das Handy alte und neue -->
+<script src="woerter.js?v=12"></script>
+<script src="fragen.js?v=12"></script>
+<script src="figuren.js?v=12"></script>
+<script src="qrcode.js?v=12"></script>
+<script src="netz.js?v=12"></script>
 <script>
 {
 const app = document.getElementById('app'), KEY = 'imposter-v1';
@@ -747,7 +748,7 @@ function entfernen(p) { if (S.r) p.weg = true; else S.spieler = S.spieler.filter
 const vorrang = (d, amt, k) => d.amt > amt || (d.amt === amt && d.hk < k);
 function empfang(d) {
   if (!inLobby() || !d) return;
-  if (d.t === 'emoji') return zeigeEmoji(d);
+  if (d.t === 'emoji') return zeigeEmoji({ ...d, n: d.n ?? Funk.kennung() }); // ältere Versionen schicken keine Kennung
   if (G) { if (['stand', 'zu', 'uebergabe'].includes(d.t)) vomHost(d); return; }
   if (d.t === 'stand') { if (d.hk !== S.lobby.k && vorrang(d, S.lobby.amt, S.lobby.k)) gastWerden(d); return; }
   vomGast(d);
@@ -1019,6 +1020,19 @@ setInterval(() => { if (!inLobby()) return; if (G) melden(true); else { rundruf(
 let wachhalter = null;
 const wachbleiben = async () => { if (inLobby() && !document.hidden && (!wachhalter || wachhalter.released)) try { wachhalter = await navigator.wakeLock?.request('screen'); } catch {} };
 document.addEventListener('visibilitychange', wachbleiben); app.addEventListener('click', wachbleiben);
+
+// Neue Version da? Dann von selbst neu laden, aber nur im Menü oder Warteraum, nie mitten in einer Runde oder beim Tippen.
+let geprueftUm = 0;
+async function neuesteVersion() {
+  if (document.hidden || Date.now() - geprueftUm < 60000) return; geprueftUm = Date.now();
+  try {
+    const neu = Date.parse((await fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' })).headers.get('last-modified'));
+    if (!(neu > Date.parse(document.lastModified) + 1000) || sessionStorage.getItem('imposter-neu') === String(neu)) return;
+    if (!['setup', 'warten'].includes(S.screen) || blatt || document.activeElement?.matches('input,textarea')) { geprueftUm = 0; return; }
+    sessionStorage.setItem('imposter-neu', neu); save(); location.reload();
+  } catch {}
+}
+document.addEventListener('visibilitychange', neuesteVersion); setInterval(neuesteVersion, 20000); setTimeout(neuesteVersion, 1500);
 
 // Start: Einladungslink, laufender Besuch oder eigene Lobby nach einem Neuladen
 const ausLink = () => { const c = location.hash.slice(1); if (!/^[A-Za-z0-9]{6}$/.test(c)) return false; history.replaceState(null, '', location.pathname + location.search); if (c.toUpperCase() !== S.lobby?.code) beitreten(c); return true; };
