@@ -19,7 +19,14 @@ Gründe, die Polizei zu rufen|völlig lächerlich|sofort anrufen
 Funde im Badschrank von Freunden|langweilig|du rennst weg
 Nachrichten nachts um drei|schlaf weiter|sofort hellwach
 Hobbys|völlig normal|ruf die Polizei
-Käufe nachts im Internet|sehr vernünftig|totaler Unsinn` },
+Käufe nachts im Internet|sehr vernünftig|totaler Unsinn
+Gründe, nicht zum Sport zu gehen|glaubt jeder|glaubt kein Mensch
+Sachen, die du im Büro klauen kannst|merkt keiner|du fliegst raus
+Zettel an den Nachbarn|richtig nett|das gibt Krieg
+Dinge, die aus dem Fenster fallen|völlig egal|ruf den Notarzt
+Sätze beim Friseur|ganz normal|lauf weg
+Themen für einen Vortrag|alle schlafen ein|alle jubeln
+Gründe für einen freien Tag|sofort abgelehnt|sofort genehmigt` },
   { id: 'z-leute', name: 'Liebe & Leute', woerter: `
 Pannen beim ersten Date|halb so wild|du wanderst aus
 Geschenke für deine Mutter|sie ist enttäuscht|sie weint vor Glück
@@ -38,7 +45,14 @@ Bitten an deine Freunde|machen alle gern|Freundschaft vorbei
 Komplimente|fast beleidigend|du wirst rot
 Lügen|harmlose Notlüge|du landest im Knast
 Berufe für deinen Traumpartner|lieber nicht|Jackpot
-Sätze am Ende eines Dates|nie wieder|ihr heiratet morgen` },
+Sätze am Ende eines Dates|nie wieder|ihr heiratet morgen
+Reaktionen auf einen Heiratsantrag|sofort getrennt|überglücklich
+Gründe, jemanden zu blockieren|total kleinlich|absolut berechtigt
+Dinge, die dein Ex zurückgeben soll|völlig egal|nur mit Anwalt
+Entschuldigungen nach einem Streit|macht es schlimmer|alles vergeben
+Mitbringsel fürs erste Date|sehr charmant|ruf die Polizei
+Sätze beim Kennenlernen der Eltern|sehr höflich|Hausverbot
+Hobbys vom neuen Partner|total süß|lauf weg` },
   { id: 'z-essen', name: 'Essen & Party', woerter: `
 Snacks nachts um drei|noch vernünftig|hol dir Hilfe
 Pizzabeläge|sehr lecker|ein Verbrechen
@@ -57,7 +71,14 @@ Scharfes Essen|spürst du kaum|du spuckst Feuer
 Trinksprüche|alle gähnen|alle jubeln
 Tanzmoves auf einer Hochzeit|sehr elegant|Krankenwagen
 Dinge, die du für Geld essen würdest|sogar umsonst|nur für eine Million
-Pannen beim Kochen|merkt keiner|Feuerwehr` },
+Pannen beim Kochen|merkt keiner|Feuerwehr
+Kuchen zum Geburtstag|bitte nicht|bester Tag des Jahres
+Füllungen für einen Döner|sehr lecker|ein Verbrechen
+Partyspiele|alle gehen heim|alle machen mit
+Sätze beim Probieren fremder Küche|sehr höflich|nie wieder eingeladen
+Gäste auf deiner Party|bitte nicht|Party gerettet
+Dinge, die in die Mikrowelle kommen|ganz normal|Feuerwehr
+Sätze in einer Restaurantkritik|fünf Sterne|ruf das Gesundheitsamt` },
   { id: 'z-wild', name: 'Wild & Absurd', woerter: `
 Tiere als Gegner im Kampf|schaffst du locker|dein letzter Tag
 Superkräfte|komplett nutzlos|Weltherrschaft
@@ -76,5 +97,12 @@ Mutproben|macht jedes Kind|macht nur ein Irrer
 Wünsche an eine gute Fee|total bescheiden|größenwahnsinnig
 Gegner beim Armdrücken|gewinnst du locker|Arm ab
 Fluchtfahrzeuge nach einem Bankraub|sofort geschnappt|du entkommst immer
-Namen für einen Hund|zum Kuscheln|alle rennen weg` },
+Namen für einen Hund|zum Kuscheln|alle rennen weg
+Jobs für einen Geist|todlangweilig|Traumjob
+Funde beim Graben im Garten|langweilig|du bist reich
+Ausreden bei der Polizei|glaubt jeder|ab in den Knast
+Dinge, die vom Himmel fallen|völlig harmlos|Weltuntergang
+Flüche einer Hexe|nur etwas lästig|dein Leben ist vorbei
+Fähigkeiten deiner Katze|ganz normal|sie regiert die Welt
+Ideen für einen Freizeitpark|todlangweilig|nur mit Helm und Anwalt` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));

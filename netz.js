@@ -14,11 +14,14 @@ class Funk {
   constructor(code, empfang, status) {
     Object.assign(this, { empfang, status, gesehen: new Set(), leitungen: [], zu: false });
     this.bereit = this.#schluessel(code).then(() => { if (!this.zu) this.leitungen = Funk.VERMITTLER.map(url => this.#leitung(url)); });
-    this.puls = setInterval(() => this.leitungen.forEach(l => l.offen && l.ws.send(new Uint8Array([0xC0, 0]))), 25000);
-    this.wach = () => { if (!document.hidden) this.leitungen.forEach(l => l.pruefen()); };
-    document.addEventListener('visibilitychange', this.wach); addEventListener('online', this.wach);
+    this.puls = setInterval(() => this.leitungen.forEach(l => l.fragen(4000)), 5000);
+    // Zurück aus einer anderen App, vom Sperrbildschirm oder aus dem Funkloch: Leitungen sofort prüfen und gleich den neuesten Stand holen
+    this.wach = () => { if (document.hidden || this.zu) return; this.leitungen.forEach(l => l.fragen(2000)); this.status(this.verbunden); };
+    document.addEventListener('visibilitychange', this.wach); for (const e of ['online', 'pageshow']) addEventListener(e, this.wach);
   }
   get verbunden() { return this.leitungen.some(l => l.offen); }
+
+  pruefen() { this.leitungen.forEach(l => l.probe || l.fragen(2900)); }
 
   async #schluessel(code) {
     const t = new TextEncoder(), roh = await crypto.subtle.importKey('raw', t.encode(code), 'PBKDF2', false, ['deriveBits']);
@@ -28,15 +31,16 @@ class Funk {
   }
 
   #leitung(url) {
-    const l = { offen: false, ws: null, warte: 1000, uhr: 0 };
+    const l = { offen: false, ws: null, warte: 1000, uhr: 0, probe: 0 };
     const los = () => {
-      clearTimeout(l.uhr); if (this.zu) return;
+      clearTimeout(l.uhr); clearTimeout(l.probe); l.probe = 0; if (this.zu) return;
       let puffer = new Uint8Array(0), ws;
       try { ws = l.ws = new WebSocket(url, 'mqtt'); } catch { return; }
       ws.binaryType = 'arraybuffer';
-      const frist = setTimeout(() => ws.close(), 9000);
+      const frist = setTimeout(weg, 9000);
       ws.onopen = () => ws.send(Funk.paket(0x10, [...Funk.text('MQTT'), 4, 2, 0, 60, ...Funk.text('imp' + Funk.kennung())]));
       ws.onmessage = e => {
+        if (l.ws !== ws) return; clearTimeout(l.probe); l.probe = 0; // es kommt etwas an, also lebt die Leitung
         const neu = new Uint8Array(puffer.length + e.data.byteLength); neu.set(puffer); neu.set(new Uint8Array(e.data), puffer.length); puffer = neu;
         for (;;) { // ein Paket kann geteilt oder zusammen mit anderen ankommen
           let laenge = 0, i = 1, faktor = 1, b;
@@ -49,13 +53,25 @@ class Funk {
         }
       };
       ws.onerror = () => {};
-      ws.onclose = () => {
-        clearTimeout(frist); if (l.ws !== ws) return;
-        l.offen = false; this.status(this.verbunden);
-        if (!this.zu) { l.uhr = setTimeout(los, l.warte); l.warte = Math.min(l.warte * 2, 15000); }
-      };
+      ws.onclose = weg;
+      // Nicht auf das Schließen warten: Eine tote Leitung meldet das am iPhone erst nach Minuten
+      function weg() { clearTimeout(frist); if (l.ws === ws) l.verloren(); }
     };
-    l.pruefen = () => { if (!l.ws || l.ws.readyState > 1) { l.warte = 1000; los(); } };
+    l.verloren = () => {
+      const alt = l.ws, war = l.offen; l.ws = null; l.offen = false; clearTimeout(l.probe); l.probe = 0;
+      try { alt?.close(); } catch {}
+      if (this.zu) return;
+      if (war) this.status(this.verbunden);
+      clearTimeout(l.uhr); l.uhr = setTimeout(los, l.warte); l.warte = Math.min(l.warte * 2, 10000);
+    };
+    // Fragt nach, ob die Leitung noch lebt. Kommt in der Zeit nichts zurück, wird sie neu aufgebaut.
+    l.fragen = ms => {
+      if (!l.ws) { if (ms < 3000) { l.warte = 1000; los(); } return; }
+      if (!l.offen) return; // ist noch im Aufbau, das hat seine eigene Frist
+      try { l.ws.send(new Uint8Array([0xC0, 0])); } catch {}
+      if (l.probe && ms > 3000) return;
+      clearTimeout(l.probe); l.probe = setTimeout(() => { l.warte = 300; l.verloren(); }, ms);
+    };
     los(); return l;
   }
 
@@ -77,8 +93,8 @@ class Funk {
     this.leitungen.forEach(l => l.offen && l.ws.readyState === 1 && l.ws.send(p));
   }
   schliessen() {
-    this.zu = true; clearInterval(this.puls); document.removeEventListener('visibilitychange', this.wach); removeEventListener('online', this.wach);
-    this.leitungen.forEach(l => { clearTimeout(l.uhr); l.ws?.close(); });
+    this.zu = true; clearInterval(this.puls); document.removeEventListener('visibilitychange', this.wach); for (const e of ['online', 'pageshow']) removeEventListener(e, this.wach);
+    this.leitungen.forEach(l => { clearTimeout(l.uhr); clearTimeout(l.probe); l.ws?.close(); });
   }
 
   static text(s) { const b = new TextEncoder().encode(s); return [b.length >> 8, b.length & 255, ...b]; }
