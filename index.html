@@ -55,7 +55,7 @@ input[type=text],select,textarea{width:100%;font-size:17px;background:var(--fiel
 .step{display:flex;align-items:center;gap:6px}.step output{font:400 28px "Lilita One",sans-serif;width:1.4em;text-align:center}.step button{width:44px;padding:0;font-size:22px}
 .step input[type=text]{width:64px;text-align:center;font:400 26px "Lilita One",sans-serif;padding:4px}.row.zahl{padding-top:0;border:0}.zahl label{flex:1}
 #impzeile .row{border-top:0}#impzeile+.row{border-top:1px solid var(--line)}
-::placeholder{color:var(--soft);opacity:.85}
+::placeholder{color:var(--soft);opacity:1}
 .sw{appearance:none;width:58px;height:34px;border-radius:20px;background:var(--soft);position:relative;margin:0;flex:none;cursor:pointer}
 .sw::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw:checked{background:#007c73}.sw:checked::after{transform:translateX(24px)}
@@ -335,6 +335,23 @@ body.erg:has(.play)::before{inset:0 0 auto;height:560px;background:repeating-con
 .mixe small{font-size:12px;font-weight:700;line-height:1}.mixe button:has(small){gap:1px}
 .fuss4{display:flex;gap:8px;max-width:520px;margin:0 auto}.fuss4 button{flex:1;min-width:0}.fuss4 .rev{background:#ffffff2b;color:#fff;min-height:52px;margin-bottom:5px;font-size:16px;padding-inline:6px}
 .e4 .play .antw{gap:3px 5px!important}.e4 .zeitzeile .big{font-size:26px}.e4 .antw li span{font-size:12px;line-height:1.15;padding-block:2px}.e4 .antw .fig{display:none}.e4 .antw small{display:inline;margin-right:5px}.e4 .antw b{display:inline}.e4 .stand2 .schar .fig{display:none}.e4 .stand2 .schar b{margin-top:0!important}.e4 .stand2 .schar em{top:-4px}.e4 .play .rund,.e4 .play .mond{width:34px;height:34px}.e4 .play .echt p{line-height:1.1}
+/* Lesbarkeit: Ist Platz, wird das Wichtigste größer (g1 bis g3), siehe passt(). Darunter liegen die Stufen zum Zusammenrücken. */
+.g1 .vote:not(.s4) small{font-size:14px!important;line-height:1.15;opacity:1;-webkit-line-clamp:5!important}
+.g1 .antw b{font-size:16px!important;line-height:1.2!important}.g1 .antw small{font-size:13px!important}.g1 .echt p{font-size:15px!important}.g1 .nachfrage{font-size:16px}
+.g1 .paarfrage p{font-size:16px!important}.g1 .play .paarfrage .enden,.g1 .play .enden{font-size:14px!important}
+.g1 .stand2 .schar:not(:has(li:nth-child(8))) li>span{white-space:normal;hyphens:auto;overflow-wrap:break-word;line-height:1.15}.g1 .stand2 .schar:not(:has(li:nth-child(6))){gap:8px 2px}
+.g1 .play .tipps.t2.flach b{white-space:normal}
+.g2 .vote:not(.s4) button{font-size:16px!important}.g2 .vote:not(.s4) small{font-size:15px!important;line-height:1.2}.g2 .antw b{font-size:17px!important}.g2 .antw small{font-size:14px!important}
+.g3 .vote:not(.s4) small{font-size:16px!important}.g3 .antw b{font-size:19px!important}.g3 .antw small{font-size:15px!important}.g3 .paarfrage p{font-size:17px!important}
+/* Eher werden Enten und Abstände kleiner als der Text */
+.g1:not(.g3) .play{gap:9px}.g1:not(.g3) .play .mid{gap:9px}.g1:not(.g3) .antw{gap:5px}.g1:not(.g3) .antw li span{padding-block:4px 5px}.g1:not(.g3) .antw .fig{width:40px;height:44px}.g1:not(.g3) .echt{padding-block:10px 11px}
+@media(min-height:601px){.g1:not(.g3) .vote:not(.meine):not(.s4) button .fig{height:48px!important}.g1:not(.g3) .tipps.t2.flach .wandel{height:60px!important}}
+.k .play{gap:7px!important;padding-top:max(8px,env(safe-area-inset-top))!important}.k .play .mid{gap:7px!important}.k .urteilgross{font-size:32px!important}.k .tipps.t2.flach .wandel{height:44px!important}.k .tipps li{padding-block:4px!important}.k .paarfrage{padding-block:7px!important}.k .paarfrage p{font-size:15px!important;line-height:1.2}
+.k .stand2{padding-block:6px!important}.k .stand2 .kopfzeile{margin-bottom:3px}.k .stand2 .kopfzeile button{min-height:34px;padding-block:3px}.k .stand2 .schar .fig{height:42px}
+.k .vote:not(.meine):not(.s4) button{padding-block:4px;min-height:0}.k .vote:not(.meine):not(.s4) button .fig{height:34px!important;margin:0}.k .vote:not(.s4) small{-webkit-line-clamp:4!important}body.k:not(.mitemo) .mid:has(.vote)>p{display:none}.k .echt{padding-block:7px 8px}.k .echt h2{font-size:19px}
+.g1 .stand2 .schar li>span{letter-spacing:-.02em;margin-inline:-3px}
+.naechste button:not(.go),.naechste .go small,.gruppen small,.mixe small,.see2 small{font-size:13px}.play .enden{font-size:13px}
+.ehrung p,.ehrung h1{text-shadow:0 1px 3px #0007}
 </style>
 <script>
 // Hell/Dunkel: ohne eigene Wahl gilt die Einstellung des Handys. Steht im Kopf, damit beim Laden nichts aufblitzt.
@@ -1526,12 +1543,14 @@ const ganz = () => ansicht() + blattHtml();
 function schluessel() { const r = S.r; return [!!G, !!S.lobby, S.screen, r?.nr, r?.stufe, r?.gewertet, !!S.karte, S.screen === 'reden' && !!r?.ende, G && S.modus, S.host, !!r?.frist].join(); }
 // Neues aus dem Netz: Auf derselben Seite nur die beweglichen Teile tauschen, damit Tastatur, Eingabe und Karte offen bleiben.
 // Zu hoch für den Schirm? Dann rückt die Ansicht stufenweise zusammen (e1 bis e4), bis sie passt. Innerhalb einer Ansicht wird sie nie wieder lockerer, damit nichts springt.
+const STUFEN = ['g1 g2 g3', 'g1 g2', 'g1', 'g1 k', 'e1', 'e1 e2', 'e1 e2 e3', 'e1 e2 e3 e4']; // von großem Text bis ganz eng
 let enge = 0, engeBei = '';
 function passt() {
   if (!app.querySelector('.play')) return;
   const ichBin = inLobby() && S.r?.ids ? ich() : 0, bei = `${S.screen} ${S.r?.nr} ${innerWidth} ${innerHeight} ${ichBin?.fertig} ${ichBin?.gewaehlt} ${zettelAn}`; if (bei !== engeBei) { enge = 0; engeBei = bei; }
-  const k = document.body.classList, stufen = () => { for (let i = 1; i < 5; i++) k.toggle('e' + i, i <= enge); };
-  stufen(); while (enge < 4 && app.scrollHeight > app.clientHeight + 1) { enge++; stufen(); }
+  const k = document.body.classList, stufen = () => { const an = STUFEN[enge].split(' '); for (const x of ['k', 'g1', 'g2', 'g3', 'e1', 'e2', 'e3', 'e4']) k.toggle(x, an.includes(x)); app.style.paddingBottom = enge < 3 ? '12px' : ''; }; // beim Vergrößern etwas Luft lassen, damit später nichts springt
+  stufen(); while (enge < STUFEN.length - 1 && app.scrollHeight > app.clientHeight + 1) { enge++; stufen(); }
+  app.style.paddingBottom = '';
 }
 addEventListener('resize', () => { if (!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) passt(); });
 app.addEventListener('focusout', () => setTimeout(passt, 300)); // Tastatur ist wieder zu
