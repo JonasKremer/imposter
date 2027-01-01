@@ -105,4 +105,35 @@ Dinge, die vom Himmel fallen|völlig harmlos|Weltuntergang
 Flüche einer Hexe|nur etwas lästig|dein Leben ist vorbei
 Fähigkeiten deiner Katze|ganz normal|sie regiert die Welt
 Ideen für einen Freizeitpark|todlangweilig|nur mit Helm und Anwalt` },
+  { id: 'z-spicy', name: 'Spicy', ab18: true, woerter: `
+Sätze beim Sex|macht richtig an|Stimmung tot
+Orte für Sex|stinklangweilig|ab in den Knast
+Nachrichten an deinen Ex um drei Uhr|noch okay|Handy wegnehmen
+Dinge im Nachttisch|ganz normal|bitte nie erklären
+Anmachsprüche im Club|Drink ins Gesicht|sofort zu dir
+Gründe, beim Sex zu lachen|sehr charmant|nie wieder Sex
+Geräusche aus dem Schlafzimmer|kaum zu hören|Nachbarn rufen die 110
+Outfits fürs Schlafzimmer|Lustkiller|Herzinfarkt
+Kosenamen im Bett|richtig heiß|sofort anziehen
+Lieder beim Sex|perfekt|Stimmung tot
+Ausreden gegen Sex|glaubt jeder|totale Frechheit
+Dinge, die beim Sex umfallen können|merkt keiner|Feuerwehr
+Sätze nach einem One-Night-Stand|Frühstück im Bett|Flucht durchs Fenster
+Gegenstände als Sexspielzeug|klappt super|Notaufnahme
+Erklärungen für einen Knutschfleck|glaubt jeder|glaubt kein Mensch
+Bilder für dein Datingprofil|sofort weg|sofort Match
+Erste Nachrichten auf Tinder|sofort blockiert|sofort ein Date
+Dinge, die man nackt tun kann|ganz normal|Krankenhaus
+Leute, die beim Sex reinplatzen können|halb so wild|du wanderst aus
+Geständnisse nach drei Schnäpsen|total harmlos|Freundschaft vorbei
+Essen als Vorspiel|sehr sinnlich|totale Sauerei
+Fantasien|ziemlich brav|nicht mal dem Tagebuch
+Gründe, ein Date heimzuschicken|total kleinlich|absolut berechtigt
+Regeln für Freundschaft Plus|sehr vernünftig|geht garantiert schief
+Körperteile zum Küssen|sehr brav|sehr unanständig
+Strafen beim Strip-Poker|total harmlos|nur mit viel Alkohol
+Titel für deinen eigenen Porno|schläft jeder ein|Welterfolg
+Dinge, die du im Bett flüstern kannst|eher einschläfernd|sofort ausziehen
+Geschenke aus dem Sexshop für Freunde|süße Idee|Freundschaft vorbei
+Sätze, wenn die Eltern reinkommen|rettet alles|macht es viel schlimmer` },
 ].map(k => ({ ...k, woerter: k.woerter.trim().split('\n').map(z => z.split('|')) }));

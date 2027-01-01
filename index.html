@@ -372,6 +372,8 @@ body.erg:has(.play)::before{inset:0 0 auto;height:560px;background:repeating-con
 .e2 .helden:not(.viele) .wandel{height:74px}.e2 .helden:not(.viele) li{grid-template-columns:68px minmax(0,1fr)}.e2 .helden.viele .wandel{height:52px}.e2 .helden.viele{gap:2px;margin-bottom:4px}.e2 .blase small,.e2 .fragen2 small{font-size:13px}.e2 .sagt{font-size:20px}.e2 :is(.sagt.lang1,.sagt.sehrlang){font-size:16px}.e2 .fragen2 b,.e2 .fragen2 b.lf{font-size:15px}.e2 .fragen2{gap:4px}.e2 .fragen2 .falsch{padding-top:4px}.e2 .akte{padding:7px 14px!important}.e2 .opfer{font-size:14px;margin-top:-8px}
 .e3 .helden .wandel{height:46px!important}.e3 .helden li{grid-template-columns:46px minmax(0,1fr)!important}.e3 .blase{margin-bottom:12px;padding:4px 12px 5px}.e3 .spur .boje{width:36px;height:36px}.e3 .spur .boje b{font-size:22px}.e3 .spur{height:34px}.e3 .duell p{margin-top:4px;font-size:13px}
 .erg.e1:not(.e2) .stand2 .schar{margin-top:-4px}
+/* Offenes Menü in der Lobby: Safari schneidet es sonst an der Kante der Emoji-Leiste ab */
+.mitemo:has(.grund) #emo{display:none}.mitemo:has(.grund) #app{height:100%;padding-bottom:var(--eh)}.b-kats .cats:last-child:not([style]) button:only-child{grid-column:1/-1}
 .randfarbe{position:fixed;left:0;right:0;height:5px;z-index:1;pointer-events:none}
 </style>
 <script>
@@ -403,12 +405,12 @@ const thema = {
 <body>
 <main id="app"><noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript></main>
 <!-- ?v= hochzählen, wenn sich eine dieser Dateien ändert, sonst mischt das Handy alte und neue -->
-<script src="woerter.js?v=16"></script>
-<script src="fragen.js?v=16"></script>
-<script src="zahlen.js?v=16"></script>
-<script src="figuren.js?v=16"></script>
-<script src="qrcode.js?v=16"></script>
-<script src="netz.js?v=16"></script>
+<script src="woerter.js?v=17"></script>
+<script src="fragen.js?v=17"></script>
+<script src="zahlen.js?v=17"></script>
+<script src="figuren.js?v=17"></script>
+<script src="qrcode.js?v=17"></script>
+<script src="netz.js?v=17"></script>
 <script>
 {
 const app = document.getElementById('app'), KEY = 'imposter-v1';
@@ -431,7 +433,7 @@ const fragenDazu = () => { if (!S.fragenDa) { S.fragenDa = true; S.kats = [...S.
 // Neue Kategorien gehen einmalig mit an, aber nur bei denen, die die alte Grundauswahl noch haben. Wer gezielt gewählt hat, behält seine Wahl.
 const neueDazu = () => {
   if (S.neu13) return; S.neu13 = true; const hat = (...k) => k.every(x => S.kats.includes(x));
-  S.kats = [...new Set([...S.kats, ...SKALEN.map(k => k.id), ...(hat('f-alltag', 'f-ich', 'f-waswaere') ? ['f-klappe', 'f-preis', 'f-suenden', 'f-worte'] : []), ...(hat('essen', 'tiere', 'deutsch', 'absurd') ? ['pannen', 'spiele'] : [])])];
+  S.kats = [...new Set([...S.kats, ...SKALEN.filter(k => !k.ab18).map(k => k.id), ...(hat('f-alltag', 'f-ich', 'f-waswaere') ? ['f-klappe', 'f-preis', 'f-suenden', 'f-worte'] : []), ...(hat('essen', 'tiere', 'deutsch', 'absurd') ? ['pannen', 'spiele'] : [])])];
 };
 const MODI = { wort: 'Geheimes Wort', frage: 'Falsche Frage', skala: 'Falsche Zahl' };
 if (!Object.hasOwn(MODI, S.modus)) S.modus = 'wort';
@@ -659,7 +661,7 @@ const mond = () => btn('thema', '', thema.dunkel()
 const nav = t => `<div class="nav"><span>${t}</span><span class="navr">${G ? btn('blatt', 'hilfe', '?', 'rund', 'aria-label="So geht’s"') + btn('gehen', '', frage === 'gehen' ? 'Wirklich raus?' : 'Verlassen', 'ghost') : btn('blatt', 'runde', 'Menü', 'pille')}${mond()}</span></div>${netzInfo()}`;
 const schalter = (k, t, u) => `<label class="row"><span><strong>${t}</strong><span class="small">${u}</span></span><input type="checkbox" class="sw" role="switch" id="s-${k}" data-s="${k}" ${S[k] ? 'checked' : ''}></label>`;
 const dauer = (k, t, liste, mal = 1) => `<label class="row"><span><strong>${t}</strong></span><select id="z-${k}" data-z="${k}" style="width:auto">${liste.map(x => `<option value="${x}" ${x === S[k] ? 'selected' : ''}>${!x ? 'Ohne Limit' : x * mal < 60 ? x * mal + ' Sek.' : (x * mal / 60).toLocaleString('de') + ' Min.'}</option>`).join('')}</select></label>`;
-const KATBILD = { essen: '🍕', tiere: '🐧', orte: '🗼', berufe: '👩‍🚒', alltag: '🧹', sport: '⚽', film: '🎬', maerchen: '🧙', deutsch: '🥨', peinlich: '🙈', buero: '📎', party: '🎉', absurd: '🤪', beziehung: '💛', laender: '🌍', musik: '🎸', koerper: '💪', natur: '🌦️', technik: '📱', fahrzeuge: '🚗', kleidung: '👒', promis: '⭐', kindheit: '🧸', schule: '🎓', feste: '🎄', gegenstand: '💡', urlaub: '🏖️', gefuehle: '😳', superkraft: '🦸', supermarkt: '🛒', spicy: '🌶️', 'f-alltag': '☕', 'f-ich': '🔑', 'f-zahlen': '🔢', 'f-essen': '🍕', 'f-frueher': '🧸', 'f-reisen': '🏖️', 'f-medien': '🎬', 'f-waswaere': '🔮', 'f-peinlich': '🙈', 'f-spicy': '🌶️', 'f-klappe': '💪', 'f-preis': '💰', 'f-suenden': '😈', 'f-worte': '💬', pannen: '🍌', spiele: '🎲', 'z-alltag': '⏰', 'z-leute': '💘', 'z-essen': '🍕', 'z-wild': '🦖' };
+const KATBILD = { essen: '🍕', tiere: '🐧', orte: '🗼', berufe: '👩‍🚒', alltag: '🧹', sport: '⚽', film: '🎬', maerchen: '🧙', deutsch: '🥨', peinlich: '🙈', buero: '📎', party: '🎉', absurd: '🤪', beziehung: '💛', laender: '🌍', musik: '🎸', koerper: '💪', natur: '🌦️', technik: '📱', fahrzeuge: '🚗', kleidung: '👒', promis: '⭐', kindheit: '🧸', schule: '🎓', feste: '🎄', gegenstand: '💡', urlaub: '🏖️', gefuehle: '😳', superkraft: '🦸', supermarkt: '🛒', spicy: '🌶️', 'f-alltag': '☕', 'f-ich': '🔑', 'f-zahlen': '🔢', 'f-essen': '🍕', 'f-frueher': '🧸', 'f-reisen': '🏖️', 'f-medien': '🎬', 'f-waswaere': '🔮', 'f-peinlich': '🙈', 'f-spicy': '🌶️', 'f-klappe': '💪', 'f-preis': '💰', 'f-suenden': '😈', 'f-worte': '💬', pannen: '🍌', spiele: '🎲', 'z-alltag': '⏰', 'z-leute': '💘', 'z-essen': '🍕', 'z-wild': '🦖', 'z-spicy': '🌶️' };
 // Kategorien in Gruppen. Was hier fehlt, landet in der letzten normalen Gruppe; Ab 18 hat immer einen eigenen Reiter.
 const GRUPPEN = {
   wort: [['Party', ['absurd', 'party', 'peinlich', 'pannen', 'superkraft', 'spiele', 'deutsch', 'beziehung', 'gefuehle']], ['Alltag', ['essen', 'supermarkt', 'alltag', 'kleidung', 'buero', 'schule', 'koerper', 'technik', 'fahrzeuge']], ['Welt', ['tiere', 'natur', 'orte', 'laender', 'urlaub', 'berufe', 'sport', 'feste']], ['Stars', ['film', 'musik', 'promis', 'maerchen', 'kindheit', 'gegenstand']]],
@@ -835,7 +837,7 @@ const B = {
     <p class="small" style="margin-top:6px">${S.lobby ? 'Namen bleiben.' : '„Alles“ löscht auch Namen, Regeln und eigene Einträge.'}</p>`]; },
   kats: () => {
     const alleKnopf = btn('alle', '', ohne18().every(i => S.kats.includes(i)) ? 'Keine' : 'Alle');
-    if (istSkala()) return ['Kategorien', `<div class="cats">${SKALEN.map(katKnopf).join('')}</div>`, alleKnopf];
+    if (istSkala()) return ['Kategorien', `<div class="cats">${SKALEN.filter(k => !k.ab18).map(katKnopf).join('')}</div><h3>Ab 18</h3><div class="cats">${SKALEN.filter(k => k.ab18).map(katKnopf).join('')}</div>`, alleKnopf];
     const g = gruppen(), t = Math.min(katTab, g.length - 1), mix = mixVon(), [, ks] = g[t], reihen = Math.max(...g.map(x => Math.ceil(x[1].length / 2)));
     return ['Kategorien', `<div class="mixe" role="group" aria-label="Fertige Mischung">${Object.entries(MIXNAME).map(([m, [i, n]]) => btn('mix', m, `<i aria-hidden="true">${i}</i>${n}${m === 'party' ? '<small>mit Ab 18</small>' : ''}`, '', `aria-pressed="${m === mix}"`)).join('')}</div>
     <p class="oder">${gezogen && gezogen === gewaehlt().map(k => k.id).sort().join() ? ziehText() : 'Oder selbst wählen'}</p>
@@ -1274,7 +1276,7 @@ function hostWerden({ raus = [], ...teil }, amt) {
   const eigen = eigenS, g = G;
   S = { ...eigen, ...teil, screen: 'setup', r: null, online: true, nextId: Math.max(...teil.spieler.map(p => p.id)) + 1, lobby: { code: g.code, k: g.k, ich: g.id, amt, raus, t: Date.now(), eigen } };
   if (!Object.hasOwn(MODI, S.modus)) S.modus = 'wort';
-  if (!S.kats.some(k => k.startsWith('z-'))) S.kats = [...S.kats, ...SKALEN.map(k => k.id)]; // der alte Host kannte „Falsche Zahl“ noch nicht
+  if (!S.kats.some(k => k.startsWith('z-'))) S.kats = [...S.kats, ...SKALEN.filter(k => !k.ab18).map(k => k.id)]; // der alte Host kannte „Falsche Zahl“ noch nicht
   G = null; eigenS = null; localStorage.removeItem(GKEY); abgewiesen.clear();
   S.spieler.forEach(p => { gesehenUm[p.gast] = Date.now(); delete versionVon[p.gast]; });
   hinweis = 'Du bist jetzt Host.'; hoch = true; zeigen(); rundruf(true);
